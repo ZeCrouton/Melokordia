@@ -5,6 +5,7 @@ import { Exercices } from '../features/exercices/Exercices'
 import { Parcours } from '../features/parcours/Parcours'
 import { Progres } from '../features/progres/Progres'
 import { Reglages } from '../features/reglages/Reglages'
+import { Lecon } from '../features/lecon/Lecon'
 import { Layout } from './Layout'
 
 export default function App() {
@@ -12,6 +13,7 @@ export default function App() {
     <AppStateProvider>
       <HashRouter>
         <Routes>
+          <Route path="lecon/:id" element={<Lecon />} />
           <Route element={<Layout />}>
             <Route index element={<Dashboard />} />
             <Route path="parcours" element={<Parcours />} />

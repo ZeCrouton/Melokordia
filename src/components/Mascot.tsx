@@ -8,7 +8,15 @@ const BODY = '#ff9a3d'
  * Le contour est dessiné d'abord en encre un peu plus grand, puis les couleurs par-dessus :
  * l'assemblage des formes se lit comme un seul autocollant.
  */
-export function Mascot({ size = 130, mood = 'happy' }: { size?: number; mood?: 'happy' | 'cheer' }) {
+export function Mascot({
+  size = 130,
+  mood = 'happy',
+  decorative = false,
+}: {
+  size?: number
+  mood?: 'happy' | 'cheer'
+  decorative?: boolean
+}) {
   const shapes = (fill: string, grow = 0) => (
     <>
       <rect x={90 - grow} y={6 - grow} width={40 + grow * 2} height={44 + grow * 2} rx="10" fill={fill} />
@@ -22,8 +30,7 @@ export function Mascot({ size = 130, mood = 'happy' }: { size?: number; mood?: '
       viewBox="0 0 230 290"
       width={size}
       height={(size * 290) / 230}
-      role="img"
-      aria-label="Mélo, la guitare mascotte"
+      {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': 'Mélo, la guitare mascotte' })}
       className="shrink-0"
     >
       {shapes(INK, 7)}

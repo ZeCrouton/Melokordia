@@ -1,3 +1,5 @@
+import { lessonIdsOf } from './lessons'
+
 export interface Universe {
   id: string
   order: number
@@ -7,7 +9,7 @@ export interface Universe {
   string: 1 | 2 | 3 | 4 | 5 | 6
   /** Couleur de l'univers (variable CSS). */
   color: string
-  /** Identifiants des leçons, ajoutés à la phase 2. */
+  /** Identifiants des leçons de l'univers, dans l'ordre. */
   lessonIds: string[]
 }
 
@@ -19,7 +21,7 @@ export const UNIVERSES: Universe[] = [
     title: 'Découvrir sa guitare',
     summary: 'Les parties de la guitare, les six cordes, les frettes et l’accordage.',
     string: 6,
-    lessonIds: [],
+    lessonIds: lessonIdsOf('decouvrir'),
   },
   {
     id: 'mains',
@@ -28,7 +30,7 @@ export const UNIVERSES: Universe[] = [
     title: 'Bien positionner ses mains',
     summary: 'Tenir sa guitare, placer ses doigts, découvrir la main droite.',
     string: 5,
-    lessonIds: [],
+    lessonIds: lessonIdsOf('mains'),
   },
   {
     id: 'accords',
@@ -37,7 +39,7 @@ export const UNIVERSES: Universe[] = [
     title: 'Apprendre les premiers accords',
     summary: 'Em, Am, C, G, D et E, un par un, avec leurs diagrammes.',
     string: 4,
-    lessonIds: [],
+    lessonIds: lessonIdsOf('accords'),
   },
   {
     id: 'rythme',
@@ -46,7 +48,7 @@ export const UNIVERSES: Universe[] = [
     title: 'Apprendre le rythme',
     summary: 'La pulsation, les mouvements vers le bas et vers le haut, le métronome.',
     string: 3,
-    lessonIds: [],
+    lessonIds: lessonIdsOf('rythme'),
   },
   {
     id: 'enchainer',
@@ -55,7 +57,7 @@ export const UNIVERSES: Universe[] = [
     title: 'Enchaîner les accords et jouer',
     summary: 'Passer d’un accord à l’autre en rythme et accompagner un premier morceau.',
     string: 2,
-    lessonIds: [],
+    lessonIds: lessonIdsOf('enchainer'),
   },
   {
     id: 'progresser',
@@ -64,7 +66,7 @@ export const UNIVERSES: Universe[] = [
     title: 'Progresser',
     summary: 'Accords barrés, arpèges, nouvelles rythmiques.',
     string: 1,
-    lessonIds: [],
+    lessonIds: lessonIdsOf('progresser'),
   },
 ]
 

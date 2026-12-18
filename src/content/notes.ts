@@ -14,3 +14,8 @@ export const FINGERS = [
   { n: 3, name: 'Annulaire', color: 'var(--color-finger-3)' },
   { n: 4, name: 'Auriculaire', color: 'var(--color-finger-4)' },
 ] as const
+
+/** Remplace {s1} à {s6} par le nom de la note à vide de la corde, selon le réglage de notation. */
+export function withNotes(text: string, notation: Notation): string {
+  return text.replace(/\{s([1-6])\}/g, (_, n) => openStringName(Number(n) as 1 | 2 | 3 | 4 | 5 | 6, notation))
+}

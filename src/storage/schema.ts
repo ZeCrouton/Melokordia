@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 
 export type Notation = 'fr' | 'en'
 export const GOALS = [5, 10, 15, 20] as const
@@ -18,10 +18,18 @@ export interface Session {
   xp: number
 }
 
+export interface LessonStat {
+  /** Meilleur score, de 0 à 1 */
+  bestScore: number
+  /** Nombre de fois où la leçon a été terminée */
+  attempts: number
+}
+
 export interface Profile {
   xp: number
   lastLessonId: string | null
   completedLessons: string[]
+  lessonStats: Record<string, LessonStat>
 }
 
 export interface SaveData {
@@ -37,7 +45,7 @@ export function defaultData(): SaveData {
     app: 'melokordia',
     schemaVersion: SCHEMA_VERSION,
     settings: { notation: 'fr', leftHanded: false, dailyGoalMin: 10, reduceMotion: false },
-    profile: { xp: 0, lastLessonId: null, completedLessons: [] },
+    profile: { xp: 0, lastLessonId: null, completedLessons: [], lessonStats: {} },
     sessions: [],
   }
 }
@@ -46,6 +54,16 @@ const isObj = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
 const num = (v: unknown, fallback: number) =>
   typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : fallback
+
+function sanitizeStats(raw: unknown): Record<string, LessonStat> {
+  if (!isObj(raw)) return {}
+  const out: Record<string, LessonStat> = {}
+  for (const [id, v] of Object.entries(raw)) {
+    if (!isObj(v)) continue
+    out[id] = { bestScore: Math.min(1, num(v.bestScore, 0)), attempts: Math.floor(num(v.attempts, 0)) }
+  }
+  return out
+}
 
 /** Reconstruit des données valides à partir d'un objet inconnu : champ invalide = valeur par défaut. */
 export function sanitize(raw: unknown): SaveData {
@@ -69,6 +87,7 @@ export function sanitize(raw: unknown): SaveData {
       completedLessons: Array.isArray(p.completedLessons)
         ? p.completedLessons.filter((x): x is string => typeof x === 'string')
         : [],
+      lessonStats: sanitizeStats(p.lessonStats),
     },
     sessions: sessions.flatMap((x) =>
       isObj(x) && typeof x.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date)

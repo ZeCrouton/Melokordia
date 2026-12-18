@@ -1,0 +1,178 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, Navigate, useParams } from 'react-router-dom'
+import { ExerciseView } from '../../components/exercises/ExerciseView'
+import { GuitarParts } from '../../components/GuitarParts'
+import { CloseIcon, StarIcon } from '../../components/icons'
+import { Mascot } from '../../components/Mascot'
+import { StringsDiagram } from '../../components/StringsDiagram'
+import { withNotes } from '../../content/notes'
+import { lessonById } from '../../content/lessons'
+import type { Illustration, Lesson } from '../../content/types'
+import { isUnlocked, nextLesson } from '../../engine/curriculum'
+import { levelInfo } from '../../engine/level'
+import { applyLessonResult } from '../../engine/progress'
+import { dayKey } from '../../engine/stats'
+import { useAppState } from '../../state/AppState'
+import type { Notation } from '../../storage/schema'
+
+function Picture({ it, notation }: { it: Illustration; notation: Notation }) {
+  return it.kind === 'parts' ? <GuitarParts highlight={it.highlight} /> : <StringsDiagram notation={notation} highlight={it.highlight} />
+}
+
+interface Summary {
+  xpGained: number
+  score: number
+  firstCompletion: boolean
+  levelUp: number | null
+  nextId: string | null
+}
+
+function LessonPlayer({ lesson }: { lesson: Lesson }) {
+  const { data, replaceAll } = useAppState()
+  const notation = data.settings.notation
+  const t = (s: string) => withNotes(s, notation)
+  const [idx, setIdx] = useState(0)
+  const [fails, setFails] = useState<number[]>([])
+  const [summary, setSummary] = useState<Summary | null>(null)
+  const startedAt = useRef(Date.now())
+  const heading = useRef<HTMLElement | null>(null)
+
+  const total = lesson.steps.length
+  const step = lesson.steps[idx]
+
+  // À chaque nouvelle étape, le focus revient en haut pour les lecteurs d'écran et le clavier.
+  useEffect(() => {
+    heading.current?.focus()
+  }, [idx, summary])
+
+  const finish = (allFails: number[]) => {
+    const minutes = Math.min(20, Math.max(1, Math.round((Date.now() - startedAt.current) / 60000)))
+    const before = levelInfo(data.profile.xp).level
+    const out = applyLessonResult(data, lesson.id, allFails, minutes, dayKey())
+    replaceAll(out.data)
+    const after = levelInfo(out.data.profile.xp).level
+    setSummary({
+      xpGained: out.xpGained,
+      score: out.score,
+      firstCompletion: out.firstCompletion,
+      levelUp: after > before ? after : null,
+      nextId: nextLesson(out.data.profile.completedLessons)?.id ?? null,
+    })
+  }
+
+  const advance = (newFails: number[]) => {
+    if (idx + 1 >= total) finish(newFails)
+    else setIdx(idx + 1)
+  }
+
+  if (summary) {
+    const stars = summary.score >= 0.9 ? 3 : summary.score >= 0.6 ? 2 : 1
+    return (
+      <div className="flex flex-col items-center gap-6 text-center">
+        <Mascot size={170} mood="cheer" decorative />
+        <h1 ref={(el) => { heading.current = el }} tabIndex={-1} className="text-4xl outline-none">
+          Leçon terminée !
+        </h1>
+        <p className="text-xl font-semibold">{t(lesson.title)}</p>
+        <div className="flex gap-2" role="img" aria-label={`${stars} étoile${stars > 1 ? 's' : ''} sur 3`}>
+          {[1, 2, 3].map((n) => (
+            <span key={n} className={n <= stars ? 'text-sun drop-shadow-[0_3px_0_var(--color-ink)]' : 'text-lilac-2'} style={{ filter: n <= stars ? undefined : 'none' }}>
+              <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z" fill="currentColor" stroke="#1d1347" strokeWidth="1.6" strokeLinejoin="round" />
+              </svg>
+            </span>
+          ))}
+        </div>
+        <div className="sticker flex w-full items-center justify-center gap-3 bg-sun p-4">
+          <StarIcon />
+          <p className="font-display text-3xl font-bold">+{summary.xpGained} XP</p>
+        </div>
+        {!summary.firstCompletion && (
+          <p className="font-semibold text-mute">Leçon déjà réussie : on s’entraîne, mais l’XP n’est gagné qu’une fois.</p>
+        )}
+        {summary.levelUp && (
+          <p className="sticker w-full bg-bubble p-3 font-display text-2xl font-semibold">Niveau {summary.levelUp} atteint !</p>
+        )}
+        <div className="flex w-full flex-col gap-4">
+          {summary.nextId && (
+            <Link to={`/lecon/${summary.nextId}`} replace className="btn-pop w-full">
+              Leçon suivante
+            </Link>
+          )}
+          <Link to="/parcours" className={summary.nextId ? 'btn-soft w-full' : 'btn-pop w-full'}>
+            Retour au parcours
+          </Link>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex items-center gap-3">
+        <Link to="/parcours" className="btn-soft size-12 shrink-0 !min-h-12 !p-0" aria-label="Quitter la leçon">
+          <CloseIcon />
+        </Link>
+        <div
+          className="h-6 flex-1 overflow-hidden rounded-full border-[3px] border-ink bg-paper"
+          role="progressbar"
+          aria-label="Avancement de la leçon"
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-valuenow={idx}
+        >
+          <div className="h-full bg-mint" style={{ width: `${(idx / total) * 100}%`, borderRight: idx > 0 ? '3px solid var(--color-ink)' : undefined }} />
+        </div>
+        <p className="w-14 text-right font-display text-lg font-semibold" aria-live="polite">
+          {idx + 1}/{total}
+        </p>
+      </div>
+
+      {step.kind === 'info' ? (
+        <section className="sticker flex flex-col gap-4 p-5">
+          <h1 ref={(el) => { heading.current = el }} tabIndex={-1} className="text-3xl outline-none">
+            {t(step.title)}
+          </h1>
+          {step.illustration && <Picture it={step.illustration} notation={notation} />}
+          {step.body.map((p) => (
+            <p key={p} className="text-lg font-semibold leading-snug">
+              {t(p)}
+            </p>
+          ))}
+          <button type="button" className="btn-pop mt-2 w-full" onClick={() => advance(fails)}>
+            Suivant
+          </button>
+        </section>
+      ) : (
+        <section className="sticker p-5">
+          <span ref={(el) => { heading.current = el }} tabIndex={-1} className="sr-only outline-none">
+            Exercice
+          </span>
+          <ExerciseView
+            key={idx}
+            exercise={step.exercise}
+            notation={notation}
+            step={idx}
+            onContinue={(f) => {
+              const next = [...fails, f]
+              setFails(next)
+              advance(next)
+            }}
+          />
+        </section>
+      )}
+    </div>
+  )
+}
+
+export function Lecon() {
+  const { id } = useParams()
+  const { data } = useAppState()
+  const lesson = lessonById(id)
+  if (!lesson || !isUnlocked(lesson.id, data.profile.completedLessons)) return <Navigate to="/parcours" replace />
+  return (
+    <main className="mx-auto min-h-dvh w-full max-w-xl px-5 py-6">
+      <LessonPlayer key={lesson.id} lesson={lesson} />
+    </main>
+  )
+}

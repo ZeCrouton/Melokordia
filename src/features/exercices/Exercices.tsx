@@ -12,7 +12,7 @@ const FAMILIES: [string, string, string][] = [
 export function Exercices() {
   return (
     <div className="flex flex-col gap-8">
-      <PageHead title="Exercices" say="Les exercices arrivent avec les premières leçons. Voici les six familles qui t’attendent !" />
+      <PageHead title="Exercices" say="Pour l’instant, les exercices se font dans les leçons. Les séries d’entraînement libres arrivent bientôt. Voici les six familles prévues !" />
       <ul className="flex flex-col gap-4">
         {FAMILIES.map(([title, text, color]) => (
           <li key={title} className="sticker flex items-stretch gap-4 p-4">

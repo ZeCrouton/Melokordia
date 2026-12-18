@@ -51,6 +51,22 @@ export const GearIcon = () => (
     <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
   </Icon>
 )
+export const CheckIcon = () => (
+  <Icon size={22}>
+    <path d="m5 12.500 4.500 4.500L19 7" strokeWidth="3.4" />
+  </Icon>
+)
+export const LockIcon = () => (
+  <Icon size={22}>
+    <rect x="5" y="11" width="14" height="9.500" rx="2.500" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+  </Icon>
+)
+export const CloseIcon = () => (
+  <Icon size={26}>
+    <path d="m6 6 12 12M18 6 6 18" strokeWidth="3.2" />
+  </Icon>
+)
 export const PlayIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />

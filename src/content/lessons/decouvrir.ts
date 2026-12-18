@@ -1,0 +1,192 @@
+import type { Lesson } from '../types'
+
+export const DECOUVRIR: Lesson[] = [
+  {
+    id: 'decouvrir-parties',
+    universeId: 'decouvrir',
+    title: 'Les parties de la guitare',
+    summary: 'De la tête à la caisse, tu apprends à nommer chaque pièce.',
+    minutes: 4,
+    steps: [
+      {
+        kind: 'info',
+        title: 'Ta guitare, pièce par pièce',
+        body: [
+          'Une guitare acoustique se découpe en trois grandes zones : la tête en haut, le manche au milieu, la caisse en bas.',
+          'Chaque pièce a un nom et un rôle. On les découvre une par une.',
+        ],
+        illustration: { kind: 'parts' },
+      },
+      {
+        kind: 'info',
+        title: 'La tête et les mécaniques',
+        body: [
+          'La tête est tout en haut. Elle porte les mécaniques : ce sont les petites clés qui tendent les cordes.',
+          'Plus une corde est tendue, plus son son est aigu. C’est avec les mécaniques qu’on accorde la guitare.',
+        ],
+        illustration: { kind: 'parts', highlight: ['tete', 'mecaniques'] },
+      },
+      {
+        kind: 'info',
+        title: 'Le manche et les frettes',
+        body: [
+          'Le manche est la longue partie sur laquelle tu poseras les doigts de la main qui appuie sur les cordes (la gauche si tu es droitier).',
+          'Les petites barres de métal qui le traversent sont les frettes. L’espace entre deux frettes s’appelle une case.',
+        ],
+        illustration: { kind: 'parts', highlight: ['manche', 'frettes'] },
+      },
+      {
+        kind: 'info',
+        title: 'La caisse, la rosace et le chevalet',
+        body: [
+          'La caisse est le grand corps creux de la guitare : elle amplifie le son des cordes.',
+          'Le grand trou rond s’appelle la rosace. En bas, le chevalet retient les cordes.',
+        ],
+        illustration: { kind: 'parts', highlight: ['caisse', 'rosace', 'chevalet'] },
+      },
+      {
+        kind: 'exercise',
+        exercise: {
+          type: 'choice',
+          prompt: 'Comment s’appelle le grand trou rond de la caisse ?',
+          options: [
+            { text: 'La rosace' },
+            {
+              text: 'Le sillet',
+              why: 'Le sillet est la petite pièce en haut du manche, entre le manche et la tête. Il guide les cordes.',
+            },
+            {
+              text: 'Le chevalet',
+              why: 'Le chevalet est la pièce collée sous le trou, qui retient les cordes. Le trou, lui, s’appelle la rosace.',
+            },
+            { text: 'Une frette', why: 'Les frettes sont les barres de métal du manche, pas un trou.' },
+          ],
+          answer: 0,
+          explain: 'Oui, la rosace ! C’est aussi par là que le son de la caisse sort.',
+          hint: 'Son nom ressemble à celui d’une fleur.',
+        },
+      },
+      {
+        kind: 'exercise',
+        exercise: {
+          type: 'match',
+          prompt: 'Associe chaque pièce à son rôle.',
+          pairs: [
+            ['Les mécaniques', 'Elles tendent les cordes'],
+            ['Les frettes', 'Elles découpent le manche en cases'],
+            ['La rosace', 'Elle laisse sortir le son'],
+            ['Le chevalet', 'Il retient les cordes en bas'],
+          ],
+          explain:
+            'Les mécaniques sont en haut pour tendre les cordes, les frettes sur le manche, la rosace au milieu de la caisse et le chevalet tout en bas.',
+          hint: 'Pense à l’endroit où se trouve chaque pièce sur la guitare.',
+        },
+      },
+      {
+        kind: 'exercise',
+        exercise: {
+          type: 'order',
+          prompt: 'Remets ces pièces dans l’ordre, de haut en bas, quand tu tiens ta guitare debout.',
+          items: ['La tête', 'Les frettes', 'La rosace', 'Le chevalet'],
+          explain:
+            'De haut en bas : la tête, le manche avec ses frettes, la caisse avec sa rosace, puis le chevalet tout en bas.',
+          hint: 'Commence par la pièce la plus haute, celle qui porte les mécaniques.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'decouvrir-cordes',
+    universeId: 'decouvrir',
+    title: 'Les six cordes',
+    summary: 'Leur numéro, leur épaisseur et la note de chacune.',
+    minutes: 5,
+    steps: [
+      {
+        kind: 'info',
+        title: 'Six cordes, six numéros',
+        body: [
+          'Ta guitare a six cordes. On les numérote de 1 à 6, de la plus fine à la plus épaisse.',
+          'La corde 1 est la plus fine : elle donne le son le plus aigu. La corde 6 est la plus épaisse : elle donne le son le plus grave.',
+        ],
+        illustration: { kind: 'strings' },
+      },
+      {
+        kind: 'info',
+        title: 'Quand tu la tiens',
+        body: [
+          'Quand tu tiens ta guitare pour jouer, la corde 6, la plus grave, est celle du haut, côté plafond.',
+          'La corde 1, la plus aiguë, est celle du bas, côté sol. Sur le dessin, tu les vois dans cette position.',
+        ],
+        illustration: { kind: 'strings', highlight: 6 },
+      },
+      {
+        kind: 'info',
+        title: 'Les notes des cordes à vide',
+        body: [
+          'Une corde à vide, c’est une corde qu’on gratte sans appuyer dessus. Chacune a sa note.',
+          'De la corde 6 à la corde 1 : {s6}, {s5}, {s4}, {s3}, {s2}, {s1}.',
+          'Les cordes 6 et 1 jouent la même note, {s6}, mais à des hauteurs très différentes.',
+        ],
+        illustration: { kind: 'strings' },
+      },
+      {
+        kind: 'exercise',
+        exercise: {
+          type: 'choice',
+          prompt: 'Quelle est la corde la plus grave ?',
+          options: [
+            { text: 'La corde 6' },
+            { text: 'La corde 1', why: 'La corde 1 est la plus fine, donc la plus aiguë. C’est l’inverse.' },
+            { text: 'La corde 3', why: 'La corde 3 est au milieu : ni la plus grave, ni la plus aiguë.' },
+            { text: 'La corde 4', why: 'La corde 4 est plutôt grave, mais la corde 6 l’est encore plus.' },
+          ],
+          answer: 0,
+          explain: 'Oui : la corde 6 est la plus épaisse, donc la plus grave.',
+          hint: 'La corde la plus grave est aussi la plus épaisse.',
+        },
+      },
+      {
+        kind: 'exercise',
+        exercise: {
+          type: 'choice',
+          prompt: 'Quelle note joue la corde 5 à vide ?',
+          options: [
+            { text: '{s5}' },
+            { text: '{s4}', why: '{s4} est la note de la corde 4, juste à côté.' },
+            { text: '{s6}', why: '{s6} est la note de la corde 6, la plus grave.' },
+            { text: '{s3}', why: '{s3} est la note de la corde 3.' },
+          ],
+          answer: 0,
+          explain: 'Oui : la corde 5 joue {s5}.',
+          hint: 'Les notes se suivent ainsi, de la corde 6 à la corde 1 : {s6}, {s5}, {s4}, {s3}, {s2}, {s1}.',
+        },
+      },
+      {
+        kind: 'exercise',
+        exercise: {
+          type: 'match',
+          prompt: 'Associe chaque corde à sa note à vide.',
+          pairs: [
+            ['Corde 5', '{s5}'],
+            ['Corde 4', '{s4}'],
+            ['Corde 3', '{s3}'],
+            ['Corde 2', '{s2}'],
+          ],
+          explain: 'De la plus grave à la plus aiguë : {s6}, {s5}, {s4}, {s3}, {s2}, {s1}.',
+          hint: 'Reprends la suite des notes : {s6}, {s5}, {s4}, {s3}, {s2}, {s1}.',
+        },
+      },
+      {
+        kind: 'exercise',
+        exercise: {
+          type: 'order',
+          prompt: 'Range les cordes de la plus grave à la plus aiguë.',
+          items: ['Corde 6', 'Corde 5', 'Corde 4', 'Corde 3', 'Corde 2', 'Corde 1'],
+          explain: 'La corde 6 est la plus grave et la plus épaisse, la corde 1 la plus aiguë et la plus fine.',
+          hint: 'La plus grave est la plus épaisse.',
+        },
+      },
+    ],
+  },
+]

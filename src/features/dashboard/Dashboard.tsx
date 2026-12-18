@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom'
 import { CalendarIcon, FlameIcon, PlayIcon, StarIcon } from '../../components/icons'
 import { MascotSays } from '../../components/Mascot'
 import { UniverseCard } from '../../components/UniverseCard'
+import { lessonById } from '../../content/lessons'
 import { FINGERS } from '../../content/notes'
 import { UNIVERSES } from '../../content/universes'
+import { nextLesson } from '../../engine/curriculum'
 import { levelInfo } from '../../engine/level'
 import { dayKey, minutesOn, practiceDays, streak } from '../../engine/stats'
 import { useAppState } from '../../state/AppState'
@@ -35,6 +37,8 @@ export function Dashboard() {
   const today = minutesOn(sessions, dayKey())
   const goal = settings.dailyGoalMin
   const goalRatio = Math.min(1, today / goal)
+  const next = nextLesson(profile.completedLessons)
+  const last = lessonById(profile.lastLessonId ?? undefined)
 
   return (
     <div className="flex flex-col gap-10">
@@ -73,10 +77,15 @@ export function Dashboard() {
           </div>
         </div>
 
-        <Link to="/parcours" className="btn-pop sm:self-start">
+        <Link to={next ? `/lecon/${next.id}` : '/parcours'} className="btn-pop sm:self-start">
           <PlayIcon />
           Continuer mon apprentissage
         </Link>
+        {next ? (
+          <p className="-mt-2 font-semibold text-mute">Prochaine leçon : {next.title}</p>
+        ) : (
+          <p className="-mt-2 font-semibold text-mute">Tu as terminé toutes les leçons disponibles. D’autres arrivent bientôt !</p>
+        )}
       </section>
 
       <section aria-labelledby="titre-jour" className="flex flex-col gap-4">
@@ -141,12 +150,12 @@ export function Dashboard() {
         <div className="sticker p-4" style={{ background: 'var(--color-bubble)' }}>
           <h2 className="text-xl">Dernière leçon</h2>
           <p className="mt-1 font-semibold">
-            {profile.lastLessonId ?? 'Aucune pour l’instant. Les premières leçons arrivent bientôt.'}
+            {last ? last.title : 'Aucune pour l’instant. Lance ta première leçon !'}
           </p>
         </div>
         <div className="sticker p-4" style={{ background: 'var(--color-sky)' }}>
           <h2 className="text-xl">Récompenses</h2>
-          <p className="mt-1 font-semibold">Pas encore de badge. Les premiers se gagnent avec les premières leçons.</p>
+          <p className="mt-1 font-semibold">Pas encore de badge. Ils arrivent bientôt, et se gagneront en progressant.</p>
         </div>
       </section>
 
