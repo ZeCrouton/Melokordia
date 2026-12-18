@@ -17,7 +17,7 @@ npm run build    # build de production (dossier dist/)
 Poussé sur `main`, le workflow `.github/workflows/deploy.yml` construit et publie sur GitHub Pages.
 Réglage à faire une fois : *Settings > Pages > Source : GitHub Actions*.
 
-Le site est servi sous `/melokordia/` (voir `base` dans `vite.config.ts`).
+Chemins relatifs (`base: ./`) : le site fonctionne quelle que soit la casse du nom du dépôt (`/Melokordia/`).
 
 ## Structure
 
