@@ -1,0 +1,16 @@
+import type { Notation } from '../storage/schema'
+
+/** Cordes à vide d'une guitare accordée normalement, de la plus grave (6) à la plus aiguë (1). */
+const OPEN_STRINGS = { 6: ['Mi', 'E'], 5: ['La', 'A'], 4: ['Ré', 'D'], 3: ['Sol', 'G'], 2: ['Si', 'B'], 1: ['Mi', 'E'] } as const
+
+export function openStringName(string: 1 | 2 | 3 | 4 | 5 | 6, notation: Notation): string {
+  return OPEN_STRINGS[string][notation === 'fr' ? 0 : 1]
+}
+
+/** Doigts de la main gauche : la couleur de chaque doigt est la même dans toute l'application. */
+export const FINGERS = [
+  { n: 1, name: 'Index', color: 'var(--color-finger-1)' },
+  { n: 2, name: 'Majeur', color: 'var(--color-finger-2)' },
+  { n: 3, name: 'Annulaire', color: 'var(--color-finger-3)' },
+  { n: 4, name: 'Auriculaire', color: 'var(--color-finger-4)' },
+] as const

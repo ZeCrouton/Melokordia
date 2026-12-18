@@ -1,0 +1,86 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+
+  /* Fonds : bleu nuit */
+  --color-night: #0d1325;
+  --color-deep: #131b33;
+  --color-slate: #1c2644;
+  --color-line: #2c3860;
+
+  /* Textes */
+  --color-ink: #eef1fa;
+  --color-mute: #a9b4d0;
+
+  /* Laiton : cordes, repères, progression */
+  --color-brass: #e3b36b;
+  --color-brass-dim: #6b5a3c;
+
+  /* Un doigt = une couleur, partout dans l'application */
+  --color-finger-1: #ff7a59;
+  --color-finger-2: #ffd23f;
+  --color-finger-3: #3dd9a0;
+  --color-finger-4: #4cc9f0;
+  --color-thumb: #b79cff;
+
+  --color-danger: #ff8a8a;
+}
+
+html {
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brass);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Une corde qui vibre une seule fois à l'arrivée sur l'accueil */
+@keyframes pluck {
+  0% { transform: scaleY(1); }
+  15% { transform: scaleY(3.2); }
+  30% { transform: scaleY(0.4); }
+  48% { transform: scaleY(2); }
+  66% { transform: scaleY(0.7); }
+  84% { transform: scaleY(1.3); }
+  100% { transform: scaleY(1); }
+}
+
+.string-line {
+  transform-origin: center;
+  animation: pluck 0.9s ease-out 1 both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .string-line { animation: none; }
+  * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+:root[data-motion='reduced'] .string-line { animation: none; }
+:root[data-motion='reduced'] * { transition-duration: 0.01ms !important; }

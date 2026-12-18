@@ -1,0 +1,96 @@
+export const SCHEMA_VERSION = 1
+
+export type Notation = 'fr' | 'en'
+export const GOALS = [5, 10, 15, 20] as const
+export type DailyGoal = (typeof GOALS)[number]
+
+export interface Settings {
+  notation: Notation
+  leftHanded: boolean
+  dailyGoalMin: DailyGoal
+  reduceMotion: boolean
+}
+
+export interface Session {
+  /** Jour local au format AAAA-MM-JJ */
+  date: string
+  minutes: number
+  xp: number
+}
+
+export interface Profile {
+  xp: number
+  lastLessonId: string | null
+  completedLessons: string[]
+}
+
+export interface SaveData {
+  app: 'melokordia'
+  schemaVersion: number
+  settings: Settings
+  profile: Profile
+  sessions: Session[]
+}
+
+export function defaultData(): SaveData {
+  return {
+    app: 'melokordia',
+    schemaVersion: SCHEMA_VERSION,
+    settings: { notation: 'fr', leftHanded: false, dailyGoalMin: 10, reduceMotion: false },
+    profile: { xp: 0, lastLessonId: null, completedLessons: [] },
+    sessions: [],
+  }
+}
+
+const isObj = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v)
+const num = (v: unknown, fallback: number) =>
+  typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : fallback
+
+/** Reconstruit des données valides à partir d'un objet inconnu : champ invalide = valeur par défaut. */
+export function sanitize(raw: unknown): SaveData {
+  const base = defaultData()
+  if (!isObj(raw)) return base
+  const s = isObj(raw.settings) ? raw.settings : {}
+  const p = isObj(raw.profile) ? raw.profile : {}
+  const sessions = Array.isArray(raw.sessions) ? raw.sessions : []
+  return {
+    app: 'melokordia',
+    schemaVersion: SCHEMA_VERSION,
+    settings: {
+      notation: s.notation === 'en' ? 'en' : 'fr',
+      leftHanded: s.leftHanded === true,
+      dailyGoalMin: GOALS.find((g) => g === s.dailyGoalMin) ?? base.settings.dailyGoalMin,
+      reduceMotion: s.reduceMotion === true,
+    },
+    profile: {
+      xp: num(p.xp, 0),
+      lastLessonId: typeof p.lastLessonId === 'string' ? p.lastLessonId : null,
+      completedLessons: Array.isArray(p.completedLessons)
+        ? p.completedLessons.filter((x): x is string => typeof x === 'string')
+        : [],
+    },
+    sessions: sessions.flatMap((x) =>
+      isObj(x) && typeof x.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date)
+        ? [{ date: x.date, minutes: num(x.minutes, 0), xp: num(x.xp, 0) }]
+        : [],
+    ),
+  }
+}
+
+/** Lit un fichier de sauvegarde exporté. Lève une Error au message lisible si le fichier n'est pas valable. */
+export function parseImport(text: string): SaveData {
+  let raw: unknown
+  try {
+    raw = JSON.parse(text)
+  } catch {
+    throw new Error("Ce fichier n'est pas une sauvegarde valable.")
+  }
+  if (!isObj(raw) || raw.app !== 'melokordia') {
+    throw new Error("Ce fichier ne vient pas de Melokordia.")
+  }
+  if (typeof raw.schemaVersion !== 'number' || raw.schemaVersion > SCHEMA_VERSION) {
+    throw new Error('Cette sauvegarde vient d’une version plus récente. Mets l’application à jour.')
+  }
+  return sanitize(raw)
+}
