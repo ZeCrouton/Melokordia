@@ -5,6 +5,8 @@ export interface Universe {
   summary: string
   /** Corde associée (6 = Mi grave … 1 = Mi aigu) : un univers par corde. */
   string: 1 | 2 | 3 | 4 | 5 | 6
+  /** Couleur de l'univers (variable CSS). */
+  color: string
   /** Identifiants des leçons, ajoutés à la phase 2. */
   lessonIds: string[]
 }
@@ -12,6 +14,7 @@ export interface Universe {
 export const UNIVERSES: Universe[] = [
   {
     id: 'decouvrir',
+    color: 'var(--color-u1)',
     order: 1,
     title: 'Découvrir sa guitare',
     summary: 'Les parties de la guitare, les six cordes, les frettes et l’accordage.',
@@ -20,6 +23,7 @@ export const UNIVERSES: Universe[] = [
   },
   {
     id: 'mains',
+    color: 'var(--color-u2)',
     order: 2,
     title: 'Bien positionner ses mains',
     summary: 'Tenir sa guitare, placer ses doigts, découvrir la main droite.',
@@ -28,6 +32,7 @@ export const UNIVERSES: Universe[] = [
   },
   {
     id: 'accords',
+    color: 'var(--color-u3)',
     order: 3,
     title: 'Apprendre les premiers accords',
     summary: 'Em, Am, C, G, D et E, un par un, avec leurs diagrammes.',
@@ -36,6 +41,7 @@ export const UNIVERSES: Universe[] = [
   },
   {
     id: 'rythme',
+    color: 'var(--color-u4)',
     order: 4,
     title: 'Apprendre le rythme',
     summary: 'La pulsation, les mouvements vers le bas et vers le haut, le métronome.',
@@ -44,6 +50,7 @@ export const UNIVERSES: Universe[] = [
   },
   {
     id: 'enchainer',
+    color: 'var(--color-u5)',
     order: 5,
     title: 'Enchaîner les accords et jouer',
     summary: 'Passer d’un accord à l’autre en rythme et accompagner un premier morceau.',
@@ -52,6 +59,7 @@ export const UNIVERSES: Universe[] = [
   },
   {
     id: 'progresser',
+    color: 'var(--color-u6)',
     order: 6,
     title: 'Progresser',
     summary: 'Accords barrés, arpèges, nouvelles rythmiques.',

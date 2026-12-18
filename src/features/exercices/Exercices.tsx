@@ -1,24 +1,26 @@
-const FAMILIES = [
-  ['Reconnaissance visuelle', 'Retrouver une corde, une frette, un accord ou un doigt.'],
-  ['Placement des doigts', 'Poser un doigt au bon endroit sur le manche virtuel.'],
-  ['Mémorisation des accords', 'Reconstituer un diagramme à partir du nom, et l’inverse.'],
-  ['Rythmes', 'Reproduire une suite de flèches vers le bas et vers le haut.'],
-  ['Changements d’accords', 'Passer d’un accord à l’autre dans un temps qui diminue.'],
-  ['Jeux de mémoire', 'Notes des cordes, séquences rythmiques, erreurs à repérer.'],
+import { PageHead } from '../../components/PageHead'
+
+const FAMILIES: [string, string, string][] = [
+  ['Reconnaissance visuelle', 'Retrouver une corde, une frette, un accord ou un doigt.', 'var(--color-u1)'],
+  ['Placement des doigts', 'Poser un doigt au bon endroit sur le manche virtuel.', 'var(--color-u2)'],
+  ['Mémorisation des accords', 'Reconstituer un diagramme à partir du nom, et l’inverse.', 'var(--color-u3)'],
+  ['Rythmes', 'Reproduire une suite de flèches vers le bas et vers le haut.', 'var(--color-u4)'],
+  ['Changements d’accords', 'Passer d’un accord à l’autre dans un temps qui diminue.', 'var(--color-u5)'],
+  ['Jeux de mémoire', 'Notes des cordes, séquences rythmiques, erreurs à repérer.', 'var(--color-u6)'],
 ]
 
 export function Exercices() {
   return (
-    <div>
-      <h1 className="text-4xl">Exercices</h1>
-      <p className="mt-2 text-lg text-mute">
-        Les exercices s’ouvrent avec les premières leçons. Voici les six familles qui t’attendent.
-      </p>
-      <ul className="mt-8 flex flex-col gap-6">
-        {FAMILIES.map(([title, text]) => (
-          <li key={title}>
-            <h2 className="text-xl">{title}</h2>
-            <p className="mt-1 text-mute">{text}</p>
+    <div className="flex flex-col gap-8">
+      <PageHead title="Exercices" say="Les exercices arrivent avec les premières leçons. Voici les six familles qui t’attendent !" />
+      <ul className="flex flex-col gap-4">
+        {FAMILIES.map(([title, text, color]) => (
+          <li key={title} className="sticker flex items-stretch gap-4 p-4">
+            <span className="w-3 shrink-0 rounded-full border-[3px] border-ink" style={{ background: color }} aria-hidden="true" />
+            <div>
+              <h2 className="text-xl">{title}</h2>
+              <p className="mt-1 font-semibold text-mute">{text}</p>
+            </div>
           </li>
         ))}
       </ul>

@@ -16,7 +16,7 @@ export function Segmented<T extends string | number | boolean>({
   onChange: (v: T) => void
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-2">
+    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-3">
       {options.map((o) => {
         const active = o.value === value
         return (
@@ -37,10 +37,13 @@ export function Segmented<T extends string | number | boolean>({
               const group = e.currentTarget.parentElement
               requestAnimationFrame(() => group?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus())
             }}
-            className={`min-h-12 rounded-xl border px-5 font-medium ${
-              active ? 'border-ink bg-ink text-night' : 'border-line bg-deep text-ink hover:border-mute'
-            }`}
+            className={`btn-soft ${active ? 'bg-sun' : ''}`}
           >
+            {active && (
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m4 12.500 5 5 11-11" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
             {o.label}
           </button>
         )

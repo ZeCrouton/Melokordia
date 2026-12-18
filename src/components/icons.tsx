@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react'
 
-function Icon({ children }: { children: ReactNode }) {
+function Icon({ children, size = 28 }: { children: ReactNode; size?: number }) {
   return (
     <svg
-      width="26"
-      height="26"
+      width={size}
+      height={size}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="2.4"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -51,17 +51,62 @@ export const GearIcon = () => (
     <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
   </Icon>
 )
+export const PlayIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+  </svg>
+)
 
-/** Logo : six cordes de plus en plus fines, un doigt posé dessus. */
-export function Logo({ size = 32 }: { size?: number }) {
+const filled = { fill: 'currentColor', stroke: 'currentColor', strokeWidth: 2, strokeLinejoin: 'round' as const }
+export const StarIcon = () => (
+  <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z" {...filled} />
+  </svg>
+)
+export const FlameIcon = () => (
+  <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 2.5c1 4 5.500 6 5.500 11a5.500 5.500 0 0 1-11 0c0-2.200 1-3.800 2.200-5 0 2 1 3 2 3 0-3.500-1-5.500 1.300-9z" {...filled} />
+  </svg>
+)
+export const CalendarIcon = () => (
+  <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="3.5" y="5" width="17" height="15.5" rx="3" {...filled} />
+    <path d="M8 3v4M16 3v4" stroke="#1d1347" strokeWidth="2.4" strokeLinecap="round" />
+    <path d="M3.5 10h17" stroke="#1d1347" strokeWidth="2" />
+  </svg>
+)
+
+/** Médiator : l'image du curseur de progression. */
+export function Pick({ size = 26, color = '#ffd23f' }: { size?: number; color?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <g stroke="#e3b36b" strokeLinecap="round">
-        {[14, 22, 30, 38, 46, 54].map((y, i) => (
-          <line key={y} x1="8" y1={y} x2="56" y2={y} strokeWidth={4 - i * 0.55} />
-        ))}
-      </g>
-      <circle cx="38" cy="30" r="7.5" fill="#ff7a59" stroke="#0d1325" strokeWidth="2.5" />
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 2.5c5 0 8.5 2.6 8.5 7 0 6-5.4 11-8.5 12-3.1-1-8.5-6-8.5-12 0-4.4 3.5-7 8.5-7z"
+        fill={color}
+        stroke="#1d1347"
+        strokeWidth="2.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+/** Logo : un médiator qui sourit. */
+export function Logo({ size = 40 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+      <path
+        d="M24 3c10 0 17 5.2 17 14 0 12-10.8 22-17 24-6.2-2-17-12-17-24C7 8.200 14 3 24 3z"
+        fill="#7b5cff"
+        stroke="#1d1347"
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+      <circle cx="17.500" cy="18" r="3.400" fill="#fff" />
+      <circle cx="30.500" cy="18" r="3.400" fill="#fff" />
+      <circle cx="18" cy="18.500" r="1.700" fill="#1d1347" />
+      <circle cx="31" cy="18.500" r="1.700" fill="#1d1347" />
+      <path d="M17.500 26q6.500 6 13 0" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
     </svg>
   )
 }

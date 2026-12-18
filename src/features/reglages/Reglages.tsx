@@ -1,4 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react'
+import { PageHead } from '../../components/PageHead'
 import { Segmented } from '../../components/Segmented'
 import { dayKey } from '../../engine/stats'
 import { useAppState } from '../../state/AppState'
@@ -6,16 +7,15 @@ import { GOALS, parseImport, type DailyGoal, type Notation } from '../../storage
 
 function Row({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
-    <div className="border-b border-line/70 py-6">
-      <h3 className="text-lg">{title}</h3>
-      {hint && <p className="mt-1 text-mute">{hint}</p>}
-      <div className="mt-3">{children}</div>
-    </div>
+    <section className="sticker p-4">
+      <h2 className="text-xl">{title}</h2>
+      {hint && <p className="mt-1 font-semibold text-mute">{hint}</p>}
+      <div className="mt-4">{children}</div>
+    </section>
   )
 }
 
-const button =
-  'inline-flex min-h-12 items-center rounded-xl border border-line bg-deep px-5 font-medium hover:border-mute'
+const button = 'btn-soft'
 
 export function Reglages() {
   const { data, update, replaceAll, reset } = useAppState()
@@ -48,8 +48,8 @@ export function Reglages() {
   }
 
   return (
-    <div>
-      <h1 className="text-4xl">Réglages</h1>
+    <div className="flex flex-col gap-5">
+      <PageHead title="Réglages" say="Règle l’appli à ta façon : tout se sauvegarde tout seul !" />
 
       <Row title="Noms des notes" hint="Do, Ré, Mi ou C, D, E : à toi de choisir.">
         <Segmented<Notation>
@@ -120,7 +120,14 @@ export function Reglages() {
             }}
           />
         </div>
-        <p role="status" className={`mt-3 ${message ? (message.ok ? 'text-finger-3' : 'text-danger') : 'sr-only'}`}>
+        <p
+          role="status"
+          className={
+            message
+              ? `mt-4 inline-block rounded-xl border-[3px] border-ink px-3 py-1 font-bold ${message.ok ? 'bg-mint' : 'bg-danger'}`
+              : 'sr-only'
+          }
+        >
           {message?.text}
         </p>
       </Row>
@@ -130,7 +137,7 @@ export function Reglages() {
           <div className="flex flex-wrap gap-3" role="group" aria-label="Confirmer l’effacement">
             <button
               type="button"
-              className="inline-flex min-h-12 items-center rounded-xl bg-danger px-5 font-bold text-night"
+              className="btn-soft bg-danger"
               onClick={() => {
                 void reset().then(() => {
                   setConfirmReset(false)
@@ -151,7 +158,7 @@ export function Reglages() {
         )}
       </Row>
 
-      <p className="mt-8 text-mute">
+      <p className="text-center font-semibold text-mute">
         Melokordia est gratuit, sans publicité, sans compte. Rien ne quitte ton appareil.
       </p>
     </div>
