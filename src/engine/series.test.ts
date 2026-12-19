@@ -15,7 +15,7 @@ describe('séries : mêmes garde-fous que les leçons', () => {
     const t = (s: string) => withNotes(s, notation)
     for (const f of quiz)
       for (const e of seriesPool(f.id, ALL)) {
-        expect(t(JSON.stringify(e))).not.toMatch(/\{[sc][:\d]|undefined|!|\b(bravo|oups|super|génial|relis|leçon|étape)\b/i)
+        expect(t(JSON.stringify(e))).not.toMatch(/\{[scn][:\d]|undefined|!|\b(bravo|oups|super|génial|relis|leçon|étape)\b/i)
         expect(t(e.explain).length, e.prompt).toBeGreaterThanOrEqual(45)
         expect(e.hint, e.prompt).toBeTruthy()
         if (e.type === 'choice') {
@@ -30,6 +30,8 @@ describe('séries : mêmes garde-fous que les leçons', () => {
   it('repère les doigts communs à deux accords', () => {
     expect(changeTip(['Em', 'E'])).toMatch(/^Le majeur et l’annulaire gardent/)
     expect(changeTip(['Em', 'Am'])).toMatch(/^Aucun doigt/)
+    // L'annulaire reste ; l'index, posé sur une corde puis couché, ne compte pas.
+    expect(changeTip(['C', 'F'])).toMatch(/^L’annulaire garde/)
     for (const a of CHORDS) for (const b of CHORDS) expect(changeTip([a.id, b.id])).not.toMatch(/undefined|!/)
   })
 })

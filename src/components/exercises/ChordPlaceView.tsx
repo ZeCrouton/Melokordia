@@ -1,7 +1,7 @@
 import { audio } from '../../audio/engine'
 import { ListenButton } from '../audio/controls'
 import { useState } from 'react'
-import { chordById, fretted } from '../../content/chords'
+import { barre, chordById, fretted } from '../../content/chords'
 import { withNotes } from '../../content/notes'
 import type { ChordExercise } from '../../content/types'
 import type { Pos } from '../../engine/fretboard'
@@ -58,7 +58,7 @@ export function ChordPlaceView({
     }
     const lines: string[] = []
     if (extra.length) lines.push(`À retirer ou déplacer : ${extra.map(describePos).join(' ; ')}.`)
-    if (missing.length) lines.push(missing.length === 1 ? 'Il te manque un doigt.' : `Il te manque ${missing.length} doigts.`)
+    if (missing.length) lines.push(missing.length === 1 ? 'Il te manque une case.' : `Il te manque ${missing.length} cases.`)
     setReport(lines)
     setFails((f) => f + 1)
     setState('wrong')
@@ -75,7 +75,7 @@ export function ChordPlaceView({
   return (
     <div>
       <h2 className="text-3xl">{t(ex.prompt)}</h2>
-      <p className="mt-2 font-semibold text-mute">Touche chaque case où il faut poser un doigt. Une seule case par corde.</p>
+      <p className="mt-2 font-semibold text-mute">Touche chaque case où il faut poser un doigt. Une seule case par corde.{barre(chord) && ' Pour l’index couché, touche chaque corde où aucun autre doigt n’appuie.'}</p>
       {state === 'idle' && (!fromMemory || fails > 0) && (
         <div className="mt-3">
           <button type="button" className="btn-soft !min-h-11 px-4 text-base" aria-expanded={model} onClick={() => setModel((m) => !m)}>

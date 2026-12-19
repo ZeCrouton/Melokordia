@@ -2,7 +2,7 @@ import type { Notation } from '../storage/schema'
 import { pitchName } from '../engine/fretboard'
 import type { Pos, StringNo } from '../engine/fretboard'
 
-export type ChordId = 'Em' | 'Am' | 'E' | 'A' | 'D' | 'C' | 'G' | 'Dm'
+export type ChordId = 'Em' | 'Am' | 'E' | 'A' | 'D' | 'C' | 'G' | 'Dm' | 'F'
 
 export interface Chord {
   id: ChordId
@@ -24,6 +24,7 @@ export const CHORDS: Chord[] = [
   { id: 'C', root: 0, minor: false, frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0] },
   { id: 'G', root: 7, minor: false, frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3] },
   { id: 'Dm', root: 2, minor: true, frets: [-1, -1, 0, 2, 3, 1], fingers: [0, 0, 0, 2, 3, 1] },
+  { id: 'F', root: 5, minor: false, frets: [1, 3, 3, 2, 1, 1], fingers: [1, 3, 4, 2, 1, 1] },
 ]
 
 /** Les accords de l'univers « Apprendre les premiers accords », dans l'ordre de CHORDS. */
@@ -53,6 +54,19 @@ export function fretted(c: Chord): (Pos & { finger: number })[] {
     if (c.frets[i] > 0) out.push({ string, fret: c.frets[i], finger: c.fingers[i] })
   })
   return out
+}
+
+/** Le barré d'un accord : la case où un même doigt appuie sur plusieurs cordes, de la plus grave à la plus aiguë. */
+export function barre(c: Chord): { fret: number; from: StringNo; to: StringNo } | null {
+  const held = fretted(c).filter((p, _, all) => all.some((q) => q !== p && q.finger === p.finger))
+  return held.length ? { fret: held[0].fret, from: held[0].string, to: held[held.length - 1].string } : null
+}
+
+/** Les deux cordes de la basse alternée : la fondamentale, puis la corde voisine (la 4 pour Sol, plus stable que la 5). */
+export function basses(c: Chord): [Pos, Pos] {
+  const root = STRING_ORDER[c.frets.findIndex((f) => f >= 0)]
+  const other = (c.id === 'G' ? 4 : root - 1) as StringNo
+  return [root, other].map((string) => ({ string, fret: c.frets[6 - string] })) as [Pos, Pos]
 }
 
 export function mutedStrings(c: Chord): StringNo[] {

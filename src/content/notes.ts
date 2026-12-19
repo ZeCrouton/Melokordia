@@ -1,4 +1,5 @@
 import type { Notation } from '../storage/schema'
+import { pitchName } from '../engine/fretboard'
 import { chordById, chordName } from './chords'
 import type { ChordId } from './chords'
 
@@ -17,9 +18,10 @@ export const FINGERS = [
   { n: 4, name: 'Auriculaire', color: 'var(--color-finger-4)' },
 ] as const
 
-/** Remplace {c:Em} par le nom de l'accord, et {s1} à {s6} par le nom de la note à vide de la corde, selon le réglage de notation. */
+/** Remplace {c:Em} par le nom de l'accord, {n:5} par celui de la note, et {s1} à {s6} par le nom de la note à vide de la corde, selon le réglage de notation. */
 export function withNotes(text: string, notation: Notation): string {
   return text
     .replace(/\{c:(\w+)\}/g, (_, id) => chordName(chordById(id as ChordId), notation))
+    .replace(/\{n:(\d+)\}/g, (_, n) => pitchName(Number(n), notation))
     .replace(/\{s([1-6])\}/g, (_, n) => openStringName(Number(n) as 1 | 2 | 3 | 4 | 5 | 6, notation))
 }

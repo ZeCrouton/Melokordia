@@ -24,7 +24,7 @@ Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engi
 
 ## Exactitude
 - Accords : la note la plus grave est la fondamentale, et seules les notes de l'accord sont jouées (testé).
-- Les notes sont écrites avec `{s1}`…`{s6}` et `{c:Em}` pour respecter la notation choisie (Do/C).
+- Les notes sont écrites avec `{s1}`…`{s6}`, `{c:Em}` et `{n:5}` (0 = Do, 5 = Fa) pour respecter la notation choisie (Do/C).
 - Toute affirmation musicale ou technique est vérifiée avant publication.
 
 ## Règles du cahier des charges (à respecter aussi)

@@ -1,7 +1,7 @@
 import type { Lesson } from '../types'
 import { choice, info, practice } from './helpers'
 
-/** Univers 6 : pour aller plus loin. Cet univers pourra être enrichi plus tard. */
+/** Univers 6 : pour aller plus loin. La suite est dans perfectionnement.ts. */
 export const PROGRESSER: Lesson[] = [
   {
     id: 'progresser-arpeges',
@@ -59,20 +59,9 @@ export const PROGRESSER: Lesson[] = [
         'Un premier barré, en case 1',
         [
           'Index sur les 6 cordes, case 1. Majeur : corde 3, case 2. Annulaire : corde 5, case 3. Petit doigt : corde 4, case 3.',
-          'C’est la forme de {c:E}, décalée d’une case vers la caisse : l’accord obtenu est un demi-ton plus haut.',
+          'C’est la forme de {c:E}, décalée d’une case vers la caisse : chaque note monte d’un demi-ton, et l’accord obtenu est {c:F}.',
         ],
-        {
-          kind: 'fretboard',
-          frets: 4,
-          marks: [
-            { string: 6, fret: 1, finger: 1 },
-            { string: 5, fret: 3, finger: 3 },
-            { string: 4, fret: 3, finger: 4 },
-            { string: 3, fret: 2, finger: 2 },
-            { string: 2, fret: 1, finger: 1 },
-            { string: 1, fret: 1, finger: 1 },
-          ],
-        },
+        { kind: 'chord', chord: 'F' },
       ),
       info('Difficile, et c’est normal', [
         'Les barrés demandent de la force et de la patience. Beaucoup de débutants y arrivent après plusieurs semaines, parfois plusieurs mois : ne te décourage pas.',
@@ -90,9 +79,6 @@ export const PROGRESSER: Lesson[] = [
         'Le côté de l’index, plus dur, appuie plus efficacement, surtout tout près de la barre.',
         'Relis l’étape « Difficile, et c’est normal ».',
       ),
-      info('Et maintenant ?', [
-        'Tu connais maintenant huit accords, plusieurs rythmiques, les arpèges et le principe du barré. Pour continuer : rejoue les leçons, invente tes propres grilles avec les accords que tu connais, et garde la main qui balance.',
-      ]),
       practice(
         'Teste ton index',
         [

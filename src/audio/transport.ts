@@ -1,5 +1,6 @@
+import { basses, chordById } from '../content/chords'
 import type { ChordId } from '../content/chords'
-import type { Strum } from '../content/types'
+import type { Melody, Stroke } from '../content/types'
 import { audio } from './engine'
 import { Scheduler, STEPS_PER_BAR } from './scheduler'
 
@@ -10,7 +11,9 @@ export interface TransportConfig {
   /** Clic de métronome sur chaque temps. */
   metronome: boolean
   /** Rythmique de 8 pas par mesure ; sans elle, seul le métronome sonne. */
-  pattern?: Strum[]
+  pattern?: Stroke[]
+  /** Mélodie jouée note par note, à la place des accords. */
+  melody?: Melody
   /** Un accord par mesure, répétés en boucle. */
   chords?: ChordId[]
   /** S'arrête seul après ce nombre de mesures. Sans lui, joue jusqu'à l'arrêt. */
@@ -21,7 +24,7 @@ export interface TransportConfig {
 
 export interface TransportState {
   playing: string | null
-  /** Case de la mesure en cours (0 à 7) et rang de l'accord joué (-1 pendant la mesure d'attente). */
+  /** Case de la mesure en cours (0 à 7) et rang de l'accord joué, ou de la mesure pour une mélodie (-1 pendant la mesure d'attente). */
   slot: number
   chord: number
 }
@@ -65,9 +68,15 @@ class Transport {
           return
         }
         const slot = step % STEPS_PER_BAR
-        const chordIdx = bar < 0 ? -1 : bar % chords.length
+        const chordIdx = bar < 0 ? -1 : cfg.melody ? bar : bar % chords.length
         const stroke = bar < 0 ? undefined : cfg.pattern?.[slot]
-        if (stroke === 'D' || stroke === 'U') audio.strum(chords[chordIdx], stroke, time)
+        if (stroke === 'D' || stroke === 'U') audio.strum(chords[chordIdx], stroke, time, { top: cfg.pattern?.includes('B1') ? 3 : 6 })
+        if (stroke === 'B1' || stroke === 'B2') {
+          const bass = basses(chordById(chords[chordIdx]))[stroke === 'B1' ? 0 : 1]
+          audio.pluck(bass.string, bass.fret, time)
+        }
+        const note = bar < 0 ? null : cfg.melody?.[bar * STEPS_PER_BAR + slot]
+        if (note) audio.note(note.string, note.fret, time)
         if (cfg.metronome && slot % 2 === 0) audio.click(slot === 0, time)
         // L'affichage suit le son : on le met à jour à l'heure exacte du pas, pas au moment où il a été programmé.
         this.visual.push(window.setTimeout(() => this.set({ playing: cfg.id, slot, chord: chordIdx }), Math.max(0, (time - audio.now()) * 1000)))
@@ -78,7 +87,7 @@ class Transport {
       // Arrêté ou remplacé pendant le chargement des sons : on ne démarre pas.
       if (this.scheduler === scheduler) scheduler.start()
     }
-    if (cfg.pattern) audio.whenReady(begin)
+    if (cfg.pattern || cfg.melody) audio.whenReady(begin)
     else begin()
   }
 

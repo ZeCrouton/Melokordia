@@ -7,6 +7,12 @@ export type GuitarPart = 'tete' | 'mecaniques' | 'manche' | 'frettes' | 'caisse'
 /** Un coup de main droite : D = vers le bas, U = vers le haut, - = on ne gratte pas. */
 export type Strum = 'D' | 'U' | '-'
 
+/** Un coup d'accompagnement : B1 et B2 sont les deux basses d'un accord, jouées seules. */
+export type Stroke = Strum | 'B1' | 'B2'
+
+/** Une note par croche, huit par mesure ; null laisse sonner la note précédente. */
+export type Melody = (Pos | null)[]
+
 export type Illustration =
   | { kind: 'parts'; highlight?: GuitarPart[] }
   | { kind: 'strings'; highlight?: 1 | 2 | 3 | 4 | 5 | 6 }
@@ -15,9 +21,13 @@ export type Illustration =
   /** Plusieurs accords côte à côte. */
   | { kind: 'chords'; chords: ChordId[] }
   /** Une mesure à 4 temps découpée en 8 : 1 et 2 et 3 et 4 et. */
-  | { kind: 'strum'; pattern: Strum[] }
+  | { kind: 'strum'; pattern: Stroke[]; chord?: ChordId }
   /** Une grille : un accord par mesure, avec une rythmique, qu'on peut écouter. */
-  | { kind: 'grille'; chords: ChordId[]; pattern: Strum[] }
+  | { kind: 'grille'; chords: ChordId[]; pattern: Stroke[] }
+  /** Une mélodie à écouter. `marks` : toutes les notes de la position, avec leur doigt. */
+  | { kind: 'melodie'; melody: Melody; frets: number; marks: (Pos & { finger: number })[] }
+  /** Une forme d'accord jouée derrière un capodastre, à comparer avec la même forme sans lui. */
+  | { kind: 'capo'; chord: ChordId; fret: number }
   /** La main gauche avec le numéro de chaque doigt. */
   | { kind: 'hand' }
   /** Une personne assise avec sa guitare. `bon` est la bonne position ; `annotated` ajoute les consignes. */
@@ -32,6 +42,7 @@ export type Illustration =
 /**
  * Dans tous les textes, {s1} à {s6} sont remplacés par le nom de la note à vide
  * de la corde correspondante (Mi, La… ou E, A…, selon le réglage de l'utilisateur).
+ * {c:Em} donne le nom d'un accord, et {n:5} celui d'une note (0 = Do, 5 = Fa, 11 = Si).
  */
 export interface ChoiceExercise {
   type: 'choice'

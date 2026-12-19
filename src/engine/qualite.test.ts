@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { CHORDS } from '../content/chords'
+import { barre, basses, CHORDS } from '../content/chords'
 import { LESSONS } from '../content/lessons'
-import { pitchAt, STRINGS } from './fretboard'
+import { PENTATONIQUE } from '../content/lessons/perfectionnement'
+import { pitchAt, samePos, STRINGS } from './fretboard'
 import { PRAISE, TRY_AGAIN } from '../components/exercises/feedback-texts'
 
 /** Garde-fous de qualité : voir CONTENU.md. Ils protègent le ton et l'exactitude du contenu. */
@@ -44,12 +45,42 @@ describe('exactitude des accords', () => {
       for (const { s, f } of sounded(c)) expect(tones.has(pitchAt(s, f)), `${c.id} corde ${s}`).toBe(true)
     }
   })
+  it('joue une basse alternée faite de la fondamentale puis d’une autre note de l’accord', () => {
+    for (const c of CHORDS) {
+      const [b1, b2] = basses(c)
+      expect(pitchAt(b1.string, b1.fret), c.id).toBe(c.root)
+      expect([(c.root + (c.minor ? 3 : 4)) % 12, (c.root + 7) % 12], c.id).toContain(pitchAt(b2.string, b2.fret))
+    }
+    expect(CHORDS.filter(barre).map((c) => c.id)).toEqual(['F'])
+  })
   it('écarte seulement des cordes graves qui n’ont pas la fondamentale pour socle', () => {
     for (const c of CHORDS) {
       const played = sounded(c).map((x) => x.s)
       const first = Math.max(...played)
       expect(played.every((s) => s <= first), c.id).toBe(true)
       expect(c.frets.slice(0, 6 - first).every((f) => f === -1), c.id).toBe(true)
+    }
+  })
+})
+
+describe('exactitude des mélodies', () => {
+  const melodies = LESSONS.flatMap((l) => l.steps.flatMap((s) => (s.kind !== 'exercise' && s.illustration?.kind === 'melodie' ? [s.illustration] : [])))
+  it('utilise la gamme pentatonique de La mineur : La, Do, Ré, Mi, Sol', () => {
+    expect([...new Set(PENTATONIQUE.map((p) => pitchAt(p.string, p.fret)))].sort((a, b) => a - b)).toEqual([0, 2, 4, 7, 9])
+    // Un doigt par case, à partir de la case 5.
+    for (const p of PENTATONIQUE) expect(p.finger).toBe(p.fret - 4)
+  })
+  it('ne joue que des notes montrées sur le manche, par mesures entières', () => {
+    expect(melodies.length).toBeGreaterThan(0)
+    for (const m of melodies) {
+      expect(m.melody.length % 8).toBe(0)
+      for (const n of m.melody) if (n) expect(m.marks.some((p) => samePos(p, n))).toBe(true)
+    }
+  })
+  it('termine les phrases sur la note annoncée : La pour la réponse', () => {
+    for (const m of melodies.slice(2)) {
+      const last = m.melody.findLast((n) => n !== null)!
+      expect(pitchAt(last.string, last.fret)).toBe(9)
     }
   })
 })

@@ -22,7 +22,7 @@ describe('contenu des leçons', () => {
       for (const l of LESSONS)
         for (const s of l.steps) {
           const all = JSON.stringify(s)
-          expect(withNotes(all, notation)).not.toMatch(/\{[sc][:\d]/)
+          expect(withNotes(all, notation)).not.toMatch(/\{[scn][:\d]/)
           if (s.kind !== 'exercise') continue
           const e = s.exercise
           expect(e.explain.length).toBeGreaterThan(0)

@@ -123,7 +123,7 @@ export class AudioEngine {
    * Gratte un accord. Vers le bas : de la corde 6 à la corde 1, plus lentement. Vers le haut : seulement les cordes
    * aiguës, de la 1 vers le bas, plus vite et plus doucement, comme à la vraie guitare.
    */
-  strum(id: ChordId, dir: 'D' | 'U', when = 0): void {
+  strum(id: ChordId, dir: 'D' | 'U', when = 0, { capo = 0, top = 6 }: { /** Case du capodastre. */ capo?: number; /** Ne gratte que les cordes les plus fines, en laissant sonner la basse. */ top?: number } = {}): void {
     const ctx = this.ensure()
     if (!ctx) return
     const notes = chordNotes(id)
@@ -131,18 +131,24 @@ export class AudioEngine {
     // Une corde en croix ne doit pas continuer à sonner depuis l'accord précédent.
     for (const s of [...this.ringing.keys()]) if (!notes.some((n) => n.string === s)) this.damp(s, start)
     if (dir === 'D') {
-      notes.forEach((n, i) => this.pluck(n.string, n.fret, start + i * 0.016, 1 - i * 0.04))
+      notes.slice(-top).forEach((n, i) => this.pluck(n.string, n.fret + capo, start + i * 0.016, 1 - i * 0.04))
     } else {
       notes
         .slice(-4)
         .reverse()
-        .forEach((n, i) => this.pluck(n.string, n.fret, start + i * 0.011, 0.72))
+        .forEach((n, i) => this.pluck(n.string, n.fret + capo, start + i * 0.011, 0.72))
     }
   }
 
+  /** Une note de mélodie : elle remplace la précédente, même jouée sur une autre corde. */
+  note(string: StringNo, fret: number, when: number): void {
+    for (const s of [...this.ringing.keys()]) this.damp(s, when)
+    this.pluck(string, fret, when)
+  }
+
   /** Fait entendre un accord : ses cordes grattées d'un seul coup, et rien d'autre. */
-  listenChord(id: ChordId): void {
-    if (this.ensure()) this.whenReady(() => this.strum(id, 'D'))
+  listenChord(id: ChordId, capo = 0): void {
+    if (this.ensure()) this.whenReady(() => this.strum(id, 'D', 0, { capo }))
   }
 
   /** Un clic de métronome. Le premier temps de la mesure est plus aigu et plus fort. */

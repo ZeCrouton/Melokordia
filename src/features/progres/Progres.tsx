@@ -39,7 +39,7 @@ export function Progres() {
           Un accord est maîtrisé quand tu l’as placé sans erreur lors de deux jours différents.
         </p>
         <ul className="mt-3 grid grid-cols-2 gap-2">
-          {CHORDS.filter((c) => BASE_CHORDS.includes(c.id)).map((c) => {
+          {CHORDS.filter((c) => BASE_CHORDS.includes(c.id) || profile.chordDays[c.id]?.length).map((c) => {
             const days = profile.chordDays[c.id]?.length ?? 0
             const state = isMastered(data, c.id) ? 'Maîtrisé' : days === 1 ? 'Un jour sur deux' : 'À travailler'
             return (

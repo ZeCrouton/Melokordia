@@ -1,4 +1,4 @@
-import type { Illustration, Strum } from '../content/types'
+import type { Illustration, Stroke } from '../content/types'
 import type { Notation } from '../storage/schema'
 import { ChordDiagram } from './ChordDiagram'
 import { Fretboard } from './Fretboard'
@@ -10,7 +10,9 @@ import { Posture } from './Posture'
 import { Pouce } from './Pouce'
 import { useId } from 'react'
 import { audio } from '../audio/engine'
+import { chordById, fretted } from '../content/chords'
 import type { ChordId } from '../content/chords'
+import { MelodyPlayer } from './audio/MelodyPlayer'
 import { GridPlayer, StrumPlayer } from './audio/Players'
 import { ListenButton, MutedNotice } from './audio/controls'
 import { StringsDiagram } from './StringsDiagram'
@@ -25,12 +27,25 @@ function ChordWithSound({ id, notation, leftHanded, size, hideName }: { id: Chor
   )
 }
 
-function StrumPicture({ pattern }: { pattern: Strum[] }) {
-  return <StrumPlayer id={useId()} pattern={pattern} />
+function StrumPicture({ pattern, chord }: { pattern: Stroke[]; chord?: ChordId }) {
+  return <StrumPlayer id={useId()} pattern={pattern} chord={chord} />
 }
 
-function GridPicture({ chords, pattern, notation, leftHanded }: { chords: ChordId[]; pattern: Strum[]; notation: Notation; leftHanded: boolean }) {
+function GridPicture({ chords, pattern, notation, leftHanded }: { chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean }) {
   return <GridPlayer id={useId()} chords={chords} pattern={pattern} notation={notation} leftHanded={leftHanded} />
+}
+
+/** La même forme d'accord, sans puis avec capodastre. */
+function CapoPicture({ chord, fret, notation, leftHanded }: { chord: ChordId; fret: number; notation: Notation; leftHanded: boolean }) {
+  const marks = fretted(chordById(chord)).map((p) => ({ ...p, fret: p.fret + fret }))
+  return (
+    <div className="flex flex-col gap-3">
+      <Fretboard frets={fret + 4} notation={notation} leftHanded={leftHanded} marks={marks} capo={fret} label={`Capodastre en case ${fret}, en barre noire, et les doigts de l’accord placés plus loin`} />
+      <ListenButton label="Écouter sans capodastre" playing={false} onPlay={() => audio.listenChord(chord)} className="w-full" />
+      <ListenButton label={`Écouter avec, en case ${fret}`} playing={false} onPlay={() => audio.listenChord(chord, fret)} className="w-full" />
+      <MutedNotice />
+    </div>
+  )
 }
 
 /** Affiche n'importe quel schéma de leçon. */
@@ -61,9 +76,13 @@ export function Picture({ it, notation, leftHanded }: { it: Illustration; notati
     case 'fretboard':
       return <Fretboard frets={it.frets} notation={notation} leftHanded={leftHanded} marks={it.marks} showNames={it.names} label="Schéma du manche" />
     case 'strum':
-      return <StrumPicture pattern={it.pattern} />
+      return <StrumPicture pattern={it.pattern} chord={it.chord} />
     case 'grille':
       return <GridPicture chords={it.chords} pattern={it.pattern} notation={notation} leftHanded={leftHanded} />
+    case 'melodie':
+      return <MelodyPlayer melody={it.melody} frets={it.frets} marks={it.marks} notation={notation} leftHanded={leftHanded} />
+    case 'capo':
+      return <CapoPicture chord={it.chord} fret={it.fret} notation={notation} leftHanded={leftHanded} />
     case 'hand':
       return <HandFingers leftHanded={leftHanded} />
     case 'posture':

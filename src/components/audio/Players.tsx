@@ -1,14 +1,15 @@
 import { useBpm, useTransport } from '../../audio/hooks'
 import { transport } from '../../audio/transport'
+import { basses, chordById } from '../../content/chords'
 import type { ChordId } from '../../content/chords'
-import type { Strum } from '../../content/types'
+import type { Stroke } from '../../content/types'
 import type { Notation } from '../../storage/schema'
 import { ChordDiagram } from '../ChordDiagram'
 import { StrumPattern } from '../StrumPattern'
 import { ListenButton, MutedNotice, TempoControl } from './controls'
 
 /** Une rythmique qu'on peut écouter : la case jouée s'allume au rythme du son. */
-export function StrumPlayer({ id, pattern, chord = 'Em', label = 'Rythmique', showTempo = true, showPattern = true }: { id: string; pattern: Strum[]; chord?: ChordId; label?: string; showTempo?: boolean; showPattern?: boolean }) {
+export function StrumPlayer({ id, pattern, chord = 'Em', label = 'Rythmique', showTempo = true, showPattern = true }: { id: string; pattern: Stroke[]; chord?: ChordId; label?: string; showTempo?: boolean; showPattern?: boolean }) {
   const { getBpm } = useBpm()
   const t = useTransport()
   const playing = t.playing === id
@@ -29,7 +30,7 @@ export function StrumPlayer({ id, pattern, chord = 'Em', label = 'Rythmique', sh
 }
 
 /** Une grille d'accords : un accord par mesure, surlignés à tour de rôle, avec le métronome. */
-export function GridPlayer({ id, chords, pattern, notation, leftHanded }: { id: string; chords: ChordId[]; pattern: Strum[]; notation: Notation; leftHanded: boolean }) {
+export function GridPlayer({ id, chords, pattern, notation, leftHanded }: { id: string; chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean }) {
   const { getBpm } = useBpm()
   const t = useTransport()
   const playing = t.playing === id
@@ -44,6 +45,7 @@ export function GridPlayer({ id, chords, pattern, notation, leftHanded }: { id: 
           >
             <span className="text-sm font-bold text-mute">Mesure {i + 1}</span>
             <ChordDiagram id={c} notation={notation} leftHanded={leftHanded} size="small" />
+            {pattern.includes('B1') && <span className="pb-1 text-sm font-bold">Basses : {basses(chordById(c)).map((b) => b.string).join(' puis ')}</span>}
           </li>
         ))}
       </ol>

@@ -32,6 +32,8 @@ interface Props {
   onPick?: (p: Pos) => void
   /** Écrit le nom de la note sur les pions qui n'ont pas de texte. */
   showNames?: boolean
+  /** Case où un capodastre serre toutes les cordes. */
+  capo?: number
   label: string
 }
 
@@ -39,7 +41,7 @@ interface Props {
  * Le manche vu de face, guitare debout : la tete en haut, la corde 6 (la plus grave) a gauche.
  * C'est la même vue que les diagrammes d'accords. Pour un gaucher, tout est reflété.
  */
-export function Fretboard({ frets, notation, leftHanded = false, marks = [], onPick, showNames = false, label }: Props) {
+export function Fretboard({ frets, notation, leftHanded = false, marks = [], onPick, showNames = false, capo, label }: Props) {
   const W = LEFT + 6 * COL + 8
   const nutY = LABELS + OPEN
   const endY = nutY + frets * ROW
@@ -84,6 +86,7 @@ export function Fretboard({ frets, notation, leftHanded = false, marks = [], onP
             {i + 1}
           </text>
         ))}
+        {capo && <rect x={LEFT + 3} y={cy(capo) - 2} width={6 * COL - 6} height={18} rx={9} fill={INK} />}
         {marks.map((m) => {
           const x = cx(m.string)
           const y = cy(m.fret)

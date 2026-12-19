@@ -64,7 +64,7 @@ export function Explorer() {
       </section>
 
       <section aria-labelledby="accords-titre" className="flex flex-col gap-4">
-        <h2 id="accords-titre" className="text-2xl">Les accords ouverts</h2>
+        <h2 id="accords-titre" className="text-2xl">Les accords</h2>
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {CHORDS.map((c) => (
             <li key={c.id} className="sticker flex flex-col items-center p-3">

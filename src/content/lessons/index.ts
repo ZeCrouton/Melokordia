@@ -4,6 +4,7 @@ import { ACCORDS_SUITE } from './accords-suite'
 import { DECOUVRIR } from './decouvrir'
 import { ENCHAINER } from './enchainer'
 import { ACCORDAGE, MAINS } from './mains'
+import { PERFECTIONNEMENT } from './perfectionnement'
 import { PROGRESSER } from './progresser'
 import { RYTHME } from './rythme'
 
@@ -17,6 +18,7 @@ export const LESSONS: Lesson[] = [
   ...RYTHME,
   ...ENCHAINER,
   ...PROGRESSER,
+  ...PERFECTIONNEMENT,
 ]
 
 export const lessonById = (id: string | undefined): Lesson | undefined => LESSONS.find((l) => l.id === id)

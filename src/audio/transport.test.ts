@@ -24,7 +24,31 @@ it('attend les sons avant de lancer une grille', () => {
   start()
   expect(strum).not.toHaveBeenCalled()
   finish()
-  expect(strum).toHaveBeenCalledWith('G', 'D', expect.any(Number))
+  expect(strum).toHaveBeenCalledWith('G', 'D', expect.any(Number), { top: 6 })
+})
+
+it('joue les basses seules, les cordes fines entre elles, et une mélodie note par note', () => {
+  const { strum, finish } = slowSounds()
+  const pluck = vi.spyOn(audio, 'pluck').mockImplementation(() => {})
+  const note = vi.spyOn(audio, 'note').mockImplementation(() => {})
+  const clock = vi.spyOn(audio, 'now').mockReturnValue(0)
+  vi.useFakeTimers()
+  const run = () => {
+    finish()
+    for (let t = 0; t < 4; t += 0.05) {
+      clock.mockReturnValue(t)
+      vi.advanceTimersByTime(25)
+    }
+  }
+  transport.start({ id: 'b', bpm: () => 120, metronome: false, pattern: ['B1', '-', 'D', '-', 'B2', '-', 'D', '-'], chords: ['G'], bars: 1 })
+  run()
+  expect(pluck.mock.calls.map((c) => c.slice(0, 2))).toEqual([[6, 3], [4, 0]])
+  expect(strum.mock.calls.map((c) => c[3])).toEqual([{ top: 3 }, { top: 3 }])
+  clock.mockReturnValue(0)
+  transport.start({ id: 'm', bpm: () => 120, metronome: false, melody: [{ string: 3, fret: 5 }, null, ...Array(7).fill(null), { string: 4, fret: 7 }, ...Array(6).fill(null)], bars: 2 })
+  run()
+  expect(note.mock.calls.map((c) => c.slice(0, 2))).toEqual([[3, 5], [4, 7]])
+  vi.useRealTimers()
 })
 
 it('ne démarre pas une grille arrêtée pendant le chargement', () => {

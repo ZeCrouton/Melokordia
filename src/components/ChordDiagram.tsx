@@ -1,4 +1,4 @@
-import { chordById, chordName, chordSymbol, fretted, mutedStrings, openStrings } from '../content/chords'
+import { barre, chordById, chordName, chordSymbol, fretted, mutedStrings, openStrings } from '../content/chords'
 import type { ChordId } from '../content/chords'
 import { FINGERS } from '../content/notes'
 import type { Notation } from '../storage/schema'
@@ -38,6 +38,7 @@ export function ChordDiagram({
   }
   const muted = mutedStrings(c)
   const open = openStrings(c)
+  const bar = barre(c)
   const desc = `Accord ${chordName(c, notation)}. ${fretted(c)
     .map((p) => `doigt ${p.finger} corde ${p.string} case ${p.fret}`)
     .join(', ')}.`
@@ -63,6 +64,9 @@ export function ChordDiagram({
             {s}
           </text>
         ))}
+        {bar && (
+          <line x1={colX(bar.from)} x2={colX(bar.to)} y1={TOP + (bar.fret - 0.5) * ROW} y2={TOP + (bar.fret - 0.5) * ROW} stroke={FINGERS[0].color} strokeWidth="20" strokeLinecap="round" />
+        )}
         {fretted(c).map((p) => (
           <g key={p.string}>
             <circle cx={colX(p.string) + 1.5} cy={TOP + (p.fret - 0.5) * ROW + 2.5} r="14.500" fill={INK} />

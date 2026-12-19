@@ -1,5 +1,5 @@
 import { UNIVERSES } from '../content/universes'
-import { BASE_CHORDS } from '../content/chords'
+import { CHORDS } from '../content/chords'
 import type { ChordId } from '../content/chords'
 import type { SaveData } from '../storage/schema'
 import { streak } from './stats'
@@ -22,7 +22,7 @@ export interface Badge {
 export const BADGES: Badge[] = [
   { id: 'premiere-lecon', title: 'Premier pas', how: 'Terminer une première leçon.', test: (d) => d.profile.completedLessons.length >= 1 },
   { id: 'premier-accord', title: 'Premier accord', how: 'Placer un accord sans aucune erreur.', test: (d) => Object.values(d.profile.chordDays).some((days) => days.length >= 1) },
-  { id: 'accord-maitrise', title: 'Accord maîtrisé', how: 'Placer le même accord sans erreur lors de deux jours différents.', test: (d) => BASE_CHORDS.some((c) => isMastered(d, c)) },
+  { id: 'accord-maitrise', title: 'Accord maîtrisé', how: 'Placer le même accord sans erreur lors de deux jours différents.', test: (d) => CHORDS.some((c) => isMastered(d, c.id)) },
   { id: 'six-accords', title: 'Six accords maîtrisés', how: 'Maîtriser ces six accords : mi mineur, la mineur, do, sol, ré et mi.', test: (d) => SIX_CHORDS.every((c) => isMastered(d, c)) },
   { id: 'changement', title: 'Changer d’accord', how: 'Terminer la leçon « Changer d’accord ».', test: (d) => done(d, 'enchainer-changer') },
   { id: 'grille', title: 'Première grille', how: 'Terminer la leçon « Suivre une grille d’accords ».', test: (d) => done(d, 'enchainer-grille') },

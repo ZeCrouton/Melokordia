@@ -64,7 +64,7 @@ export const UNIVERSES: Universe[] = [
     color: 'var(--color-u6)',
     order: 6,
     title: 'Progresser',
-    summary: 'Les arpèges et les accords barrés.',
+    summary: 'Arpèges, barrés, suites d’accords, contretemps, capodastre, basse alternée et premier solo.',
     string: 1,
     lessonIds: lessonIdsOf('progresser'),
   },

@@ -1,4 +1,4 @@
-import { chordById, fretted, openStrings } from '../content/chords'
+import { barre, chordById, fretted, openStrings } from '../content/chords'
 import type { Chord, ChordId } from '../content/chords'
 import { LESSONS } from '../content/lessons'
 import { FINGERS } from '../content/notes'
@@ -51,8 +51,12 @@ const capital = (s: string) => s[0].toUpperCase() + s.slice(1)
 const listed = (items: (string | number)[]) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}` : String(items[0]))
 
 const positions = (c: Chord) => fretted(c).map(describePos).join(' ; ')
-const fingering = (c: Chord) => fretted(c).map((p) => `${fingerName(p.finger)} (${p.finger}) sur la ${describePos(p)}`).join(' ; ')
-const shape = (c: Chord) => `${fretted(c).length} doigts et ${fretted(c).length + openStrings(c).length} cordes jouées`
+const fingering = (c: Chord) => {
+  const bar = barre(c)
+  const free = fretted(c).filter((p) => !bar || p.fret !== bar.fret)
+  return [...(bar ? [`l’index (1) en barré à la case ${bar.fret}`] : []), ...free.map((p) => `${fingerName(p.finger)} (${p.finger}) sur la ${describePos(p)}`)].join(' ; ')
+}
+const shape = (c: Chord) => `${new Set(fretted(c).map((p) => p.finger)).size} doigts et ${fretted(c).length + openStrings(c).length} cordes jouées`
 
 const openStringQuestion = (s: StringNo): Exercise => ({
   type: 'fret',
@@ -86,7 +90,8 @@ const tuningQuestion = (from: 6 | 5 | 4 | 3 | 2): Exercise => ({
 
 const fingerQuestions = (id: ChordId): Exercise[] => {
   const c = chordById(id)
-  return fretted(c).map((p) => ({
+  // Un doigt en barré touche plusieurs cordes : la question n'aurait pas une seule réponse.
+  return fretted(c).filter((p) => p.fret !== barre(c)?.fret).map((p) => ({
     type: 'fret',
     prompt: `Pour {c:${id}}, où poses-tu ${fingerName(p.finger)} (${p.finger}) ?`,
     frets: 4,
@@ -175,8 +180,9 @@ export function pickPair(known: ChordId[], previous: ChordId[] = []): [ChordId, 
 
 /** Ce que les doigts ont à faire entre deux accords : ceux qui restent posés, s'il y en a. */
 export function changeTip([a, b]: [ChordId, ChordId]): string {
-  const to = fretted(chordById(b))
-  const stay = fretted(chordById(a)).filter((p) => to.some((q) => q.string === p.string && q.fret === p.fret && q.finger === p.finger))
+  // Un doigt garde sa place s'il appuie exactement au même endroit : l'index posé sur une corde n'est pas l'index en barré.
+  const placed = (id: ChordId, finger: number) => fretted(chordById(id)).filter((p) => p.finger === finger).map(describePos).join()
+  const stay = fretted(chordById(a)).filter((p) => placed(a, p.finger) === placed(b, p.finger))
   if (!stay.length) return 'Aucun doigt ne garde sa place : lève-les tous d’un coup et pose-les d’un coup, pour que le changement tienne en un seul mouvement.'
   const names = capital(listed(stay.map((p) => fingerName(p.finger))))
   return `${names} ${stay.length > 1 ? 'gardent leur' : 'garde sa'} place dans les deux accords : laisse-${stay.length > 1 ? 'les posés' : 'le posé'}, tu auras moins de doigts à déplacer.`

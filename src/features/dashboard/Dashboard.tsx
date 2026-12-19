@@ -170,7 +170,7 @@ export function Dashboard() {
             <h2 id="titre-cordes" className="text-3xl">
               Ton parcours
             </h2>
-            <p className="mt-1 font-semibold text-mute">{settings.mode === 'perfectionnement' ? 'Des changements d’accords jusqu’aux accords barrés. Les bases restent ouvertes dans « Mon parcours ».' : 'Six univers, comme les six cordes. On commence par la plus grave.'}</p>
+            <p className="mt-1 font-semibold text-mute">{settings.mode === 'perfectionnement' ? 'Des changements d’accords jusqu’à ton premier solo. Les bases restent ouvertes dans « Mon parcours ».' : 'Six univers, comme les six cordes. On commence par la plus grave.'}</p>
           </div>
           <ol className="flex flex-col gap-4">
             {universes.map((u) => (
