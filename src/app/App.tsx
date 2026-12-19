@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom'
-import { UpdateBanner } from '../components/UpdateBanner'
+import { Offline } from '../components/Offline'
 import { useAudioSettings } from '../audio/hooks'
 import { transport } from '../audio/transport'
 import { AppStateProvider, useAppState } from '../state/AppState'
@@ -55,7 +55,7 @@ export default function App() {
     <AppStateProvider>
       <HashRouter>
         <AudioSync />
-        <UpdateBanner />
+        <Offline />
         <Screens />
       </HashRouter>
     </AppStateProvider>

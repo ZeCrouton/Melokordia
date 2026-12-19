@@ -4,8 +4,8 @@ const CACHE = 'melokordia-__VERSION__'
 const FILES = __FILES__
 
 self.addEventListener('install', (e) => {
-  // Pas de skipWaiting automatique : la nouvelle version attend que l'élève choisisse de l'activer.
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)))
+  // La nouvelle version prend la main dès qu'elle est prête, sans recharger la page ouverte : la progression est dans IndexedDB, hors de ce cache.
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()))
 })
 
 self.addEventListener('activate', (e) => {
@@ -24,7 +24,12 @@ self.addEventListener('message', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return
-  e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === 'navigate' ? caches.match('./index.html') : null) || fetch(req)),
-  )
+  // Une page s'ouvre toujours depuis le réseau (donc à jour) ; le cache ne sert qu'hors connexion ou si le réseau tarde.
+  // Aucune réponse ne doit échouer à cause du cache : au pire, on retombe sur le réseau.
+  const cached = (url) => caches.match(url, { ignoreSearch: true }).catch(() => undefined)
+  const answer =
+    req.mode === 'navigate'
+      ? Promise.race([fetch(req), new Promise((_, no) => setTimeout(no, 4000))]).catch(() => cached('./index.html').then((hit) => hit || fetch(req)))
+      : cached(req).then((hit) => hit || fetch(req))
+  e.respondWith(answer)
 })
