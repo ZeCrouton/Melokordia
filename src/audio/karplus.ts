@@ -25,17 +25,17 @@ const BODY: [number, number, number][] = [
   [392, 0.05, 0.45],
   [530, 0.04, 0.4],
   [715, 0.03, 0.4],
-  [980, 0.022, 0.4],
-  [1370, 0.016, 0.4],
-  [1920, 0.012, 0.45],
-  [2750, 0.009, 0.5],
-  [3900, 0.006, 0.4],
+  [980, 0.022, 0.22],
+  [1370, 0.016, 0.18],
+  [1920, 0.012, 0.14],
+  [2750, 0.009, 0.11],
+  [3900, 0.006, 0.06],
 ]
 
 /** Une corde qui vibre. `t60` : durée des graves en secondes ; les aigus (3 kHz) s'éteignent bien plus vite. */
 function vibrate(excitation: Float32Array, freq: number, sampleRate: number, t60: number, total: number): Float32Array {
   const loss = 10 ** (-3 / (freq * t60))
-  const treble = 10 ** (-3 / (freq * Math.min(1.3, t60 * 0.4))) / loss
+  const treble = 10 ** (-3 / (freq * Math.min(0.35, t60 * 0.4))) / loss
   const c = Math.min(0.5, (1 - treble * treble) / (1 - Math.cos((2 * Math.PI * 3000) / sampleRate)))
   const b = (1 - Math.sqrt(1 - 2 * c)) / 2
   // Longueur exacte de la boucle, fraction d'échantillon comprise : sinon les notes aiguës sonnent faux.
@@ -66,13 +66,15 @@ export function pluckSamples(freq: number, sampleRate: number, seconds = 3.2): F
 
   // Le coup de médiator, au-dessus de la rosace : à un cinquième de la corde, certaines harmoniques disparaissent.
   const noise = new Float32Array(period)
-  const soft = Math.exp((-2 * Math.PI * 4200) / sampleRate)
+  const soft = Math.exp((-2 * Math.PI * 1700) / sampleRate)
   let low = 0
+  let low2 = 0
   let mean = 0
   for (let i = 0; i < period; i++) {
     low = low * soft + (rand() * 2 - 1) * (1 - soft)
-    noise[i] = low
-    mean += low / period
+    low2 = low2 * soft + low * (1 - soft) // filtré deux fois : une attaque ronde, sans claquement métallique
+    noise[i] = low2
+    mean += low2 / period
   }
   const pick = Math.max(1, Math.round(period * 0.2))
   const excitation = noise.map((v, i) => v - mean - (noise[(i - pick + period) % period] - mean) * 0.8)
@@ -86,7 +88,7 @@ export function pluckSamples(freq: number, sampleRate: number, seconds = 3.2): F
   let prev = 0
   for (let i = 0; i < total; i++) {
     const s = fast[i] * 0.55 + slow[i] * 0.45
-    out[i] = (s - prev * 0.7) * 0.5 // son direct : surtout le brillant, la caisse apporte le corps
+    out[i] = (s - prev * 0.7) * 0.15 // son direct : le brillant, gardé discret ; la caisse apporte le corps
     prev = s
   }
   for (const [f, time, level] of BODY) {
