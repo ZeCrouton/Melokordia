@@ -189,4 +189,100 @@ export const DECOUVRIR: Lesson[] = [
       },
     ],
   },
+  {
+    id: 'decouvrir-manche',
+    universeId: 'decouvrir',
+    title: 'Le manche et les cases',
+    summary: 'Les frettes forment des cases : tu apprends à les compter et à y trouver les notes.',
+    minutes: 5,
+    steps: [
+      {
+        kind: 'info',
+        title: 'Les cases, c’est ce qui change la note',
+        body: [
+          'Les barres de métal du manche s’appellent les frettes. L’espace entre deux frettes est une case.',
+          'On compte les cases depuis la tête : la case 1 est la plus proche du sillet. Une corde à vide, c’est la case 0.',
+        ],
+        illustration: { kind: 'fretboard', frets: 5, marks: [{ string: 3, fret: 0, label: '0' }, { string: 3, fret: 1, label: '1' }, { string: 3, fret: 2, label: '2' }, { string: 3, fret: 3, label: '3' }] },
+      },
+      {
+        kind: 'info',
+        title: 'Une case plus loin, un cran plus haut',
+        body: [
+          'Quand tu appuies sur une case, tu raccourcis la corde et la note monte. Chaque case monte d’un cran, qu’on appelle un demi-ton.',
+          'Sur la corde 6 : à vide c’est {s6}, case 1 c’est un cran plus haut, case 3 c’est le {s3}.',
+        ],
+        illustration: { kind: 'fretboard', frets: 5, names: true, marks: [{ string: 6, fret: 0 }, { string: 6, fret: 1 }, { string: 6, fret: 3 }] },
+      },
+      {
+        kind: 'info',
+        title: 'Les points du manche',
+        body: [
+          'Les petits points sur le manche marquent les cases 3, 5, 7, 9 et 12. Ils t’évitent de compter à chaque fois.',
+          'La case 12 est spéciale : elle joue la même note que la corde à vide, mais une octave plus haut.',
+        ],
+        illustration: { kind: 'fretboard', frets: 12, marks: [] },
+      },
+      {
+        kind: 'exercise',
+        exercise: {
+          type: 'fret',
+          prompt: 'Touche la corde 5 à vide.',
+          frets: 5,
+          targets: [{ string: 5, fret: 0 }],
+          explain: 'À vide, c’est la zone à gauche du sillet : tu ne poses aucun doigt.',
+          hint: 'Cherche la case 0 de la 5e ligne en partant du haut.',
+        },
+      },
+      {
+        kind: 'exercise',
+        exercise: {
+          type: 'fret',
+          prompt: 'Touche la case 3 de la corde 1.',
+          frets: 5,
+          targets: [{ string: 1, fret: 3 }],
+          explain: 'La corde 1 est tout en bas, et la case 3 est la troisième frette depuis le sillet.',
+          hint: 'La corde 1 est la ligne du bas. Compte trois cases depuis le sillet.',
+        },
+      },
+      {
+        kind: 'exercise',
+        exercise: {
+          type: 'choice',
+          prompt: 'Quand tu montes d’une case, que fait le son ?',
+          options: [
+            { text: 'Il monte d’un cran' },
+            { text: 'Il descend d’un cran', why: 'Au contraire : plus tu vas vers la caisse, plus le son est aigu.' },
+            { text: 'Il ne change pas', why: 'Si, appuyer sur une case raccourcit la corde et change la note.' },
+            { text: 'Il double d’un coup', why: 'Un seul cran à la fois. Il faut douze cases pour monter d’une octave.' },
+          ],
+          answer: 0,
+          explain: 'Chaque case monte d’un demi-ton, un petit cran vers l’aigu.',
+          hint: 'La corde devient plus courte.',
+        },
+      },
+      {
+        kind: 'exercise',
+        exercise: {
+          type: 'fret',
+          prompt: 'Sur la corde 6, trouve la note {s3}.',
+          frets: 5,
+          targets: [{ string: 6, fret: 3 }],
+          explain: 'Il faut monter de 3 cases depuis la corde 6 à vide. Cette note est la même que la corde 3 à vide.',
+          hint: 'Regarde les points du manche : la note est sur le premier.',
+        },
+      },
+      {
+        kind: 'exercise',
+        exercise: {
+          type: 'fret',
+          prompt: 'Sur la corde 6, trouve la même note que la corde 5 à vide ({s5}).',
+          frets: 7,
+          targets: [{ string: 6, fret: 5 }],
+          explain: 'La case 5 de la corde 6 joue la même note que la corde 5 à vide. C’est l’astuce qui sert à accorder la guitare.',
+          hint: 'Elle se trouve sur le deuxième point du manche.',
+        },
+      },
+    ],
+  },
 ]

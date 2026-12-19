@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ExerciseView } from '../../components/exercises/ExerciseView'
+import { ChordDiagram } from '../../components/ChordDiagram'
+import { Fretboard } from '../../components/Fretboard'
 import { GuitarParts } from '../../components/GuitarParts'
 import { CloseIcon, StarIcon } from '../../components/icons'
 import { Mascot } from '../../components/Mascot'
@@ -15,8 +17,17 @@ import { dayKey } from '../../engine/stats'
 import { useAppState } from '../../state/AppState'
 import type { Notation } from '../../storage/schema'
 
-function Picture({ it, notation }: { it: Illustration; notation: Notation }) {
-  return it.kind === 'parts' ? <GuitarParts highlight={it.highlight} /> : <StringsDiagram notation={notation} highlight={it.highlight} />
+function Picture({ it, notation, leftHanded }: { it: Illustration; notation: Notation; leftHanded: boolean }) {
+  switch (it.kind) {
+    case 'parts':
+      return <GuitarParts highlight={it.highlight} />
+    case 'strings':
+      return <StringsDiagram notation={notation} highlight={it.highlight} />
+    case 'chord':
+      return <ChordDiagram id={it.chord} notation={notation} leftHanded={leftHanded} />
+    case 'fretboard':
+      return <Fretboard frets={it.frets} notation={notation} leftHanded={leftHanded} marks={it.marks} showNames={it.names} label="Schéma du manche" />
+  }
 }
 
 interface Summary {
@@ -133,7 +144,7 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
           <h1 ref={(el) => { heading.current = el }} tabIndex={-1} className="text-3xl outline-none">
             {t(step.title)}
           </h1>
-          {step.illustration && <Picture it={step.illustration} notation={notation} />}
+          {step.illustration && <Picture it={step.illustration} notation={notation} leftHanded={data.settings.leftHanded} />}
           {step.body.map((p) => (
             <p key={p} className="text-lg font-semibold leading-snug">
               {t(p)}
@@ -152,6 +163,7 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
             key={idx}
             exercise={step.exercise}
             notation={notation}
+            leftHanded={data.settings.leftHanded}
             step={idx}
             onContinue={(f) => {
               const next = [...fails, f]

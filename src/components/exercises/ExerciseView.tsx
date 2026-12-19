@@ -2,21 +2,26 @@ import type { Exercise } from '../../content/types'
 import type { Notation } from '../../storage/schema'
 import { ChoiceView } from './ChoiceView'
 import { MatchView } from './MatchView'
+import { ChordPlaceView } from './ChordPlaceView'
+import { FretView } from './FretView'
 import { OrderView } from './OrderView'
 
 /** Affiche n'importe quel exercice. `onContinue` reçoit le nombre d'erreurs avant la bonne réponse. */
 export function ExerciseView({
   exercise,
   notation,
+  leftHanded,
   step,
   onContinue,
 }: {
   exercise: Exercise
   notation: Notation
+  leftHanded: boolean
   step: number
   onContinue: (fails: number) => void
 }) {
   const common = { notation, step, onContinue }
+  const hand = { ...common, leftHanded }
   switch (exercise.type) {
     case 'choice':
       return <ChoiceView ex={exercise} {...common} />
@@ -24,5 +29,9 @@ export function ExerciseView({
       return <MatchView ex={exercise} {...common} />
     case 'order':
       return <OrderView ex={exercise} {...common} />
+    case 'fret':
+      return <FretView ex={exercise} {...hand} />
+    case 'chord':
+      return <ChordPlaceView ex={exercise} {...hand} />
   }
 }

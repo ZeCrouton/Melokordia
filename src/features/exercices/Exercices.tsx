@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { PageHead } from '../../components/PageHead'
 
 const FAMILIES: [string, string, string][] = [
@@ -13,6 +14,9 @@ export function Exercices() {
   return (
     <div className="flex flex-col gap-8">
       <PageHead title="Exercices" say="Pour l’instant, les exercices se font dans les leçons. Les séries d’entraînement libres arrivent bientôt. Voici les six familles prévues !" />
+      <Link to="/explorer" className="btn-pop w-full">
+        Explorer le manche et les accords
+      </Link>
       <ul className="flex flex-col gap-4">
         {FAMILIES.map(([title, text, color]) => (
           <li key={title} className="sticker flex items-stretch gap-4 p-4">

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { LESSONS, lessonIdsOf } from '../content/lessons'
+import { CHORDS } from '../content/chords'
 import { withNotes } from '../content/notes'
 import { UNIVERSES } from '../content/universes'
 import { defaultData } from '../storage/schema'
@@ -21,7 +22,7 @@ describe('contenu des leçons', () => {
       for (const l of LESSONS)
         for (const s of l.steps) {
           const all = JSON.stringify(s)
-          expect(withNotes(all, notation)).not.toMatch(/\{s\d\}/)
+          expect(withNotes(all, notation)).not.toMatch(/\{[sc][:\d]/)
           if (s.kind !== 'exercise') continue
           const e = s.exercise
           expect(e.explain.length).toBeGreaterThan(0)
@@ -41,11 +42,20 @@ describe('contenu des leçons', () => {
             expect(e.items.length).toBeGreaterThanOrEqual(2)
             expect(new Set(e.items).size).toBe(e.items.length)
           }
+          if (e.type === 'fret') {
+            expect(e.targets.length).toBeGreaterThan(0)
+            for (const p of e.targets) {
+              expect(p.fret).toBeGreaterThanOrEqual(0)
+              expect(p.fret).toBeLessThanOrEqual(e.frets)
+            }
+          }
+          if (e.type === 'chord') expect(CHORDS.some((c) => c.id === e.chord)).toBe(true)
         }
     }
   })
   it('relie les leçons à leur univers', () => {
-    expect(lessonIdsOf('decouvrir').length).toBe(2)
+    expect(lessonIdsOf('decouvrir').length).toBe(3)
+    expect(lessonIdsOf('accords').length).toBe(1)
     expect(UNIVERSES[0].lessonIds).toEqual(lessonIdsOf('decouvrir'))
   })
 })

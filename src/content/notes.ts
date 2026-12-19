@@ -1,4 +1,6 @@
 import type { Notation } from '../storage/schema'
+import { chordById, chordSymbol } from './chords'
+import type { ChordId } from './chords'
 
 /** Cordes à vide d'une guitare accordée normalement, de la plus grave (6) à la plus aiguë (1). */
 const OPEN_STRINGS = { 6: ['Mi', 'E'], 5: ['La', 'A'], 4: ['Ré', 'D'], 3: ['Sol', 'G'], 2: ['Si', 'B'], 1: ['Mi', 'E'] } as const
@@ -15,7 +17,9 @@ export const FINGERS = [
   { n: 4, name: 'Auriculaire', color: 'var(--color-finger-4)' },
 ] as const
 
-/** Remplace {s1} à {s6} par le nom de la note à vide de la corde, selon le réglage de notation. */
+/** Remplace {c:Em} par le nom de l'accord, et {s1} à {s6} par le nom de la note à vide de la corde, selon le réglage de notation. */
 export function withNotes(text: string, notation: Notation): string {
-  return text.replace(/\{s([1-6])\}/g, (_, n) => openStringName(Number(n) as 1 | 2 | 3 | 4 | 5 | 6, notation))
+  return text
+    .replace(/\{c:(\w+)\}/g, (_, id) => chordSymbol(chordById(id as ChordId), notation))
+    .replace(/\{s([1-6])\}/g, (_, n) => openStringName(Number(n) as 1 | 2 | 3 | 4 | 5 | 6, notation))
 }

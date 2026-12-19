@@ -1,9 +1,14 @@
+import type { ChordId } from './chords'
+import type { Pos } from '../engine/fretboard'
+
 /** Pièces de la guitare représentées sur le schéma. */
 export type GuitarPart = 'tete' | 'mecaniques' | 'manche' | 'frettes' | 'caisse' | 'rosace' | 'chevalet'
 
 export type Illustration =
   | { kind: 'parts'; highlight?: GuitarPart[] }
   | { kind: 'strings'; highlight?: 1 | 2 | 3 | 4 | 5 | 6 }
+  | { kind: 'chord'; chord: ChordId }
+  | { kind: 'fretboard'; frets: number; marks: (Pos & { label?: string })[]; names?: boolean }
 
 /**
  * Dans tous les textes, {s1} à {s6} sont remplacés par le nom de la note à vide
@@ -38,7 +43,27 @@ export interface OrderExercise {
   hint?: string
 }
 
-export type Exercise = ChoiceExercise | MatchExercise | OrderExercise
+/** Toucher une case du manche : `targets` liste toutes les cases acceptées. */
+export interface FretExercise {
+  type: 'fret'
+  prompt: string
+  frets: number
+  targets: Pos[]
+  /** Affiche le nom de la note sur les cases pointées une fois validé. */
+  explain: string
+  hint?: string
+}
+
+/** Placer ses doigts : l'élève touche chaque case de l'accord, une par corde. */
+export interface ChordExercise {
+  type: 'chord'
+  prompt: string
+  chord: ChordId
+  explain: string
+  hint?: string
+}
+
+export type Exercise = ChoiceExercise | MatchExercise | OrderExercise | FretExercise | ChordExercise
 
 export type Step =
   | { kind: 'info'; title: string; body: string[]; illustration?: Illustration }
