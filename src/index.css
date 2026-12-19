@@ -85,6 +85,13 @@ h3 {
     box-shadow: 0 5px 0 var(--color-ink);
   }
 
+  /* Simple information : même trait, sans l'ombre dure qui annonce qu'on peut appuyer */
+  .tile {
+    background: var(--color-paper);
+    border: 3px solid var(--color-ink);
+    border-radius: 22px;
+  }
+
   /* Gros bouton qui s'enfonce quand on appuie */
   .btn-pop,
   .btn-soft {

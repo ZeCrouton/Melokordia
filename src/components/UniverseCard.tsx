@@ -11,12 +11,10 @@ export function UniverseCard({
   u,
   settings,
   completed,
-  detailed = false,
 }: {
   u: Universe
   settings: Settings
   completed: string[]
-  detailed?: boolean
 }) {
   const p = universeProgress(u, completed)
   const pct = Math.round(p * 100)
@@ -33,7 +31,7 @@ export function UniverseCard({
       </span>
       <div className="min-w-0">
         <h3 className="text-xl">{u.title}</h3>
-        {detailed && <p className="mt-1 text-mute">{u.summary}</p>}
+        <p className="mt-1 text-mute">{u.summary}</p>
         <div
           className="relative mt-2 h-7"
           style={settings.leftHanded ? { transform: 'scaleX(-1)' } : undefined}
@@ -55,8 +53,7 @@ export function UniverseCard({
         </div>
         <p className="mt-1 text-sm font-semibold text-mute">
           {pct} %, corde de {note}
-          {detailed && !ready && ' · Leçons en préparation'}
-          {detailed && ready && ` · ${u.lessonIds.length} leçons`}
+          {ready ? ` · ${u.lessonIds.length} leçons` : ' · Leçons en préparation'}
         </p>
       </div>
     </div>

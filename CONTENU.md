@@ -29,6 +29,7 @@ Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engi
 - Chaque nouvelle leçon où l'on joue a au moins un exercice de travail (testé). Un nouvel accord reçoit les siens automatiquement.
 - Un exercice se répète guitare en main et n'est pas la copie de la pratique de la leçon : il va plus loin.
 - Son critère de réussite se constate sans aide : un nombre de fois, une durée, un résultat audible. C'est l'élève qui juge.
+- Pendant le minuteur, l'écran se regarde les mains prises : le schéma et le temps ensemble, le but juste en dessous. Seule une longue mélodie peut demander de défiler ; le temps reste alors visible. Les consignes se lisent avant.
 - La séance est recommandée, jamais obligatoire, et ne donne pas d'XP.
 
 ## Exactitude

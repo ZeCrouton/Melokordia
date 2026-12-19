@@ -27,12 +27,12 @@ function ChordWithSound({ id, notation, leftHanded, size, hideName }: { id: Chor
   )
 }
 
-function StrumPicture({ pattern, chord }: { pattern: Stroke[]; chord?: ChordId }) {
-  return <StrumPlayer id={useId()} pattern={pattern} chord={chord} />
+function StrumPicture({ pattern, chord, compact }: { pattern: Stroke[]; chord?: ChordId; compact?: boolean }) {
+  return <StrumPlayer id={useId()} pattern={pattern} chord={chord} showTempo={!compact} />
 }
 
-function GridPicture({ chords, pattern, notation, leftHanded }: { chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean }) {
-  return <GridPlayer id={useId()} chords={chords} pattern={pattern} notation={notation} leftHanded={leftHanded} />
+function GridPicture({ chords, pattern, notation, leftHanded, compact }: { chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
+  return <GridPlayer id={useId()} chords={chords} pattern={pattern} notation={notation} leftHanded={leftHanded} compact={compact} />
 }
 
 /** La même forme d'accord, sans puis avec capodastre. */
@@ -48,8 +48,8 @@ function CapoPicture({ chord, fret, notation, leftHanded }: { chord: ChordId; fr
   )
 }
 
-/** Affiche n'importe quel schéma de leçon. */
-export function Picture({ it, notation, leftHanded }: { it: Illustration; notation: Notation; leftHanded: boolean }) {
+/** Affiche n'importe quel schéma de leçon. `compact` : version resserrée, sans réglage du tempo, quand l'écran autour le propose déjà. */
+export function Picture({ it, notation, leftHanded, compact }: { it: Illustration; notation: Notation; leftHanded: boolean; compact?: boolean }) {
   switch (it.kind) {
     case 'parts':
       return <GuitarParts highlight={it.highlight} />
@@ -76,11 +76,11 @@ export function Picture({ it, notation, leftHanded }: { it: Illustration; notati
     case 'fretboard':
       return <Fretboard frets={it.frets} notation={notation} leftHanded={leftHanded} marks={it.marks} showNames={it.names} label="Schéma du manche" />
     case 'strum':
-      return <StrumPicture pattern={it.pattern} chord={it.chord} />
+      return <StrumPicture pattern={it.pattern} chord={it.chord} compact={compact} />
     case 'grille':
-      return <GridPicture chords={it.chords} pattern={it.pattern} notation={notation} leftHanded={leftHanded} />
+      return <GridPicture chords={it.chords} pattern={it.pattern} notation={notation} leftHanded={leftHanded} compact={compact} />
     case 'melodie':
-      return <MelodyPlayer melody={it.melody} frets={it.frets} marks={it.marks} notation={notation} leftHanded={leftHanded} />
+      return <MelodyPlayer melody={it.melody} frets={it.frets} marks={it.marks} notation={notation} leftHanded={leftHanded} compact={compact} />
     case 'capo':
       return <CapoPicture chord={it.chord} fret={it.fret} notation={notation} leftHanded={leftHanded} />
     case 'hand':

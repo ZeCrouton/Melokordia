@@ -10,8 +10,8 @@ import { ListenButton, MutedNotice, TempoControl } from './controls'
 
 const COUNTS = ['1', 'et', '2', 'et', '3', 'et', '4', 'et']
 
-/** Une mélodie à écouter et à suivre : la note jouée s'allume sur le manche et dans le tableau des cordes et des cases. */
-export function MelodyPlayer({ melody, frets, marks, notation, leftHanded }: { melody: Melody; frets: number; marks: (Pos & { finger?: number })[]; notation: Notation; leftHanded: boolean }) {
+/** `compact` : sans tempo, et les temps ne sont écrits qu'une fois. Une mélodie à écouter et à suivre : la note jouée s'allume sur le manche et dans le tableau des cordes et des cases. */
+export function MelodyPlayer({ melody, frets, marks, notation, leftHanded, compact = false }: { melody: Melody; frets: number; marks: (Pos & { finger?: number })[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
   const id = useId()
   const { getBpm } = useBpm()
   const t = useTransport()
@@ -22,7 +22,7 @@ export function MelodyPlayer({ melody, frets, marks, notation, leftHanded }: { m
   const bars = Array.from({ length: Math.ceil(melody.length / 8) }, (_, b) => melody.slice(b * 8, b * 8 + 8))
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className={`flex flex-col ${compact ? 'gap-2' : 'gap-4'}`}>
       <Fretboard
         frets={frets}
         notation={notation}
@@ -32,10 +32,13 @@ export function MelodyPlayer({ melody, frets, marks, notation, leftHanded }: { m
       />
       {bars.map((bar, b) => (
         <table key={b} className="w-full table-fixed border-separate border-spacing-x-1 border-spacing-y-0.5 text-center font-display font-semibold">
-          <caption className="mb-1 text-left text-base">Mesure {b + 1}</caption>
-          <thead>
+          <caption className={compact ? 'sr-only' : 'mb-1 text-left text-base'}>Mesure {b + 1}</caption>
+          <colgroup>
+            <col className="w-14" />
+          </colgroup>
+          <thead className={compact && b > 0 ? 'sr-only' : undefined}>
             <tr>
-              <th scope="col" className="w-14 text-left text-sm text-mute">
+              <th scope="col" className="text-left text-sm text-mute">
                 Temps
               </th>
               {COUNTS.map((c, i) => (
@@ -68,7 +71,7 @@ export function MelodyPlayer({ melody, frets, marks, notation, leftHanded }: { m
         onStop={() => transport.stop()}
         className="w-full"
       />
-      <TempoControl />
+      {!compact && <TempoControl />}
       <MutedNotice />
     </div>
   )

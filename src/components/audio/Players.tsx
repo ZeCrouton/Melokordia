@@ -1,6 +1,6 @@
 import { useBpm, useTransport } from '../../audio/hooks'
 import { transport } from '../../audio/transport'
-import { basses, chordById } from '../../content/chords'
+import { basses, chordById, chordName } from '../../content/chords'
 import type { ChordId } from '../../content/chords'
 import type { Stroke } from '../../content/types'
 import type { Notation } from '../../storage/schema'
@@ -29,22 +29,30 @@ export function StrumPlayer({ id, pattern, chord = 'Em', label = 'Rythmique', sh
   )
 }
 
-/** Une grille d'accords : un accord par mesure, surlignés à tour de rôle, avec le métronome. */
-export function GridPlayer({ id, chords, pattern, notation, leftHanded }: { id: string; chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean }) {
+/** Une grille d'accords : un accord par mesure, surlignés à tour de rôle, avec le métronome. `compact` : sans tempo, et une grille longue ne montre chaque schéma qu'une fois. */
+export function GridPlayer({ id, chords, pattern, notation, leftHanded, compact = false }: { id: string; chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
   const { getBpm } = useBpm()
   const t = useTransport()
   const playing = t.playing === id
+  const short = compact && chords.length > 4
   return (
     <div className="flex flex-col gap-3">
-      <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Grille d’accords, une case par mesure">
+      {short && (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {[...new Set(chords)].map((c) => (
+            <ChordDiagram key={c} id={c} notation={notation} leftHanded={leftHanded} size="small" />
+          ))}
+        </div>
+      )}
+      <ol className={`grid gap-2 sm:grid-cols-4 ${short ? 'grid-cols-4' : 'grid-cols-2'}`} aria-label="Grille d’accords, une case par mesure">
         {chords.map((c, i) => (
           <li
             key={i}
-            className={`sticker flex flex-col items-center p-1 transition-colors ${playing && t.chord === i ? 'bg-sun' : ''}`}
+            className={`tile flex flex-col items-center p-1 transition-colors ${playing && t.chord === i ? 'bg-sun' : ''}`}
             aria-current={playing && t.chord === i ? 'step' : undefined}
           >
-            <span className="text-sm font-bold text-mute">Mesure {i + 1}</span>
-            <ChordDiagram id={c} notation={notation} leftHanded={leftHanded} size="small" />
+            <span className={short ? 'sr-only' : 'text-sm font-bold text-mute'}>Mesure {i + 1}</span>
+            {short ? <span className="text-center font-display text-sm font-semibold leading-tight">{chordName(chordById(c), notation)}</span> : <ChordDiagram id={c} notation={notation} leftHanded={leftHanded} size="small" />}
             {pattern.includes('B1') && <span className="pb-1 text-sm font-bold">Basses : {basses(chordById(c)).map((b) => b.string).join(' puis ')}</span>}
           </li>
         ))}
@@ -57,7 +65,7 @@ export function GridPlayer({ id, chords, pattern, notation, leftHanded }: { id: 
         onStop={() => transport.stop()}
         className="w-full"
       />
-      <TempoControl />
+      {!compact && <TempoControl />}
       <MutedNotice />
     </div>
   )

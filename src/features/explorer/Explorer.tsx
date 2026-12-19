@@ -7,6 +7,7 @@ import type { Mark } from '../../components/Fretboard'
 import { PageHead } from '../../components/PageHead'
 import { Segmented } from '../../components/Segmented'
 import { CHORDS } from '../../content/chords'
+import { FINGERS } from '../../content/notes'
 import { STRINGS, describePos, isNatural, noteName, pitchAt, positionsOf } from '../../engine/fretboard'
 import type { Pos } from '../../engine/fretboard'
 import { useAppState } from '../../state/AppState'
@@ -63,11 +64,31 @@ export function Explorer() {
         <MutedNotice />
       </section>
 
+      <section aria-labelledby="titre-doigts" className="tile p-4">
+        <h2 id="titre-doigts" className="text-2xl">
+          Un doigt, une couleur
+        </h2>
+        <p className="mt-1 font-semibold text-mute">Main {leftHanded ? 'droite' : 'gauche'} : chaque doigt garde son numéro et sa couleur sur tous les schémas.</p>
+        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {FINGERS.map((f) => (
+            <li key={f.n} className="flex items-center gap-2 font-bold">
+              <span
+                className="grid size-11 place-items-center rounded-full border-[3px] border-ink font-display text-xl font-bold shadow-[0_3px_0_var(--color-ink)]"
+                style={{ background: f.color }}
+              >
+                {f.n}
+              </span>
+              {f.name}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section aria-labelledby="accords-titre" className="flex flex-col gap-4">
         <h2 id="accords-titre" className="text-2xl">Les accords</h2>
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {CHORDS.map((c) => (
-            <li key={c.id} className="sticker flex flex-col items-center p-3">
+            <li key={c.id} className="tile flex flex-col items-center p-3">
               <ChordDiagram id={c.id} notation={notation} leftHanded={leftHanded} size="small" />
             </li>
           ))}

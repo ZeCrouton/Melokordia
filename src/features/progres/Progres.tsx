@@ -10,8 +10,6 @@ export function Progres() {
   const { profile, sessions } = data
   const lvl = levelInfo(profile.xp)
   const stats: [string, string, string][] = [
-    ['Niveau', `${lvl.level}, ${lvl.title}`, 'var(--color-sun)'],
-    ['Expérience', `${profile.xp} XP`, 'var(--color-bubble)'],
     ['Leçons terminées', String(profile.completedLessons.length), 'var(--color-sky)'],
     ['Série en cours', `${streak(sessions)} j`, 'var(--color-mint)'],
     ['Jours de pratique', String(practiceDays(sessions)), 'var(--color-sun)'],
@@ -24,9 +22,39 @@ export function Progres() {
     <div className="flex flex-col gap-8">
       <PageHead title="Mes progrès" say="Ton parcours, ta régularité et ce qu’il te reste à consolider." />
 
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {/* Sans parcours, il n'y a pas d'XP à gagner : le niveau n'aurait pas de sens. */}
+      {data.settings.mode !== 'libre' && (
+        <div className="tile flex items-center gap-4 p-4">
+          <span className="sticker-text grid size-16 shrink-0 place-items-center rounded-full border-[3px] border-ink bg-grape font-display text-4xl font-bold shadow-[0_3px_0_var(--color-ink)]">
+            {lvl.level}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-xl font-semibold">
+              Niveau {lvl.level} : {lvl.title}
+            </p>
+            <div
+              className="mt-2 h-5 overflow-hidden rounded-full border-[3px] border-ink bg-lilac"
+              role="progressbar"
+              aria-label="Progression vers le niveau suivant"
+              aria-valuemin={0}
+              aria-valuemax={lvl.xpForLevel}
+              aria-valuenow={lvl.xpIntoLevel}
+            >
+              <div
+                className="h-full bg-sun"
+                style={{ width: `${Math.max(0, lvl.ratio) * 100}%`, borderRight: lvl.ratio > 0 ? '3px solid var(--color-ink)' : undefined }}
+              />
+            </div>
+            <p className="mt-1 text-sm font-semibold text-mute">
+              {lvl.xpIntoLevel} sur {lvl.xpForLevel} XP pour le niveau suivant
+            </p>
+          </div>
+        </div>
+      )}
+
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {stats.map(([label, value, color]) => (
-          <div key={label} className="sticker p-3" style={{ background: color }}>
+          <div key={label} className="tile p-3" style={{ background: color }}>
             <dt className="text-sm font-bold">{label}</dt>
             <dd className="font-display text-2xl font-bold">{value}</dd>
           </div>
@@ -43,7 +71,7 @@ export function Progres() {
             const days = profile.chordDays[c.id]?.length ?? 0
             const state = isMastered(data, c.id) ? 'Maîtrisé' : days === 1 ? 'Un jour sur deux' : 'À travailler'
             return (
-              <li key={c.id} className={`sticker p-2 ${days >= 2 ? 'bg-mint' : ''}`}>
+              <li key={c.id} className={`tile p-2 ${days >= 2 ? 'bg-mint' : ''}`}>
                 <p className="font-display text-lg font-semibold">{chordName(c, notation)}</p>
                 <p className="text-sm font-bold">{state}</p>
               </li>

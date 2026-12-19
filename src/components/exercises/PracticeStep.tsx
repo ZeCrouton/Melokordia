@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useBpm, useTransport } from '../../audio/hooks'
 import { transport } from '../../audio/transport'
 import { ListenButton, MutedNotice, TempoControl } from '../audio/controls'
@@ -6,6 +6,7 @@ import { withNotes } from '../../content/notes'
 import type { Illustration } from '../../content/types'
 import { duration } from '../../engine/stats'
 import type { Notation } from '../../storage/schema'
+import { PlayIcon } from '../icons'
 import { Picture } from '../Picture'
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
@@ -22,6 +23,7 @@ function useScreenOn(on: boolean) {
 /**
  * « À toi de jouer » : l'application ne peut pas entendre la guitare, c'est donc l'élève qui dit qu'il a essayé.
  * Un minuteur facultatif sert à jouer en boucle pendant un temps donné, sans jamais bloquer ni pénaliser.
+ * Pendant le minuteur, il ne reste que ce qui se regarde en jouant : le schéma, le but et le temps, toujours visible en bas.
  * En séance de travail (`onJudge`), l'élève dit en plus si l'exercice est acquis.
  */
 export function PracticeStep({
@@ -64,6 +66,16 @@ export function PracticeStep({
   const clicking = t2.playing === clickId
   const running = left !== null && left > 0 && !paused
   useScreenOn(running)
+  const playing = left !== null
+  const card = useRef<HTMLElement>(null)
+  const pauseButton = useRef<HTMLButtonElement>(null)
+
+  // Le bouton de départ est sous les consignes : au lancement, on remonte au schéma.
+  useEffect(() => {
+    if (!playing) return
+    card.current?.scrollIntoView({ block: 'start' })
+    pauseButton.current?.focus({ preventScroll: true })
+  }, [playing])
 
   // Le métronome s'arrête avec le minuteur, et quand on quitte l'étape.
   useEffect(() => {
@@ -88,46 +100,33 @@ export function PracticeStep({
     transport.stop()
   }
 
+  const instructions = body.map((p) => (
+    <p key={p} className="text-lg font-semibold leading-snug">
+      {t(p)}
+    </p>
+  ))
+
   return (
-    <section className="sticker flex flex-col gap-4 p-5">
-      <p className="w-fit rounded-full border-[3px] border-ink bg-mint px-3 py-1 font-display text-base font-semibold">{tag}</p>
-      <h1 ref={headingRef} tabIndex={-1} className="text-3xl outline-none">
+    <section ref={card} className="sticker flex scroll-mt-3 flex-col gap-4 p-5">
+      {!playing && <p className="w-fit rounded-full border-[3px] border-ink bg-mint px-3 py-1 font-display text-base font-semibold">{tag}</p>}
+      <h1 ref={headingRef} tabIndex={-1} className={`${playing ? 'text-2xl' : 'text-3xl'} outline-none`}>
         {t(title)}
       </h1>
-      {illustration && <Picture it={illustration} notation={notation} leftHanded={leftHanded} />}
-      {body.map((p) => (
-        <p key={p} className="text-lg font-semibold leading-snug">
-          {t(p)}
-        </p>
-      ))}
+      {illustration && <Picture it={illustration} notation={notation} leftHanded={leftHanded} compact={seconds !== undefined} />}
+      {!playing && instructions}
       {goal && (
         <p className="rounded-2xl border-[3px] border-ink bg-sky p-3 text-lg font-semibold leading-snug">
           <strong className="block font-display">C’est acquis quand</strong>
           {t(goal)}
         </p>
       )}
-      {seconds !== undefined && (
-        <div className="sticker bg-sun p-4 text-center">
-          {left === null ? (
-            <button type="button" className="btn-soft w-full" onClick={play}>
-              Jouer pendant {duration(seconds)}
-            </button>
-          ) : left > 0 ? (
-            <>
-              <p role="timer" className="font-display text-4xl font-bold">
-                {clock(left)}
-              </p>
-              <button type="button" className="btn-soft mt-3 w-full" onClick={paused ? play : pause}>
-                {paused ? 'Reprendre' : 'Pause'}
-              </button>
-            </>
-          ) : null}
-          <p role="status" className="font-display text-2xl font-bold">
-            {left === 0 ? 'Temps écoulé.' : ''}
-          </p>
-        </div>
+      {seconds !== undefined && !playing && (
+        <button type="button" className="btn-pop w-full" onClick={play}>
+          <PlayIcon />
+          Jouer pendant {duration(seconds)}
+        </button>
       )}
-      {seconds !== undefined && (
+      {seconds !== undefined && left !== 0 && (
         <div className="flex flex-col gap-3">
           <TempoControl />
           <label className="flex items-center gap-3 font-semibold">
@@ -145,22 +144,49 @@ export function PracticeStep({
           <MutedNotice />
         </div>
       )}
-      {onJudge && seconds !== undefined && left !== null ? (
-        <div className="mt-2 flex flex-col gap-3">
-          <button type="button" className="btn-pop w-full" onClick={() => onJudge(true, seconds - left)}>
-            C’est acquis
-          </button>
-          <button type="button" className="btn-soft w-full" onClick={() => onJudge(false, seconds - left)}>
-            À retravailler
-          </button>
+      {playing && (
+        <details className="font-semibold">
+          <summary className="min-h-11 cursor-pointer py-2 font-bold">Revoir les consignes</summary>
+          <div className="flex flex-col gap-3">{instructions}</div>
+        </details>
+      )}
+      {seconds !== undefined && left !== null ? (
+        <div className="sticker sticky bottom-3 z-10 flex flex-col gap-3 bg-sun p-3">
+          {left > 0 && (
+            <div className="flex items-center justify-between gap-4">
+              <p role="timer" className="pl-2 font-display text-4xl font-bold tabular-nums">
+                {clock(left)}
+              </p>
+              <button ref={pauseButton} type="button" className="btn-soft flex-1" onClick={paused ? play : pause}>
+                {paused ? 'Reprendre' : 'Pause'}
+              </button>
+            </div>
+          )}
+          <p role="status" className={left === 0 ? 'text-center font-display text-2xl font-bold' : 'sr-only'}>
+            {left === 0 ? 'Temps écoulé' : ''}
+          </p>
+          {!running && (onJudge ? (
+            <div className="flex gap-3">
+              <button type="button" className="btn-soft flex-auto whitespace-nowrap !px-2" onClick={() => onJudge(false, seconds - left)}>
+                À retravailler
+              </button>
+              <button type="button" className="btn-soft flex-auto whitespace-nowrap !bg-mint !px-2" onClick={() => onJudge(true, seconds - left)}>
+                C’est acquis
+              </button>
+            </div>
+          ) : (
+            <button type="button" className="btn-soft w-full" onClick={onDone}>
+              J’ai essayé, on continue
+            </button>
+          ))}
         </div>
       ) : onJudge ? (
         <button type="button" className="btn-soft mt-2 w-full" onClick={onDone}>
           Passer cet exercice
         </button>
       ) : (
-        <button type="button" className="btn-pop mt-2 w-full" onClick={onDone}>
-          {seconds !== undefined && left === null ? 'Passer le minuteur' : 'J’ai essayé, on continue'}
+        <button type="button" className={`${seconds === undefined ? 'btn-pop' : 'btn-soft'} mt-2 w-full`} onClick={onDone}>
+          {seconds !== undefined ? 'Passer le minuteur' : 'J’ai essayé, on continue'}
         </button>
       )}
     </section>

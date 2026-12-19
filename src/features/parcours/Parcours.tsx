@@ -29,7 +29,7 @@ export function Parcours() {
     <ol className="flex flex-col gap-8">
       {universes.map((u) => (
         <li key={u.id} className="flex flex-col gap-3">
-          <UniverseCard u={u} settings={data.settings} completed={done} detailed />
+          <UniverseCard u={u} settings={data.settings} completed={done} />
           {u.lessonIds.length > 0 && (
             <ul className="ml-4 flex flex-col gap-3 border-l-[3px] border-dashed border-ink/40 pl-4">
               {u.lessonIds.map((id) => {
