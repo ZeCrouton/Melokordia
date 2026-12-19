@@ -57,10 +57,15 @@ export function ChoiceView({
               aria-checked={picked === o.i}
               disabled={isWrong || state !== 'idle'}
               onClick={() => setPicked(o.i)}
-              className={`btn-soft min-h-16 w-full justify-start px-5 text-left text-xl ${
+              className={`btn-soft w-full px-5 text-left text-xl ${o.picture ? 'flex-col gap-1 py-3' : 'min-h-16 justify-start'} ${
                 isRight ? 'bg-mint' : selected ? 'bg-sun' : isWrong ? 'bg-lilac-2 line-through opacity-70' : ''
               }`}
             >
+              {o.picture && (
+                <span aria-hidden="true" className="pointer-events-none block w-full">
+                  <Picture it={o.picture} notation={notation} leftHanded={leftHanded} />
+                </span>
+              )}
               {t(o.text)}
               {isWrong && <span className="sr-only"> (mauvaise réponse)</span>}
             </button>

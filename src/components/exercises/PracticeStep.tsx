@@ -6,7 +6,7 @@ import { Picture } from '../Picture'
 
 /**
  * « À toi de jouer » : l'application ne peut pas entendre la guitare, c'est donc l'élève qui dit qu'il a essayé.
- * Un chrono facultatif aide à s'y tenir, sans jamais bloquer ni pénaliser.
+ * Un minuteur facultatif sert à jouer en boucle pendant un temps donné, sans jamais bloquer ni pénaliser.
  */
 export function PracticeStep({
   title,
@@ -52,17 +52,17 @@ export function PracticeStep({
         <div className="sticker bg-sun p-4 text-center" aria-live="polite">
           {left === null ? (
             <button type="button" className="btn-soft w-full" onClick={() => setLeft(seconds)}>
-              Lancer le chrono ({seconds} s)
+              Jouer pendant {seconds} s
             </button>
           ) : left > 0 ? (
             <p className="font-display text-4xl font-bold">{left} s</p>
           ) : (
-            <p className="font-display text-2xl font-bold">Chrono terminé, bravo !</p>
+            <p className="font-display text-2xl font-bold">Temps écoulé, bravo !</p>
           )}
         </div>
       )}
       <button type="button" className="btn-pop mt-2 w-full" onClick={onDone}>
-        {seconds !== undefined && left === null ? 'Passer le chrono' : 'J’ai essayé, on continue'}
+        {seconds !== undefined && left === null ? 'Passer le minuteur' : 'J’ai essayé, on continue'}
       </button>
     </section>
   )

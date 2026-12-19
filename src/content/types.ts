@@ -10,7 +10,7 @@ export type Strum = 'D' | 'U' | '-'
 export type Illustration =
   | { kind: 'parts'; highlight?: GuitarPart[] }
   | { kind: 'strings'; highlight?: 1 | 2 | 3 | 4 | 5 | 6 }
-  | { kind: 'chord'; chord: ChordId }
+  | { kind: 'chord'; chord: ChordId; hideName?: boolean }
   | { kind: 'fretboard'; frets: number; marks: (Pos & { label?: string; finger?: number })[]; names?: boolean }
   /** Plusieurs accords côte à côte. */
   | { kind: 'chords'; chords: ChordId[] }
@@ -18,6 +18,14 @@ export type Illustration =
   | { kind: 'strum'; pattern: Strum[] }
   /** La main gauche avec le numéro de chaque doigt. */
   | { kind: 'hand' }
+  /** Une personne assise avec sa guitare. `bon` est la bonne position ; `annotated` ajoute les consignes. */
+  | { kind: 'posture'; variant: 'bon' | 'manche-bas' | 'manche-plat'; annotated?: boolean }
+  /** Un doigt posé sur une corde, vu de dessus, dans une case. */
+  | { kind: 'appui'; variant: 'bon' | 'loin' | 'sur-barre' | 'plat' }
+  /** Le manche vu par le bout, avec la place du pouce. */
+  | { kind: 'pouce'; variant: 'derriere' | 'dessus' }
+  /** Le médiator tenu entre le pouce et l'index. */
+  | { kind: 'mediator'; variant: 'bon' | 'trop-sort' }
 
 /**
  * Dans tous les textes, {s1} à {s6} sont remplacés par le nom de la note à vide
@@ -27,7 +35,7 @@ export interface ChoiceExercise {
   type: 'choice'
   prompt: string
   /** `why` explique pourquoi un mauvais choix est faux. */
-  options: { text: string; why?: string }[]
+  options: { text: string; why?: string; picture?: Illustration }[]
   /** Indice de la bonne réponse dans `options`. */
   answer: number
   explain: string
@@ -83,7 +91,16 @@ export interface StrumExercise {
   hint?: string
 }
 
-export type Exercise = ChoiceExercise | MatchExercise | OrderExercise | FretExercise | ChordExercise | StrumExercise
+/** Toucher une pièce sur le dessin de la guitare. */
+export interface PartExercise {
+  type: 'part'
+  prompt: string
+  target: GuitarPart
+  explain: string
+  hint?: string
+}
+
+export type Exercise = PartExercise | ChoiceExercise | MatchExercise | OrderExercise | FretExercise | ChordExercise | StrumExercise
 
 export type Step =
   | { kind: 'info'; title: string; body: string[]; illustration?: Illustration }

@@ -4,6 +4,10 @@ import { ChordDiagram } from './ChordDiagram'
 import { Fretboard } from './Fretboard'
 import { GuitarParts } from './GuitarParts'
 import { HandFingers } from './HandFingers'
+import { Appui } from './Appui'
+import { Mediator } from './Mediator'
+import { Posture } from './Posture'
+import { Pouce } from './Pouce'
 import { StrumPattern } from './StrumPattern'
 import { StringsDiagram } from './StringsDiagram'
 
@@ -15,7 +19,7 @@ export function Picture({ it, notation, leftHanded }: { it: Illustration; notati
     case 'strings':
       return <StringsDiagram notation={notation} highlight={it.highlight} leftHanded={leftHanded} />
     case 'chord':
-      return <ChordDiagram id={it.chord} notation={notation} leftHanded={leftHanded} />
+      return <ChordDiagram id={it.chord} notation={notation} leftHanded={leftHanded} hideName={it.hideName} />
     case 'chords':
       return (
         <div className="grid grid-cols-2 gap-4">
@@ -30,5 +34,13 @@ export function Picture({ it, notation, leftHanded }: { it: Illustration; notati
       return <StrumPattern pattern={it.pattern} />
     case 'hand':
       return <HandFingers />
+    case 'posture':
+      return <Posture variant={it.variant} annotated={it.annotated} />
+    case 'appui':
+      return <Appui variant={it.variant} />
+    case 'pouce':
+      return <Pouce variant={it.variant} />
+    case 'mediator':
+      return <Mediator variant={it.variant} />
   }
 }

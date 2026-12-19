@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react'
 import type { GuitarPart } from '../content/types'
 
 const INK = '#1d1347'
@@ -18,7 +19,16 @@ const LABELS: Record<GuitarPart, { text: string; ax: number; ay: number; y: numb
  * Schéma d'une guitare acoustique. Sans `highlight`, toutes les pièces sont nommées ;
  * avec `highlight`, seules ces pièces sont en couleur et nommées.
  */
-export function GuitarParts({ highlight }: { highlight?: GuitarPart[] }) {
+export function GuitarParts({
+  highlight,
+  labels = true,
+  onPick,
+}: {
+  highlight?: GuitarPart[]
+  labels?: boolean
+  /** Rend chaque pièce touchable (pour un exercice). */
+  onPick?: (p: GuitarPart) => void
+}) {
   const on = (p: GuitarPart) => !highlight || highlight.includes(p)
   const lit = (p: GuitarPart) => !!highlight && highlight.includes(p)
   const dim = !!highlight
@@ -26,7 +36,7 @@ export function GuitarParts({ highlight }: { highlight?: GuitarPart[] }) {
   const body = lit('caisse') ? SUN : dim ? '#ffe0c2' : '#ff9a3d'
 
   return (
-    <svg viewBox="0 0 330 290" className="mx-auto w-full max-w-sm" role="img" aria-label="Schéma d’une guitare acoustique">
+    <svg viewBox={labels ? '0 0 330 290' : '40 0 170 290'} className={`mx-auto w-full ${labels ? 'max-w-sm' : 'max-w-[15rem]'}`} role="img" aria-label="Schéma d’une guitare acoustique">
       <g transform="translate(14 4)">
         {/* contours */}
         <g fill={INK} stroke={INK} strokeWidth="7" strokeLinejoin="round">
@@ -63,7 +73,7 @@ export function GuitarParts({ highlight }: { highlight?: GuitarPart[] }) {
         <rect x="90" y="256" width="40" height="9" rx="4" fill={lit('chevalet') ? SUN : INK} stroke={INK} strokeWidth="3" />
 
         {/* noms */}
-        {(Object.keys(LABELS) as GuitarPart[]).filter(on).map((p) => {
+        {labels && (Object.keys(LABELS) as GuitarPart[]).filter(on).map((p) => {
           const l = LABELS[p]
           return (
             <g key={p}>
@@ -75,6 +85,24 @@ export function GuitarParts({ highlight }: { highlight?: GuitarPart[] }) {
             </g>
           )
         })}
+        {onPick && (
+          <g fill="transparent" stroke="none" className="cursor-pointer">
+            {([
+              ['caisse', <circle key="a" cx="110" cy="160" r="44" />],
+              ['caisse', <circle key="b" cx="110" cy="218" r="54" />],
+              ['manche', <rect key="c" x="94" y="50" width="32" height="106" />],
+              ['tete', <rect key="d" x="90" y="6" width="40" height="44" />],
+              ['mecaniques', <rect key="e" x="70" y="4" width="20" height="46" />],
+              ['mecaniques', <rect key="f" x="130" y="4" width="20" height="46" />],
+              ['rosace', <circle key="g" cx="110" cy="226" r="28" />],
+              ['chevalet', <rect key="h" x="86" y="250" width="48" height="22" />],
+            ] as [GuitarPart, ReactElement][]).map(([p, shape], i) => (
+              <g key={i} role="button" tabIndex={0} aria-label={LABELS[p].text} onClick={() => onPick(p)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onPick(p)}>
+                {shape}
+              </g>
+            ))}
+          </g>
+        )}
       </g>
     </svg>
   )

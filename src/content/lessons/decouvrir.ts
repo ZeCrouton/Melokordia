@@ -1,4 +1,5 @@
 import type { Lesson } from '../types'
+import { part } from './helpers'
 
 export const DECOUVRIR: Lesson[] = [
   {
@@ -44,28 +45,9 @@ export const DECOUVRIR: Lesson[] = [
         ],
         illustration: { kind: 'parts', highlight: ['caisse', 'rosace', 'chevalet'] },
       },
-      {
-        kind: 'exercise',
-        exercise: {
-          type: 'choice',
-          prompt: 'Comment s’appelle le grand trou rond de la caisse ?',
-          options: [
-            { text: 'La rosace' },
-            {
-              text: 'Le sillet',
-              why: 'Le sillet est la petite pièce en haut du manche, entre le manche et la tête. Il guide les cordes.',
-            },
-            {
-              text: 'Le chevalet',
-              why: 'Le chevalet est la pièce collée sous le trou, qui retient les cordes. Le trou, lui, s’appelle la rosace.',
-            },
-            { text: 'Une frette', why: 'Les frettes sont les barres de métal du manche, pas un trou.' },
-          ],
-          answer: 0,
-          explain: 'Oui, la rosace ! C’est aussi par là que le son de la caisse sort.',
-          hint: 'Son nom ressemble à celui d’une fleur.',
-        },
-      },
+      part('Touche la rosace.', 'rosace', 'Oui, la rosace : le grand trou rond de la caisse. Le son sort par là.', 'C’est le grand trou rond, au milieu de la caisse.'),
+      part('Touche les mécaniques.', 'mecaniques', 'Oui : les mécaniques sont les petites clés de chaque côté de la tête. On les tourne pour tendre les cordes.', 'Elles sont tout en haut, de chaque côté de la tête.'),
+      part('Touche le chevalet.', 'chevalet', 'Oui : le chevalet est la petite barre collée en bas de la caisse, qui retient les cordes.', 'C’est tout en bas, là où les cordes sont attachées.'),
       {
         kind: 'exercise',
         exercise: {
@@ -144,6 +126,7 @@ export const DECOUVRIR: Lesson[] = [
           answer: 0,
           explain: 'Oui : la corde 6 est la plus épaisse, donc la plus grave.',
           hint: 'La corde la plus grave est aussi la plus épaisse.',
+          illustration: { kind: 'strings' },
         },
       },
       {

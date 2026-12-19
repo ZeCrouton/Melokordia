@@ -1,6 +1,6 @@
 import type { ChordId } from '../chords'
 import type { Pos } from '../../engine/fretboard'
-import type { Illustration, Step, Strum } from '../types'
+import type { GuitarPart, Illustration, Step, Strum } from '../types'
 
 /** Petites fonctions pour écrire les leçons sans répéter la structure à chaque étape. */
 
@@ -58,4 +58,29 @@ export const chord = (prompt: string, id: ChordId, explain: string, hint?: strin
 export const strum = (prompt: string, pattern: Strum[], explain: string, hint?: string): Step => ({
   kind: 'exercise',
   exercise: { type: 'strum', prompt, pattern, explain, hint },
+})
+
+/** Choix où chaque réponse est un dessin (avec une courte légende). `right` est la bonne. */
+export const picChoice = (
+  prompt: string,
+  right: [text: string, picture: Illustration],
+  wrong: [text: string, picture: Illustration, why: string][],
+  explain: string,
+  hint?: string,
+): Step => ({
+  kind: 'exercise',
+  exercise: {
+    type: 'choice',
+    prompt,
+    options: [{ text: right[0], picture: right[1] }, ...wrong.map(([text, picture, why]) => ({ text, picture, why }))],
+    answer: 0,
+    explain,
+    hint,
+  },
+})
+
+/** Toucher une pièce sur le dessin de la guitare. */
+export const part = (prompt: string, target: GuitarPart, explain: string, hint?: string): Step => ({
+  kind: 'exercise',
+  exercise: { type: 'part', prompt, target, explain, hint },
 })

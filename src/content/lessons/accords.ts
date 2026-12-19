@@ -80,7 +80,7 @@ export const ACCORDS: Lesson[] = [
           'Si une corde est étouffée, relève le doigt qui la touche.',
         ],
         illustration: { kind: 'chords', chords: ['Em', 'Am'] },
-        seconds: 60,
+        seconds: undefined,
       },
     ],
   },

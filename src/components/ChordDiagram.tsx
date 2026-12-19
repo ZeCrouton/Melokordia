@@ -20,11 +20,14 @@ export function ChordDiagram({
   notation,
   leftHanded = false,
   size = 'normal',
+  hideName = false,
 }: {
   id: ChordId
   notation: Notation
   leftHanded?: boolean
   size?: 'normal' | 'small'
+  /** Pour les questions « Quel est cet accord ? » : le schéma ne doit pas donner la réponse. */
+  hideName?: boolean
 }) {
   const c = chordById(id)
   const W = LEFT * 2 + COL * 5
@@ -69,10 +72,12 @@ export function ChordDiagram({
           </g>
         ))}
       </svg>
+      {!hideName && (
       <figcaption className="mt-1 text-center">
         <span className={`block font-display font-bold leading-tight ${size === 'small' ? 'text-lg' : 'text-2xl'}`}>{chordName(c, notation)}</span>
         <span className="block text-sm font-semibold text-mute">{chordSymbol(c, notation)}</span>
       </figcaption>
+      )}
     </figure>
   )
 }

@@ -124,7 +124,7 @@ export const PROGRESSER: Lesson[] = [
             { string: 1, fret: 1, finger: 1 },
           ],
         },
-        60,
+        undefined,
       ),
     ],
   },
