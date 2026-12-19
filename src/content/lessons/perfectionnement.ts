@@ -129,12 +129,6 @@ export const PERFECTIONNEMENT: Lesson[] = [
         ],
         { kind: 'strum', pattern: CONTRETEMPS, chord: 'Am' },
       ),
-      strum(
-        'Reproduis le motif qui ne joue que les contretemps.',
-        CONTRETEMPS,
-        'Aucun coup sur 1, 2, 3 et 4, un coup vers le haut sur chaque « et ». La main descend dans le vide sur les temps.',
-        'Les cases des chiffres restent vides.',
-      ),
       info(
         'Un motif syncopé',
         [
@@ -144,10 +138,10 @@ export const PERFECTIONNEMENT: Lesson[] = [
         { kind: 'strum', pattern: SYNCOPE, chord: 'G' },
       ),
       strum(
-        'Reproduis le motif syncopé.',
-        SYNCOPE,
-        'Bas sur le 1, haut sur le « et » du 2, haut sur le « et » du 3, bas sur le 4. Les temps 2 et 3 sont vides.',
-        'Compte « 1 et 2 et 3 et 4 et » à voix haute en suivant le modèle.',
+        'Retrouve à l’oreille un autre motif syncopé.',
+        ['D', '-', '-', 'U', '-', 'U', '-', 'U'],
+        'Vers le bas sur le 1, puis vers le haut sur le « et » du 2, du 3 et du 4. Seul le premier temps est joué : il donne le repère, et tout le reste tombe entre les clics.',
+        'Suis le métronome : quels clics sonnent avec un coup, et lesquels restent seuls ?',
       ),
       choice(
         'Tu joues seulement les contretemps. Après quelques mesures, tes coups tombent sur les temps. Que corriges-tu ?',
@@ -260,18 +254,18 @@ export const PERFECTIONNEMENT: Lesson[] = [
         'Garde l’accord entier posé tout le temps : les deux basses sont déjà sous tes doigts.',
       ]),
       fret(
-        'Pour {c:C}, touche la note de la première basse (B1).',
+        'Tu joues {c:C} en basse alternée. Touche la note à jouer sur le temps 1.',
         4,
         [{ string: 5, fret: 3 }],
-        'B1 est la corde 5, case 3 : c’est {n:0}, la note qui donne son nom à l’accord. Ton annulaire y est déjà.',
+        'Le temps 1 revient à la note qui donne son nom à l’accord : {n:0}, corde 5, case 3. Ton annulaire y est déjà.',
         'Cherche la corde la plus grave que l’on joue dans cet accord.',
       ),
       fret(
-        'Pour {c:G}, touche la note de la première basse (B1).',
+        'Tu joues {c:G} en basse alternée. Touche la note à jouer sur le temps 3.',
         4,
-        [{ string: 6, fret: 3 }],
-        'B1 est la corde 6, case 3 : c’est {n:7}, la note qui donne son nom à l’accord.',
-        'C’est la corde la plus grave de l’accord, et un doigt y est posé.',
+        [{ string: 4, fret: 0 }],
+        'Pour {c:G}, on saute la corde 5 : la corde 4 à vide, {s4}, sonne plus stable avec {n:7}, la basse du temps 1.',
+        'C’est l’accord qui fait exception : la seconde basse n’est pas sur la corde voisine. Une corde à vide se touche au-dessus de la grosse barre.',
       ),
       choice(
         'Pour {c:D}, pourquoi la première basse n’est-elle pas la corde 6 ?',

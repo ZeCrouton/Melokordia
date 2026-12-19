@@ -23,9 +23,9 @@ export interface Family {
 
 export const FAMILIES: Family[] = [
   { id: 'visuelle', title: 'Reconnaissance visuelle', text: 'Retrouver une corde, une partie de la guitare ou le schéma d’un accord.', color: 'var(--color-u1)', opensWith: 'decouvrir-manche', size: 8 },
-  { id: 'placement', title: 'Placement des doigts', text: 'Poser un doigt au bon endroit sur le manche virtuel.', color: 'var(--color-u2)', opensWith: 'decouvrir-manche', size: 8 },
+  { id: 'placement', title: 'Placement des doigts', text: 'Trouver sur le manche la bonne case pour une note, un accord ou un accordage.', color: 'var(--color-u2)', opensWith: 'decouvrir-manche', size: 8 },
   { id: 'accords', title: 'Mémorisation des accords', text: 'Placer un accord de mémoire à partir de son nom, et l’inverse.', color: 'var(--color-u3)', opensWith: 'accords-premiers', size: 8 },
-  { id: 'rythmes', title: 'Rythmes', text: 'Écouter un motif, puis le reproduire avec des flèches.', color: 'var(--color-u4)', opensWith: 'rythme-motifs', size: 5 },
+  { id: 'rythmes', title: 'Rythmes', text: 'Retrouver à l’oreille les coups d’un motif.', color: 'var(--color-u4)', opensWith: 'rythme-motifs', size: 5 },
   { id: 'changements', title: 'Changements d’accords', text: 'Passer d’un accord à l’autre sur ta guitare, à un tempo qui monte.', color: 'var(--color-u5)', opensWith: 'enchainer-changer', size: 0 },
 ]
 
@@ -67,14 +67,17 @@ const openStringQuestion = (s: StringNo): Exercise => ({
   hint: `${s === 6 ? 'C’est la corde la plus épaisse.' : 'Pars de la corde 6, {s6}, et récite les notes à vide.'} Une corde à vide se touche au-dessus de la grosse barre.`,
 })
 
-const positionQuestion = (string: StringNo, fret: number): Exercise => ({
-  type: 'fret',
-  prompt: `Pose un doigt sur la corde ${string}, case ${fret}.`,
-  frets: 5,
-  targets: [{ string, fret }],
-  explain: `Corde ${string}, case ${fret} : les cordes se comptent de la plus fine (1) à la plus épaisse (6), et les cases depuis la tête.`,
-  hint: 'Les points du manche marquent les cases 3 et 5 : pars du plus proche.',
-})
+const intervalQuestion = (string: StringNo, from: number, to: number): Exercise => {
+  const gap = `${Math.abs(to - from)} demi-tons plus ${to > from ? 'haut' : 'bas'}`
+  return {
+    type: 'fret',
+    prompt: `Tu joues la corde ${string}, case ${from}. Touche la note située ${gap}, sur la même corde.`,
+    frets: 7,
+    targets: [{ string, fret: to }],
+    explain: `Une case vaut un demi-ton, et la note monte en allant vers la caisse : ${gap} que la case ${from}, c’est la case ${to}.`,
+    hint: 'Une case vaut un demi-ton. La note monte vers la caisse et descend vers la tête.',
+  }
+}
 
 const tuningQuestion = (from: 6 | 5 | 4 | 3 | 2): Exercise => ({
   type: 'fret',
@@ -142,7 +145,7 @@ const rhythmQuestion = (pattern: Strum[]): Exercise => {
   const up = beats(pattern, 'U')
   return {
     type: 'strum',
-    prompt: 'Écoute ce motif, puis reproduis-le.',
+    prompt: 'Retrouve ce motif à l’oreille.',
     pattern,
     explain: `Vers le bas sur ${listed(beats(pattern, 'D'))}${up.length ? `, vers le haut sur le « et » qui suit ${listed(up)}` : ''}. Ailleurs, la main passe sans gratter.`,
     hint: 'La main descend sur les chiffres et remonte sur les « et ». Réécoute en suivant la case qui s’allume : y a-t-il un coup à cet endroit ?',
@@ -156,7 +159,7 @@ export function seriesPool(id: Family['id'], completed: string[], chords = known
       return [...lessonExercises(completed).filter((e) => e.type === 'part'), ...STRINGS.map(openStringQuestion), ...chords.map((c) => diagramQuestion(c, chords))]
     case 'placement':
       return [
-        ...shuffled(STRINGS.flatMap((s) => [1, 2, 3, 4, 5].map((f) => positionQuestion(s, f)))).slice(0, 8),
+        ...shuffled(STRINGS.flatMap((s) => [1, 2, 3, 4, 5].flatMap((f) => [f - 3, f - 2, f + 2].filter((to) => to > 0).map((to) => intervalQuestion(s, f, to))))).slice(0, 8),
         ...(completed.includes('decouvrir-accordage') ? ([6, 5, 4, 3, 2] as const).map(tuningQuestion) : []),
         ...chords.flatMap(fingerQuestions),
       ]

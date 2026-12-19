@@ -60,25 +60,6 @@ export const strum = (prompt: string, pattern: Strum[], explain: string, hint?: 
   exercise: { type: 'strum', prompt, pattern, explain, hint },
 })
 
-/** Choix où chaque réponse est un dessin (avec une courte légende). `right` est la bonne. */
-export const picChoice = (
-  prompt: string,
-  right: [text: string, picture: Illustration],
-  wrong: [text: string, picture: Illustration, why: string][],
-  explain: string,
-  hint?: string,
-): Step => ({
-  kind: 'exercise',
-  exercise: {
-    type: 'choice',
-    prompt,
-    options: [{ text: right[0], picture: right[1] }, ...wrong.map(([text, picture, why]) => ({ text, picture, why }))],
-    answer: 0,
-    explain,
-    hint,
-  },
-})
-
 /** Toucher une pièce sur le dessin de la guitare. */
 export const part = (prompt: string, target: GuitarPart, explain: string, hint?: string): Step => ({
   kind: 'exercise',

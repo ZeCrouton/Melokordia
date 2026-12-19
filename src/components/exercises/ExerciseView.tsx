@@ -14,15 +14,12 @@ export function ExerciseView({
   notation,
   leftHanded,
   step,
-  fromMemory,
   onContinue,
 }: {
   exercise: Exercise
   notation: Notation
   leftHanded: boolean
   step: number
-  /** En série : la réponse n'est pas affichée d'avance. */
-  fromMemory?: boolean
   onContinue: (fails: number) => void
 }) {
   const common = { notation, step, onContinue }
@@ -37,10 +34,10 @@ export function ExerciseView({
     case 'fret':
       return <FretView ex={exercise} {...hand} />
     case 'chord':
-      return <ChordPlaceView ex={exercise} {...hand} fromMemory={fromMemory} />
+      return <ChordPlaceView ex={exercise} {...hand} />
     case 'part':
       return <PartView ex={exercise} {...common} />
     case 'strum':
-      return <StrumView ex={exercise} {...common} fromMemory={fromMemory} />
+      return <StrumView ex={exercise} {...common} />
   }
 }

@@ -14,6 +14,9 @@ Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engi
 
 ## Exercices
 - Pas de questions évidentes ni de par cœur pur (« touche la rosace »). Préférer un cas concret à diagnostiquer, ou une lecture de schéma qui sert à jouer.
+- Une question sert à jouer de la guitare, jamais à connaître l'application : pas de question sur ses couleurs, ses flèches ou ses cases.
+- Rien à recopier : la réponse n'est ni affichée au-dessus, ni donnée par la consigne. Un motif se retrouve à l'oreille et n'a pas été montré dans la leçon ; le schéma d'un accord n'est proposé qu'après une erreur.
+- Avant de garder une question : « qu'est-ce que l'élève saura mieux faire sur sa guitare après y avoir répondu ? ». Sans réponse claire, on la remplace.
 - Pas d'exercice à réponse arbitraire (remettre dans l'ordre des numéros, etc.).
 - Chaque exercice : une explication d'au moins une phrase construite, un indice, et une raison pour chaque mauvaise réponse.
 

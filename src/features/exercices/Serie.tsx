@@ -88,7 +88,7 @@ function SeriePlayer({ family, onAgain }: { family: Family; onAgain: () => void 
         <h1 ref={heading} tabIndex={-1} className="mb-2 text-lg text-mute outline-none">
           {review ? 'À revoir : une question manquée' : family.title}
         </h1>
-        <ExerciseView key={idx} exercise={exercise} notation={data.settings.notation} leftHanded={data.settings.leftHanded} step={idx} fromMemory onContinue={next} />
+        <ExerciseView key={idx} exercise={exercise} notation={data.settings.notation} leftHanded={data.settings.leftHanded} step={idx} onContinue={next} />
       </section>
     </div>
   )

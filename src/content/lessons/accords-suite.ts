@@ -1,5 +1,5 @@
 import type { Lesson } from '../types'
-import { choice, chord, info, match, practice } from './helpers'
+import { choice, chord, info, practice } from './helpers'
 
 /** Univers 3, suite : Do, Sol, Ré, Mi majeur, puis une révision. */
 export const ACCORDS_SUITE: Lesson[] = [
@@ -158,16 +158,15 @@ export const ACCORDS_SUITE: Lesson[] = [
         'Joue-les l’un après l’autre pour entendre la différence.',
       ]),
       choice(
-        'Que faut-il ajouter à {c:Em} pour obtenir {c:E} ?',
+        'Tu veux jouer {c:E}, mais tu entends {c:Em}. Que vérifies-tu ?',
         'L’index, sur la corde 3, case 1',
         [
-          ['Le petit doigt, sur la corde 1', 'Le petit doigt n’est pas utilisé dans ces accords.'],
-          ['Le majeur, sur la corde 3, case 2', 'Le majeur est déjà sur la corde 5.'],
-          ['Rien, on enlève un doigt', 'Il faut ajouter un doigt, pas en enlever.'],
+          ['Le majeur, sur la corde 5, case 2', 'Il est au même endroit dans les deux accords : il ne peut pas transformer l’un en l’autre.'],
+          ['L’annulaire, sur la corde 4, case 2', 'Lui aussi garde sa place dans les deux accords.'],
+          ['La corde 6, qu’il ne fallait pas gratter', 'Les deux accords se jouent sur les six cordes.'],
         ],
-        'On ajoute l’index sur la corde 3, à la case 1.',
-        'Compare les deux schémas : qu’y a-t-il en plus ?',
-        { kind: 'chords', chords: ['Em', 'E'] },
+        'Sans l’index, la corde 3 sonne à vide, un demi-ton plus bas : l’accord redevient mineur. C’est la seule note qui change entre les deux.',
+        'Quelle note décide si l’accord est majeur ou mineur ?',
       ),
       chord(
         'Place tes doigts pour {c:E}.',
@@ -327,16 +326,16 @@ export const ACCORDS_SUITE: Lesson[] = [
         'Les trois doigts sont-ils dans la même case ?',
         { kind: 'chord', chord: 'A', hideName: true },
       ),
-      match(
-        'Relie chaque accord à son nombre de cordes jouées.',
+      choice(
+        'Une chanson demande de gratter fort, les six cordes d’un coup. Quel accord le permet sans corde à éviter ?',
+        '{c:G}',
         [
-          ['{c:D}', '4 cordes'],
-          ['{c:C}', '5 cordes'],
-          ['{c:G}', '6 cordes, 3 doigts éloignés'],
-          ['{c:Em}', '6 cordes, 2 doigts'],
+          ['{c:C}', 'Pour {c:C}, la corde 6 est à éviter : le geste commence à la corde 5.'],
+          ['{c:D}', 'Pour {c:D}, les cordes 6 et 5 sont à éviter : le geste commence à la corde 4.'],
+          ['{c:Am}', 'Pour {c:Am}, la corde 6 est à éviter : le geste commence à la corde 5.'],
         ],
-        '{c:D} : 4 cordes. {c:C} : 5 cordes. {c:G} et {c:Em} : 6 cordes, mais {c:Em} n’a que 2 doigts.',
-        'Cherche les croix sur chaque schéma.',
+        '{c:G}, {c:Em} et {c:E} se jouent sur les six cordes. Pour les autres, le geste doit viser la bonne corde de départ, sinon une note étrangère ou une mauvaise basse s’entend.',
+        'Pour chaque accord, par quelle corde commence ton geste ?',
       ),
       practice(
         'Révise les huit accords',

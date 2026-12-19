@@ -99,15 +99,15 @@ export const DECOUVRIR: Lesson[] = [
         { kind: 'strings' },
       ),
       choice(
-        'Tu veux jouer la note la plus grave possible à vide. Quelle corde grattes-tu ?',
-        'La corde 6, la plus épaisse',
+        'La corde la plus fine de ta guitare vient de casser. Laquelle demandes-tu au magasin ?',
+        'La corde 1, un {s1} aigu',
         [
-          ['La corde 1, la plus fine', 'Plus une corde est fine, plus elle est aiguë.'],
-          ['La corde 3, au milieu', 'Elle donne une note intermédiaire.'],
+          ['La corde 6, un {s6} grave', 'La corde 6 porte le même nom de note, mais c’est la plus épaisse, donc la plus grave.'],
+          ['La corde 2, un {s2}', 'C’est sa voisine, un peu plus épaisse.'],
+          ['La corde 3, un {s3}', 'Elle est au milieu : deux cordes sont plus fines qu’elle.'],
         ],
-        'La corde 6 est la plus épaisse : c’est elle qui donne le son le plus grave.',
-        'Épaisse et lourde, c’est grave.',
-        { kind: 'strings' },
+        'On numérote de la plus fine (1) à la plus épaisse (6). Les cordes 1 et 6 donnent toutes les deux {s1} : c’est le numéro qui évite de les confondre.',
+        'Par quelle corde commence la numérotation ?',
       ),
       choice(
         'Un partenaire te dit : « Joue la quatrième corde à vide. » Quelle note entends-tu ?',
@@ -161,11 +161,11 @@ export const DECOUVRIR: Lesson[] = [
         { kind: 'fretboard', frets: 9, marks: [] },
       ),
       fret(
-        'Place ton doigt sur la case 3 de la corde 1.',
+        'Tu joues la corde 1, case 1. Touche la note située deux demi-tons plus haut, sur la même corde.',
         5,
         [{ string: 1, fret: 3 }],
-        'La corde 1 est tout à droite, et la case 3 est la troisième en partant de la grosse barre du haut, au niveau du premier point repère.',
-        'La corde 1 est la colonne de droite.',
+        'Une case vaut un demi-ton : deux demi-tons plus haut, c’est deux cases plus près de la caisse, donc la case 3.',
+        'La note monte quand la corde qui vibre raccourcit. La corde 1 est la colonne de droite si tu es droitier, celle de gauche si tu es gaucher.',
       ),
       choice(
         'Sur la même corde, tu joues la case 2, puis la case 7. Comment sonne la deuxième note ?',

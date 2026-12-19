@@ -1,5 +1,5 @@
 import type { Lesson } from '../types'
-import { choice, info, match, practice, strum } from './helpers'
+import { choice, info, practice, strum } from './helpers'
 
 const TEMPS: ('D' | 'U' | '-')[] = ['D', '-', 'D', '-', 'D', '-', 'D', '-']
 const BAS_HAUT: ('D' | 'U' | '-')[] = ['D', 'U', 'D', 'U', 'D', 'U', 'D', 'U']
@@ -31,15 +31,15 @@ export const RYTHME: Lesson[] = [
         'On le mesure en battements par minute (BPM). Un battement par seconde, c’est 60 BPM. Pour commencer, choisis un tempo lent : un geste lent et exact s’apprend mieux, et la vitesse vient ensuite d’elle-même.',
       ]),
       choice(
-        'Tu tapes du pied en comptant 1, 2, 3, 4, 1, 2, 3, 4. Combien de mesures as-tu comptées ?',
-        'Deux mesures',
+        'Une chanson est à 60 BPM et l’accord change à chaque mesure. Combien de temps dure chaque accord ?',
+        '4 secondes',
         [
-          ['Une mesure', 'Une mesure se compte 1, 2, 3, 4 : ici tu as compté deux fois.'],
-          ['Huit mesures', 'Huit, c’est le nombre de battements : une mesure en contient quatre.'],
-          ['Quatre mesures', 'Quatre, c’est le nombre de battements dans une seule mesure.'],
+          ['1 seconde', 'C’est la durée d’un seul battement : une mesure en compte quatre.'],
+          ['60 secondes', '60, c’est le nombre de battements dans une minute, pas la durée d’une mesure.'],
+          ['2 secondes', 'En 2 secondes, seuls deux battements sont passés : la mesure n’en est qu’à sa moitié.'],
         ],
-        'Une mesure = 4 battements. Huit battements font deux mesures.',
-        'Un groupe de 1, 2, 3, 4 = une mesure.',
+        'À 60 BPM, un battement dure une seconde, et une mesure en compte quatre. C’est le temps que tu as pour préparer l’accord suivant ; à 120 BPM, il n’en reste que la moitié.',
+        'Combien dure un battement, et combien y en a-t-il dans une mesure ?',
       ),
       practice(
         'Tape la pulsation',
@@ -75,18 +75,17 @@ export const RYTHME: Lesson[] = [
         'Astuce de guitaristes : ta main descend sur les chiffres et remonte sur les « et », même quand tu ne grattes pas.',
         'Elle balance toujours, comme un pendule. Ce mouvement continu est ton horloge interne : tes coups tombent au bon endroit parce que ta main ne s’arrête jamais, même quand elle ne touche pas les cordes.',
       ]),
-      match(
-        'Relie chaque élément à sa signification.',
+      choice(
+        'Tu joues un coup sur le 2 et un autre sur le « et » qui suit. Dans quel sens grattes-tu le second ?',
+        'Vers le haut, au moment où la main remonte',
         [
-          ['Flèche rouge', 'Coup vers le bas'],
-          ['Flèche bleue', 'Coup vers le haut'],
-          ['Un chiffre (1, 2, 3, 4)', 'Un temps'],
-          ['Un « et »', 'Un contretemps'],
+          ['Vers le bas, comme le premier', 'La main devrait remonter à vide puis redescendre avant le temps 3 : deux fois plus de mouvement dans le même temps.'],
+          ['Peu importe, les deux sonnent pareil', 'Le son diffère, et surtout un sens choisi au hasard casse le balancement qui te garde en rythme.'],
+          ['Vers le haut, après avoir arrêté la main', 'Le sens est bon, mais en s’arrêtant la main perd le repère du temps.'],
         ],
-        'Rouge = bas, bleu = haut. Les chiffres sont les temps, les « et » sont les contretemps.',
-        'Relis la couleur des flèches et la partie sur les « et ».',
+        'La main descend sur les temps et remonte entre eux. Le coup du « et » se prend donc au passage, en remontant, sans geste supplémentaire.',
+        'Où se trouve ta main juste après avoir joué le 2 vers le bas ?',
       ),
-      strum('Reproduis cette rythmique.', BAS_HAUT, 'Bas, haut, bas, haut… : un coup sur chaque case.', 'Alterne rouge et bleu : bas, haut, bas, haut.'),
       practice(
         'Bas, haut, bas, haut',
         [
@@ -120,22 +119,21 @@ export const RYTHME: Lesson[] = [
         ],
         { kind: 'strum', pattern: POP_FOLK },
       ),
-      strum('Reproduis le motif simple : un coup vers le bas sur chaque temps.', TEMPS, 'Un coup vers le bas sur 1, 2, 3 et 4, et rien sur les « et ».', 'Seules les cases en gras (1, 2, 3, 4) ont une flèche.'),
       strum(
-        'Reproduis le motif pop-folk.',
-        POP_FOLK,
-        'Bas sur le 1, bas et haut sur le 2, haut sur le « et » du 3, bas et haut sur le 4.',
-        'Regarde le modèle case par case, de gauche à droite.',
+        'Retrouve à l’oreille un motif que tu n’as pas encore vu.',
+        ['D', '-', 'D', 'U', 'D', '-', 'D', 'U'],
+        'Vers le bas sur les quatre temps, vers le haut sur le « et » du 2 et celui du 4. C’est ainsi qu’on retrouve la rythmique d’une chanson : d’abord les temps, puis ce qui se glisse entre eux.',
+        'Repère d’abord les coups qui tombent avec le métronome : la main descend. Ceux qui tombent entre deux clics se jouent en remontant.',
       ),
       choice(
-        'Quand une case est vide, que fait ta main ?',
-        'Elle passe sans gratter',
+        'Dans le motif pop-folk, rien ne sonne sur le 3, et tu repars souvent trop tôt après. Que fais-tu ?',
+        'Je descends la main sur le 3 sans toucher les cordes',
         [
-          ['Elle s’arrête', 'La main ne s’arrête jamais : elle balance en continu.'],
-          ['Elle gratte quand même vers le haut', 'Une case vide veut dire qu’on ne gratte pas.'],
-          ['Elle gratte deux fois plus fort', 'La force ne change pas : on ne gratte simplement pas.'],
+          ['J’arrête la main jusqu’au coup suivant', 'Une main arrêtée doit deviner quand repartir : c’est ce qui te fait partir trop tôt.'],
+          ['J’ajoute un coup vers le bas sur le 3', 'Tu retrouves le temps, mais tu joues un autre motif : ce vide fait son caractère.'],
+          ['J’accélère pour passer le vide plus vite', 'Le silence dure aussi longtemps qu’un coup joué : le raccourcir décale toute la mesure.'],
         ],
-        'La main balance sans cesse : elle ne touche les cordes que sur les cases qui ont une flèche.',
+        'La descente à vide mesure la durée du silence. La main est alors en bas au bon moment, prête à remonter sur le « et » du 3.',
         'Souviens-toi de l’image du pendule.',
       ),
       practice(

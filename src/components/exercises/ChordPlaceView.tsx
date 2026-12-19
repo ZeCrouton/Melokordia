@@ -19,15 +19,12 @@ export function ChordPlaceView({
   notation,
   leftHanded,
   step,
-  fromMemory = false,
   onContinue,
 }: {
   ex: ChordExercise
   notation: Notation
   leftHanded: boolean
   step: number
-  /** Le schéma n'est proposé qu'après une erreur : réussir du premier coup prouve qu'on connaît l'accord. */
-  fromMemory?: boolean
   onContinue: (fails: number) => void
 }) {
   const t = (s: string) => withNotes(s, notation)
@@ -76,7 +73,8 @@ export function ChordPlaceView({
     <div>
       <h2 className="text-3xl">{t(ex.prompt)}</h2>
       <p className="mt-2 font-semibold text-mute">Touche chaque case où il faut poser un doigt. Une seule case par corde.{barre(chord) && ' Pour l’index couché, touche chaque corde où aucun autre doigt n’appuie.'}</p>
-      {state === 'idle' && (!fromMemory || fails > 0) && (
+      {/* Le schéma n'est proposé qu'après une erreur : le recopier n'apprend rien. */}
+      {state === 'idle' && fails > 0 && (
         <div className="mt-3">
           <button type="button" className="btn-soft !min-h-11 px-4 text-base" aria-expanded={model} onClick={() => setModel((m) => !m)}>
             {model ? 'Cacher le schéma' : 'Voir le schéma de l’accord'}

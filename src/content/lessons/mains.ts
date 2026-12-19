@@ -1,5 +1,5 @@
 import type { Lesson } from '../types'
-import { choice, fret, info, match, part, picChoice, practice } from './helpers'
+import { choice, fret, info, match, part, practice } from './helpers'
 
 /** Univers 1 : la fin (accordage). Les trois premières leçons sont dans decouvrir.ts. */
 export const ACCORDAGE: Lesson[] = [
@@ -127,15 +127,17 @@ export const MAINS: Lesson[] = [
         ],
         { kind: 'posture', variant: 'bon' },
       ),
-      picChoice(
-        'Quel dessin montre la bonne position du manche ?',
-        ['Le manche un peu levé', { kind: 'posture', variant: 'bon' }],
+      choice(
+        'Après quelques minutes dans cette position, le poignet de la main qui appuie fatigue. Que faut-il corriger ?',
+        'Relever un peu le manche',
         [
-          ['Le manche à l’horizontale', { kind: 'posture', variant: 'manche-plat' }, 'À plat, ton poignet se tord et se fatigue vite.'],
-          ['Le manche vers le sol', { kind: 'posture', variant: 'manche-bas' }, 'Vers le sol, ta main atteint mal les cordes et ton dos se voûte.'],
+          ['Baisser le manche vers le sol', 'Vers le sol, la main atteint encore plus mal les cordes et le dos se voûte.'],
+          ['Serrer la guitare contre soi', 'Serrer raidit l’épaule et étouffe la caisse, sans rien changer à l’angle du poignet.'],
+          ['Appuyer plus fort sur les cordes', 'Plus de force fatigue davantage : c’est l’angle du poignet qui pose problème.'],
         ],
-        'Un manche un peu levé garde ton poignet naturel et ton dos droit.',
-        'Compare avec le dessin de la leçon.',
+        'Le manche est à l’horizontale, ce qui oblige le poignet à se tordre. Un peu relevé, il laisse le poignet dans son axe naturel.',
+        'Observe l’angle du manche, puis imagine celui du poignet.',
+        { kind: 'posture', variant: 'manche-plat' },
       ),
       choice(
         'Après dix minutes, tu as mal au bas du dos et tu te penches pour voir ta main gauche. Quelle est la bonne correction ?',
@@ -182,16 +184,16 @@ export const MAINS: Lesson[] = [
         ],
         { kind: 'pouce' },
       ),
-      match(
-        'Relie chaque numéro à son doigt.',
+      choice(
+        'Ton index est posé à la case 5. Sans déplacer la main, un doigt par case, lequel joue la case 7 ?',
+        'L’annulaire, le doigt 3',
         [
-          ['Doigt 1', 'L’index'],
-          ['Doigt 2', 'Le majeur'],
-          ['Doigt 3', 'L’annulaire'],
-          ['Doigt 4', 'Le petit doigt'],
+          ['Le majeur, le doigt 2', 'Le majeur tombe juste après l’index : à la case 6.'],
+          ['Le petit doigt, le doigt 4', 'Le petit doigt tombe à la case 8.'],
+          ['L’index, en glissant', 'La main se déplacerait, et il faudrait la ramener pour la note suivante.'],
         ],
-        'On compte à partir de l’index : 1 index, 2 majeur, 3 annulaire, 4 petit doigt.',
-        'Le 1 est le doigt le plus proche du pouce.',
+        'Un doigt par case : index en 5, majeur en 6, annulaire en 7, petit doigt en 8. La main couvre quatre cases sans bouger, ce qui rend les enchaînements plus rapides.',
+        'Pose les doigts l’un après l’autre, une case chacun, en partant de l’index.',
       ),
       practice(
         'Un doigt par case',

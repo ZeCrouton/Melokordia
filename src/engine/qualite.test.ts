@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { barre, basses, CHORDS } from '../content/chords'
 import { LESSONS } from '../content/lessons'
 import { PENTATONIQUE } from '../content/lessons/perfectionnement'
+import { seriesPool } from './series'
 import { pitchAt, samePos, STRINGS } from './fretboard'
 import { PRAISE, TRY_AGAIN } from '../components/exercises/feedback-texts'
 
@@ -28,6 +29,26 @@ describe('ton du contenu', () => {
   it('donne un indice à chaque exercice', () => {
     const none = LESSONS.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'exercise' && !s.exercise.hint ? [`${l.id} : ${s.exercise.prompt}`] : [])))
     expect(none).toEqual([])
+  })
+})
+
+describe('intérêt des questions', () => {
+  const ids = LESSONS.map((l) => l.id)
+  const series = (['visuelle', 'placement', 'accords', 'rythmes'] as const).flatMap((f) => seriesPool(f, ids))
+  const exercises = [...LESSONS.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'exercise' ? [s.exercise] : []))), ...series]
+  it('parle de guitare, pas des codes de l’application', () => {
+    const codes = /flèche|\brouge|\bbleue?\b|couleur|case vide|\bB[12]\b/i
+    expect(exercises.flatMap(textsOf).filter((s) => codes.test(s))).toEqual([])
+  })
+  it('ne demande jamais de recopier', () => {
+    expect(exercises.filter((e) => /reprodui|recopie/i.test(e.prompt)).map((e) => e.prompt)).toEqual([])
+    // La consigne ne donne pas la case à toucher.
+    for (const e of exercises) if (e.type === 'fret') for (const p of e.targets) expect(e.prompt).not.toMatch(new RegExp(`corde ${p.string}, case ${p.fret}\\b`))
+    // Un motif à retrouver à l'oreille n'est pas dessiné ailleurs dans la leçon.
+    for (const l of LESSONS) {
+      const drawn = l.steps.flatMap((s) => (s.kind !== 'exercise' && (s.illustration?.kind === 'strum' || s.illustration?.kind === 'grille') ? [s.illustration.pattern.join('')] : []))
+      for (const s of l.steps) if (s.kind === 'exercise' && s.exercise.type === 'strum') expect(drawn, l.id).not.toContain(s.exercise.pattern.join(''))
+    }
   })
 })
 
