@@ -1,4 +1,6 @@
+import type { ChordId } from '../content/chords'
 import type { SaveData } from '../storage/schema'
+import { newBadges, type Badge } from './badges'
 
 /** XP d'un exercice : 5 du premier coup, 3 après une erreur, 1 ensuite. */
 export const exerciseXp = (fails: number) => (fails === 0 ? 5 : fails === 1 ? 3 : 1)
@@ -16,6 +18,8 @@ export interface LessonOutcome {
   xpGained: number
   firstCompletion: boolean
   score: number
+  /** Badges obtenus grâce à cette leçon. */
+  badges: Badge[]
 }
 
 /**
@@ -28,21 +32,22 @@ export function applyLessonResult(
   fails: number[],
   minutes: number,
   today: string,
+  /** Accords placés sans aucune erreur pendant cette leçon. */
+  chordsOk: ChordId[] = [],
 ): LessonOutcome {
   const { earned, score } = lessonScore(fails)
   const firstCompletion = !data.profile.completedLessons.includes(lessonId)
   const xpGained = firstCompletion ? earned : 0
   const prev = data.profile.lessonStats[lessonId]
-  return {
-    firstCompletion,
-    xpGained,
-    score,
-    data: {
+  const chordDays = { ...data.profile.chordDays }
+  for (const c of chordsOk) if (!chordDays[c]?.includes(today)) chordDays[c] = [...(chordDays[c] ?? []), today]
+  const next: SaveData = {
       ...data,
       profile: {
         ...data.profile,
         xp: data.profile.xp + xpGained,
         lastLessonId: lessonId,
+        chordDays,
         completedLessons: firstCompletion ? [...data.profile.completedLessons, lessonId] : data.profile.completedLessons,
         lessonStats: {
           ...data.profile.lessonStats,
@@ -50,6 +55,8 @@ export function applyLessonResult(
         },
       },
       sessions: [...data.sessions, { date: today, minutes, xp: xpGained }],
-    },
   }
+  const badges = newBadges(next, today)
+  next.profile = { ...next.profile, badges: [...next.profile.badges, ...badges.map((b) => b.id)] }
+  return { firstCompletion, xpGained, score, badges, data: next }
 }

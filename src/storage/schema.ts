@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 3
+export const SCHEMA_VERSION = 4
 
 export type Notation = 'fr' | 'en'
 export const GOALS = [5, 10, 15, 20] as const
@@ -38,6 +38,10 @@ export interface Profile {
   lastLessonId: string | null
   completedLessons: string[]
   lessonStats: Record<string, LessonStat>
+  /** Identifiants des badges obtenus. */
+  badges: string[]
+  /** Pour chaque accord, les jours où il a été placé sans aucune erreur. Deux jours différents = accord maîtrisé. */
+  chordDays: Record<string, string[]>
 }
 
 export interface SaveData {
@@ -53,7 +57,7 @@ export function defaultData(): SaveData {
     app: 'melokordia',
     schemaVersion: SCHEMA_VERSION,
     settings: { notation: 'fr', leftHanded: false, dailyGoalMin: 10, reduceMotion: false, soundVolume: 0.8, soundMuted: false, bpm: 70 },
-    profile: { xp: 0, lastLessonId: null, completedLessons: [], lessonStats: {} },
+    profile: { xp: 0, lastLessonId: null, completedLessons: [], lessonStats: {}, badges: [], chordDays: {} },
     sessions: [],
   }
 }
@@ -62,6 +66,13 @@ const isObj = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
 const num = (v: unknown, fallback: number) =>
   typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : fallback
+
+const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [])
+
+function sanitizeChordDays(raw: unknown): Record<string, string[]> {
+  if (!isObj(raw)) return {}
+  return Object.fromEntries(Object.entries(raw).map(([id, days]) => [id, [...new Set(strings(days).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))]]))
+}
 
 function sanitizeStats(raw: unknown): Record<string, LessonStat> {
   if (!isObj(raw)) return {}
@@ -99,6 +110,8 @@ export function sanitize(raw: unknown): SaveData {
         ? p.completedLessons.filter((x): x is string => typeof x === 'string')
         : [],
       lessonStats: sanitizeStats(p.lessonStats),
+      badges: strings(p.badges),
+      chordDays: sanitizeChordDays(p.chordDays),
     },
     sessions: sessions.flatMap((x) =>
       isObj(x) && typeof x.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date)

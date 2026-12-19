@@ -5,6 +5,7 @@ import { CloseIcon, StarIcon } from '../../components/icons'
 import { Mascot } from '../../components/Mascot'
 import { Picture } from '../../components/Picture'
 import { PracticeStep } from '../../components/exercises/PracticeStep'
+import type { ChordId } from '../../content/chords'
 import type { Lesson } from '../../content/types'
 import { withNotes } from '../../content/notes'
 import { lessonById } from '../../content/lessons'
@@ -20,6 +21,7 @@ interface Summary {
   firstCompletion: boolean
   levelUp: number | null
   nextId: string | null
+  badges: { id: string; title: string; how: string }[]
 }
 
 function LessonPlayer({ lesson }: { lesson: Lesson }) {
@@ -28,6 +30,7 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
   const t = (s: string) => withNotes(s, notation)
   const [idx, setIdx] = useState(0)
   const [fails, setFails] = useState<number[]>([])
+  const [chordsOk, setChordsOk] = useState<ChordId[]>([])
   const [summary, setSummary] = useState<Summary | null>(null)
   const startedAt = useRef(Date.now())
   const heading = useRef<HTMLElement | null>(null)
@@ -40,10 +43,10 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
     heading.current?.focus()
   }, [idx, summary])
 
-  const finish = (allFails: number[]) => {
+  const finish = (allFails: number[], okChords: ChordId[]) => {
     const minutes = Math.min(20, Math.max(1, Math.round((Date.now() - startedAt.current) / 60000)))
     const before = levelInfo(data.profile.xp).level
-    const out = applyLessonResult(data, lesson.id, allFails, minutes, dayKey())
+    const out = applyLessonResult(data, lesson.id, allFails, minutes, dayKey(), okChords)
     replaceAll(out.data)
     const after = levelInfo(out.data.profile.xp).level
     setSummary({
@@ -52,11 +55,12 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
       firstCompletion: out.firstCompletion,
       levelUp: after > before ? after : null,
       nextId: nextLesson(out.data.profile.completedLessons)?.id ?? null,
+      badges: out.badges,
     })
   }
 
-  const advance = (newFails: number[]) => {
-    if (idx + 1 >= total) finish(newFails)
+  const advance = (newFails: number[], okChords: ChordId[] = chordsOk) => {
+    if (idx + 1 >= total) finish(newFails, okChords)
     else setIdx(idx + 1)
   }
 
@@ -84,6 +88,19 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
         </div>
         {!summary.firstCompletion && (
           <p className="font-semibold text-mute">Leçon déjà validée : l’XP n’est attribué qu’à la première réussite.</p>
+        )}
+        {summary.badges.length > 0 && (
+          <section className="sticker w-full bg-mint p-4 text-left" aria-label="Badges obtenus">
+            <h2 className="font-display text-2xl">{summary.badges.length > 1 ? 'Nouveaux badges' : 'Nouveau badge'}</h2>
+            <ul className="mt-2 flex flex-col gap-2">
+              {summary.badges.map((b) => (
+                <li key={b.id}>
+                  <p className="font-display text-xl font-semibold">{b.title}</p>
+                  <p className="font-semibold">{b.how}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
         {summary.levelUp && (
           <p className="sticker w-full bg-bubble p-3 font-display text-2xl font-semibold">Niveau {summary.levelUp} atteint</p>
@@ -165,8 +182,11 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
             step={idx}
             onContinue={(f) => {
               const next = [...fails, f]
+              // Un accord placé du premier coup compte pour la maîtrise de l'accord.
+              const ok = step.exercise.type === 'chord' && f === 0 ? [...chordsOk, step.exercise.chord] : chordsOk
               setFails(next)
-              advance(next)
+              setChordsOk(ok)
+              advance(next, ok)
             }}
           />
         </section>

@@ -1,4 +1,6 @@
 import { PageHead } from '../../components/PageHead'
+import { CHORDS, chordName } from '../../content/chords'
+import { BADGES, BASE_CHORDS, isMastered } from '../../engine/badges'
 import { levelInfo } from '../../engine/level'
 import { practiceDays, streak, totalMinutes } from '../../engine/stats'
 import { useAppState } from '../../state/AppState'
@@ -15,6 +17,7 @@ export function Progres() {
     ['Jours de pratique', String(practiceDays(sessions)), 'var(--color-sun)'],
     ['Temps de pratique', `${totalMinutes(sessions)} min`, 'var(--color-bubble)'],
   ]
+  const { notation } = data.settings
   const recent = [...sessions].reverse().slice(0, 10)
 
   return (
@@ -33,8 +36,41 @@ export function Progres() {
       <section className="sticker p-4">
         <h2 className="text-2xl">Accords</h2>
         <p className="mt-1 font-semibold text-mute">
-          Tu verras ici les accords maîtrisés et ceux à réviser, une fois les premiers accords appris.
+          Un accord est maîtrisé quand tu l’as placé sans erreur lors de deux jours différents.
         </p>
+        <ul className="mt-3 grid grid-cols-2 gap-2">
+          {CHORDS.filter((c) => BASE_CHORDS.includes(c.id)).map((c) => {
+            const days = profile.chordDays[c.id]?.length ?? 0
+            const state = isMastered(data, c.id) ? 'Maîtrisé' : days === 1 ? 'Un jour sur deux' : 'À travailler'
+            return (
+              <li key={c.id} className={`sticker p-2 ${days >= 2 ? 'bg-mint' : ''}`}>
+                <p className="font-display text-lg font-semibold">{chordName(c, notation)}</p>
+                <p className="text-sm font-bold">{state}</p>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+
+      <section className="sticker p-4" aria-labelledby="badges-titre">
+        <h2 id="badges-titre" className="text-2xl">Badges</h2>
+        <p className="mt-1 font-semibold text-mute">
+          {profile.badges.length} sur {BADGES.length}. Chaque badge récompense quelque chose que tu sais faire.
+        </p>
+        <ul className="mt-3 flex flex-col gap-2">
+          {BADGES.map((b) => {
+            const got = profile.badges.includes(b.id)
+            return (
+              <li key={b.id} className={`flex flex-col rounded-xl border-[3px] border-ink px-3 py-2 ${got ? 'bg-sun' : 'bg-paper'}`}>
+                <span className="font-display text-lg font-semibold">
+                  {b.title}
+                  <span className="sr-only">{got ? ' : obtenu' : ' : pas encore obtenu'}</span>
+                </span>
+                <span className="text-sm font-semibold">{got ? 'Obtenu. ' : ''}{b.how}</span>
+              </li>
+            )
+          })}
+        </ul>
       </section>
 
       <section className="sticker p-4">
