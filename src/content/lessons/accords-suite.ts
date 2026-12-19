@@ -187,18 +187,73 @@ export const ACCORDS_SUITE: Lesson[] = [
     ],
   },
   {
+    // Identifiant conservé : il est enregistré dans les sauvegardes de ceux qui ont déjà fait cette leçon.
+    id: 'progresser-nouveaux',
+    universeId: 'accords',
+    title: 'Les accords de {c:A} et {c:Dm}',
+    summary: 'Deux accords proches de {c:Am} et de {c:D}, que tu connais déjà.',
+    minutes: 6,
+    steps: [
+      info(
+        '{c:A} : trois doigts alignés',
+        [
+          'Index (1) : corde 4, case 2. Majeur (2) : corde 3, case 2. Annulaire (3) : corde 2, case 2.',
+          'La corde 5 est à vide, et la corde 6 porte une croix : la note grave de {c:A} est {s5}, celle qui donne son nom à l’accord. Les trois doigts sont alignés sur la même case.',
+        ],
+        { kind: 'chord', chord: 'A' },
+      ),
+      info(
+        '{c:Dm} : quatre cordes',
+        [
+          'Index (1) : corde 1, case 1. Majeur (2) : corde 3, case 2. Annulaire (3) : corde 2, case 3.',
+          'On joue les cordes 4, 3, 2 et 1, comme {c:D}. Les cordes 6 et 5 portent une croix.',
+        ],
+        { kind: 'chord', chord: 'Dm' },
+      ),
+      chord(
+        'Place tes doigts pour {c:A}.',
+        'A',
+        'Index sur la corde 4, majeur sur la corde 3 et annulaire sur la corde 2, tous à la case 2.',
+        'Trois doigts serrés côte à côte, tous sur la case 2.',
+      ),
+      chord(
+        'Place tes doigts pour {c:Dm}.',
+        'Dm',
+        'L’index (1) sur la corde 1, case 1, le majeur (2) sur la corde 3, case 2 et l’annulaire (3) sur la corde 2, case 3.',
+        'Un doigt par case : 1, 2 et 3.',
+      ),
+      info(
+        'Une seule note change',
+        [
+          'Entre {c:D} et {c:Dm}, la note de la corde 1 descend d’une case. Cette note décide si l’accord est majeur ou mineur, comme l’index entre {c:E} et {c:Em}.',
+          'C’est pareil entre {c:A} et {c:Am} : cette fois, la note qui descend est sur la corde 2, de la case 2 à la case 1.',
+        ],
+        { kind: 'chords', chords: ['D', 'Dm'] },
+      ),
+      practice(
+        'Joue {c:A}, {c:D} et {c:Dm}',
+        [
+          'Pose {c:A}, gratte quatre fois vers le bas à partir de la corde 5. Change pour {c:D}, puis pour {c:Dm}, et gratte quatre fois à partir de la corde 4.',
+          'Prends le temps de poser chaque accord : ici, on cherche des notes nettes, pas la vitesse.',
+        ],
+        { kind: 'chords', chords: ['A', 'D', 'Dm'] },
+        90,
+      ),
+    ],
+  },
+  {
     id: 'accords-memo',
     universeId: 'accords',
     title: 'Reconnaître les accords',
     summary: 'Tu retrouves chaque accord à partir de son schéma.',
-    minutes: 6,
+    minutes: 7,
     steps: [
       info(
-        'Tes six accords',
+        'Tes huit accords',
         [
           'Voici les accords que tu connais maintenant. Pour les reconnaître vite, regarde d’abord les croix, puis le nombre de doigts.',
         ],
-        { kind: 'chords', chords: ['Em', 'Am', 'C', 'G', 'D', 'E'] },
+        { kind: 'chords', chords: ['Em', 'Am', 'C', 'G', 'D', 'E', 'A', 'Dm'] },
       ),
       choice(
         'Quel est cet accord ?',
@@ -248,6 +303,30 @@ export const ACCORDS_SUITE: Lesson[] = [
         'C’est l’accord le plus simple.',
         { kind: 'chord', chord: 'Em', hideName: true },
       ),
+      choice(
+        'Quel est cet accord ?',
+        '{c:Dm}',
+        [
+          ['{c:D}', 'Pour {c:D}, le doigt de la corde 1 est à la case 2 : ici, il est à la case 1.'],
+          ['{c:Am}', '{c:Am} a une seule croix : ici, il y en a deux.'],
+          ['{c:C}', '{c:C} a une seule croix : ici, il y en a deux.'],
+        ],
+        'Deux croix, et un doigt dans chacune des cases 1, 2 et 3 : c’est {c:Dm}.',
+        'Compte les croix, puis regarde la case du doigt posé sur la corde 1.',
+        { kind: 'chord', chord: 'Dm', hideName: true },
+      ),
+      choice(
+        'Quel est cet accord ?',
+        '{c:A}',
+        [
+          ['{c:Am}', '{c:Am} a un doigt à la case 1 : ici, les trois doigts sont à la case 2.'],
+          ['{c:E}', '{c:E} n’a pas de croix : ici, la corde 6 en porte une.'],
+          ['{c:D}', '{c:D} a deux croix : ici, il n’y en a qu’une.'],
+        ],
+        'Une croix sur la corde 6 et trois doigts alignés à la case 2 : c’est {c:A}.',
+        'Les trois doigts sont-ils dans la même case ?',
+        { kind: 'chord', chord: 'A', hideName: true },
+      ),
       match(
         'Relie chaque accord à son nombre de cordes jouées.',
         [
@@ -260,12 +339,12 @@ export const ACCORDS_SUITE: Lesson[] = [
         'Cherche les croix sur chaque schéma.',
       ),
       practice(
-        'Révise les six accords',
+        'Révise les huit accords',
         [
-          'Joue chaque accord l’un après l’autre : {c:Em}, {c:Am}, {c:C}, {c:G}, {c:D}, {c:E}. Prends ton temps à chaque changement.',
+          'Joue chaque accord l’un après l’autre : {c:Em}, {c:Am}, {c:C}, {c:G}, {c:D}, {c:E}, {c:A}, {c:Dm}. Prends ton temps à chaque changement.',
           'Si l’un d’eux te résiste, reviens à sa leçon et recommence.',
         ],
-        { kind: 'chords', chords: ['Em', 'Am', 'C', 'G', 'D', 'E'] },
+        { kind: 'chords', chords: ['Em', 'Am', 'C', 'G', 'D', 'E', 'A', 'Dm'] },
         90,
       ),
     ],

@@ -50,7 +50,7 @@ export function ChordDiagram({
           <line key={r} x1={LEFT - 14} x2={LEFT + COL * 5 + 14} y1={TOP + r * ROW} y2={TOP + r * ROW} stroke={r === 0 ? INK : '#9a8fc0'} strokeWidth={r === 0 ? 9 : 3} />
         ))}
         {[6, 5, 4, 3, 2, 1].map((s) => (
-          <line key={s} x1={colX(s)} x2={colX(s)} y1={TOP} y2={TOP + ROW * ROWS} stroke="#6b4a2a" strokeWidth={1.6 + (7 - s) * 0.45} />
+          <line key={s} x1={colX(s)} x2={colX(s)} y1={TOP} y2={TOP + ROW * ROWS} stroke="#6b4a2a" strokeWidth={1.6 + s * 0.45} />
         ))}
         {muted.map((s) => (
           <path key={s} d={`m${colX(s) - 7} ${TOP - 26}l14 14m0-14l-14 14`} stroke={INK} strokeWidth="3.4" strokeLinecap="round" />

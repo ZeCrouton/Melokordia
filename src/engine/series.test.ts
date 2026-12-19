@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CHORDS } from '../content/chords'
+import { BASE_CHORDS, CHORDS } from '../content/chords'
 import { LESSONS } from '../content/lessons'
 import { withNotes } from '../content/notes'
 import { defaultData } from '../storage/schema'
@@ -47,6 +47,9 @@ describe('séries : contenu selon les leçons terminées', () => {
     expect(knownChords(upTo('accords-premiers'))).toEqual(['Em', 'Am'])
     expect(JSON.stringify(seriesPool('accords', upTo('accords-premiers')))).not.toMatch(/"(C|G|D|E|A|Dm)"|\{c:(C|G|D|E|A|Dm)\}/)
     expect(JSON.stringify(seriesPool('placement', upTo('decouvrir-manche')))).not.toMatch(/accordes|\{c:/)
+  })
+  it('connaît les huit accords à la fin des premiers accords', () => {
+    expect(knownChords(upTo('accords-memo')).sort()).toEqual([...BASE_CHORDS].sort())
   })
   it('propose une autre paire d’accords quand il y en a une', () => {
     for (let i = 0; i < 30; i++) expect(pickPair(['Em', 'Am', 'C'], ['Em', 'Am'])).toContain('C')

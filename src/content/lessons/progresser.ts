@@ -1,5 +1,5 @@
 import type { Lesson } from '../types'
-import { choice, chord, info, practice } from './helpers'
+import { choice, info, practice } from './helpers'
 
 /** Univers 6 : pour aller plus loin. Cet univers pourra être enrichi plus tard. */
 export const PROGRESSER: Lesson[] = [
@@ -90,6 +90,9 @@ export const PROGRESSER: Lesson[] = [
         'Le côté de l’index, plus dur, appuie plus efficacement, surtout tout près de la barre.',
         'Relis l’étape « Difficile, et c’est normal ».',
       ),
+      info('Et maintenant ?', [
+        'Tu connais maintenant huit accords, plusieurs rythmiques, les arpèges et le principe du barré. Pour continuer : rejoue les leçons, invente tes propres grilles avec les accords que tu connais, et garde la main qui balance.',
+      ]),
       practice(
         'Teste ton index',
         [
@@ -109,55 +112,6 @@ export const PROGRESSER: Lesson[] = [
           ],
         },
         undefined,
-      ),
-    ],
-  },
-  {
-    id: 'progresser-nouveaux',
-    universeId: 'progresser',
-    title: 'Deux nouveaux accords : {c:A} et {c:Dm}',
-    summary: 'Tu élargis ton vocabulaire d’accords.',
-    minutes: 6,
-    steps: [
-      info(
-        '{c:A} : trois doigts alignés',
-        [
-          'Index (1) : corde 4, case 2. Majeur (2) : corde 3, case 2. Annulaire (3) : corde 2, case 2.',
-          'La corde 5 est à vide, et la corde 6 porte une croix : la note grave de {c:A} est {s5}, celle qui donne son nom à l’accord. Les trois doigts sont alignés sur la même case.',
-        ],
-        { kind: 'chord', chord: 'A' },
-      ),
-      info(
-        '{c:Dm} : quatre cordes',
-        [
-          'Index (1) : corde 1, case 1. Majeur (2) : corde 3, case 2. Annulaire (3) : corde 2, case 3.',
-          'On joue les cordes 4, 3, 2 et 1, comme {c:D}. Les cordes 6 et 5 portent une croix.',
-        ],
-        { kind: 'chord', chord: 'Dm' },
-      ),
-      chord(
-        'Place tes doigts pour {c:A}.',
-        'A',
-        'Index sur la corde 4, majeur sur la corde 3 et annulaire sur la corde 2, tous à la case 2.',
-        'Trois doigts serrés côte à côte, tous sur la case 2.',
-      ),
-      chord(
-        'Place tes doigts pour {c:Dm}.',
-        'Dm',
-        'L’index (1) sur la corde 1, case 1, le majeur (2) sur la corde 3, case 2 et l’annulaire (3) sur la corde 2, case 3.',
-        'Un doigt par case : 1, 2 et 3.',
-      ),
-      info('Et maintenant ?', [
-        'Tu connais maintenant huit accords, plusieurs rythmiques et une grille complète. Pour continuer : rejoue les leçons, invente tes propres grilles avec les accords que tu connais, et garde la main qui balance.',
-      ]),
-      practice(
-        'Joue {c:A}, puis {c:D}',
-        [
-          'Joue {c:A} pendant une mesure, puis {c:D} pendant une mesure, plusieurs fois, avec un coup vers le bas par temps.',
-          'Reste détendu : c’est la régularité qui compte.',
-        ],
-        { kind: 'chords', chords: ['A', 'D'] },
-        90,
       ),
     ],
   },

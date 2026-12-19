@@ -4,6 +4,8 @@ import type { ChordId } from '../content/chords'
 import type { SaveData } from '../storage/schema'
 import { streak } from './stats'
 
+const SIX_CHORDS: ChordId[] = ['Em', 'Am', 'C', 'G', 'D', 'E']
+
 /** Un accord est maîtrisé quand il a été placé sans erreur lors de deux jours différents : une fois, c'est peut-être de la chance ou de la mémoire immédiate. */
 export const isMastered = (d: SaveData, id: ChordId): boolean => (d.profile.chordDays[id]?.length ?? 0) >= 2
 
@@ -21,7 +23,7 @@ export const BADGES: Badge[] = [
   { id: 'premiere-lecon', title: 'Premier pas', how: 'Terminer une première leçon.', test: (d) => d.profile.completedLessons.length >= 1 },
   { id: 'premier-accord', title: 'Premier accord', how: 'Placer un accord sans aucune erreur.', test: (d) => Object.values(d.profile.chordDays).some((days) => days.length >= 1) },
   { id: 'accord-maitrise', title: 'Accord maîtrisé', how: 'Placer le même accord sans erreur lors de deux jours différents.', test: (d) => BASE_CHORDS.some((c) => isMastered(d, c)) },
-  { id: 'six-accords', title: 'Six accords maîtrisés', how: 'Maîtriser les six accords de base : mi mineur, la mineur, do, sol, ré et mi.', test: (d) => BASE_CHORDS.every((c) => isMastered(d, c)) },
+  { id: 'six-accords', title: 'Six accords maîtrisés', how: 'Maîtriser ces six accords : mi mineur, la mineur, do, sol, ré et mi.', test: (d) => SIX_CHORDS.every((c) => isMastered(d, c)) },
   { id: 'changement', title: 'Changer d’accord', how: 'Terminer la leçon « Changer d’accord ».', test: (d) => done(d, 'enchainer-changer') },
   { id: 'grille', title: 'Première grille', how: 'Terminer la leçon « Suivre une grille d’accords ».', test: (d) => done(d, 'enchainer-grille') },
   { id: 'morceau', title: 'Premier morceau', how: 'Terminer la leçon « Ton premier morceau : Au clair de la lune ».', test: (d) => done(d, 'enchainer-morceau') },

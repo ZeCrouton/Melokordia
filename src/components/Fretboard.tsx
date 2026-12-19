@@ -70,7 +70,7 @@ export function Fretboard({ frets, notation, leftHanded = false, marks = [], onP
           <line key={f} x1={LEFT} x2={LEFT + 6 * COL} y1={nutY + f * ROW} y2={nutY + f * ROW} stroke={INK} strokeWidth={f === 0 ? 7 : 2} />
         ))}
         {STRINGS.map((s) => (
-          <line key={s} x1={cx(s)} x2={cx(s)} y1={LABELS + 4} y2={endY + 6} stroke="#5a4a86" strokeWidth={1 + (7 - s) * 0.45} strokeLinecap="round" />
+          <line key={s} x1={cx(s)} x2={cx(s)} y1={LABELS + 4} y2={endY + 6} stroke="#5a4a86" strokeWidth={1 + s * 0.45} strokeLinecap="round" />
         ))}
         {/* numéros des cordes, en haut */}
         {STRINGS.map((s) => (

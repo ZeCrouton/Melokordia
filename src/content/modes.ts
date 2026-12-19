@@ -19,7 +19,7 @@ export const MODES: ModeInfo[] = [
     id: 'perfectionnement',
     title: 'Perfectionnement',
     answer: 'Je connais les bases',
-    text: 'Tu sais placer {c:Em}, {c:Am}, {c:C}, {c:G}, {c:D} et {c:E}, et tenir une rythmique simple. Le parcours commence aux changements d’accords. Les leçons de base restent ouvertes pour réviser.',
+    text: 'Tu sais placer {c:Em}, {c:Am}, {c:C}, {c:G}, {c:D}, {c:E}, {c:A} et {c:Dm}, et tenir une rythmique simple. Le parcours commence aux changements d’accords. Les leçons de base restent ouvertes pour réviser.',
   },
   {
     id: 'libre',

@@ -79,7 +79,7 @@ describe('contenu des leçons', () => {
   })
   it('relie les leçons à leur univers', () => {
     expect(lessonIdsOf('decouvrir').length).toBe(4)
-    expect(lessonIdsOf('accords').length).toBe(6)
+    expect(lessonIdsOf('accords').length).toBe(7)
     for (const u of UNIVERSES.slice(1)) expect(lessonIdsOf(u.id).length, u.id).toBeGreaterThan(0)
     expect(UNIVERSES[0].lessonIds).toEqual(lessonIdsOf('decouvrir'))
   })
