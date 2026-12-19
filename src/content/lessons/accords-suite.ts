@@ -32,18 +32,6 @@ export const ACCORDS_SUITE: Lesson[] = [
         'L’annulaire (3) sur la corde 5, case 3, le majeur (2) sur la corde 4, case 2, et l’index (1) sur la corde 2, case 1.',
         'Trois doigts : un sur la case 1, un sur la case 2, un sur la case 3.',
       ),
-      choice(
-        'Sur ce schéma, quel doigt est sur la corde 2 ?',
-        'Le doigt 1, l’index',
-        [
-          ['Le doigt 2, le majeur', 'Le majeur est sur la corde 4, pas sur la corde 2.'],
-          ['Le doigt 3, l’annulaire', 'L’annulaire est sur la corde 5, tout à gauche.'],
-          ['Aucun, la corde 2 est à vide', 'La corde 2 porte l’index, case 1. Ce sont les cordes 3 et 1 qui sont à vide.'],
-        ],
-        'La corde 2 porte l’index, à la case 1 : sur le schéma, le chiffre 1 est dans le pion de la corde 2.',
-        'Lis le chiffre dans le pion de la corde 2.',
-        { kind: 'chord', chord: 'C' },
-      ),
       practice(
         'Joue {c:C}',
         [
@@ -83,18 +71,6 @@ export const ACCORDS_SUITE: Lesson[] = [
         'G',
         'Le majeur (2) sur la corde 6, case 3, l’index (1) sur la corde 5, case 2, et l’annulaire (3) sur la corde 1, case 3.',
         'Deux doigts à la case 3 : un tout en haut du schéma (corde 6) et un tout à l’autre bout (corde 1).',
-      ),
-      choice(
-        'Quel doigt va sur la corde 1 ?',
-        'Le doigt 3, case 3',
-        [
-          ['Le doigt 1, case 2', 'L’index est sur la corde 5, case 2.'],
-          ['Le doigt 2, case 3', 'Le majeur est sur la corde 6, case 3.'],
-          ['Aucun, la corde 1 est à vide', 'La corde 1 porte un doigt : l’annulaire, case 3.'],
-        ],
-        'L’annulaire (3) est sur la corde 1, case 3 : c’est le pion de la colonne de droite, marqué du chiffre 3.',
-        'Cherche le pion de la dernière colonne, à droite.',
-        { kind: 'chord', chord: 'G' },
       ),
       practice(
         'Joue {c:G}',

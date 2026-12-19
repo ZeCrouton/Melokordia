@@ -188,18 +188,6 @@ export const MAINS: Lesson[] = [
         'On compte à partir de l’index : 1 index, 2 majeur, 3 annulaire, 4 petit doigt.',
         'Le 1 est le doigt le plus proche du pouce.',
       ),
-      choice(
-        'Sur ce schéma, quel doigt est posé sur la corde 4 ?',
-        'Le doigt 3, l’annulaire',
-        [
-          ['Le doigt 2, le majeur', 'Le doigt 2 est sur la corde 5, juste à gauche.'],
-          ['Le doigt 1, l’index', 'Le doigt 1 n’est pas utilisé dans cet accord.'],
-          ['Le pouce', 'Le pouce n’appuie pas sur les cordes : il est derrière le manche.'],
-        ],
-        'Sur la corde 4, le rond porte le chiffre 3 : c’est l’annulaire.',
-        'Lis le chiffre dans le rond de la corde 4.',
-        { kind: 'chord', chord: 'Em', hideName: true },
-      ),
       practice(
         'Un doigt par case',
         [

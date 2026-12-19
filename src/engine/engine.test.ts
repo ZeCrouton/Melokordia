@@ -65,6 +65,13 @@ describe('parseImport', () => {
     data.settings.leftHanded = true
     expect(parseImport(JSON.stringify(data))).toEqual(data)
   })
+  it('relit une sauvegarde complète sans rien perdre (badges, accords, sons, séances)', () => {
+    const data = defaultData()
+    data.profile = { ...data.profile, xp: 300, completedLessons: ['decouvrir-parties'], badges: ['premiere-lecon'], chordDays: { Em: ['2026-12-01', '2026-12-02'] }, lessonStats: { 'decouvrir-parties': { bestScore: 0.9, attempts: 2 } } }
+    data.settings = { ...data.settings, notation: 'en', soundVolume: 0.4, soundMuted: true, bpm: 95 }
+    data.sessions = [{ date: '2026-12-01', minutes: 6, xp: 30 }]
+    expect(parseImport(JSON.stringify(data))).toEqual(data)
+  })
   it('refuse un texte qui n’est pas du JSON', () => {
     expect(() => parseImport('pas du json')).toThrow('pas une sauvegarde')
   })

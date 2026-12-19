@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { UpdateBanner } from '../components/UpdateBanner'
 import { useAudioSettings } from '../audio/hooks'
 import { transport } from '../audio/transport'
 import { AppStateProvider } from '../state/AppState'
@@ -25,6 +26,7 @@ export default function App() {
     <AppStateProvider>
       <HashRouter>
         <AudioSync />
+        <UpdateBanner />
         <Routes>
           <Route path="lecon/:id" element={<Lecon />} />
           <Route element={<Layout />}>
