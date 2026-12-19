@@ -51,6 +51,24 @@ it('joue les basses seules, les cordes fines entre elles, et une mélodie note p
   vi.useRealTimers()
 })
 
+it('coupe le son à l’arrêt, mais laisse résonner le dernier accord quand le morceau se termine', () => {
+  const { finish } = slowSounds()
+  const clock = vi.spyOn(audio, 'now').mockReturnValue(0)
+  vi.useFakeTimers()
+  transport.start({ ...grid, pattern: [...grid.pattern], chords: [...grid.chords], bpm: () => 120, bars: 1 })
+  const silence = vi.spyOn(audio, 'silence')
+  finish()
+  for (let t = 0; t < 4; t += 0.05) {
+    clock.mockReturnValue(t)
+    vi.advanceTimersByTime(25)
+  }
+  expect(transport.getState().playing).toBeNull()
+  expect(silence).not.toHaveBeenCalled()
+  transport.stop()
+  expect(silence).toHaveBeenCalledOnce()
+  vi.useRealTimers()
+})
+
 it('ne démarre pas une grille arrêtée pendant le chargement', () => {
   const { strum, finish } = slowSounds()
   start()

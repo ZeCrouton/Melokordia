@@ -123,6 +123,21 @@ describe('écoute d’un accord', () => {
     engine.listenChord('D')
     expect(damped).toHaveLength(6)
   })
+  it('se tait sur demande : sons en cours, et accord encore en chargement', async () => {
+    const { started, damped } = fakeAudio()
+    const engine = new AudioEngine()
+    engine.listenChord('Em')
+    engine.silence()
+    await engine.setStrings('acier')
+    await new Promise((r) => setTimeout(r, 5))
+    expect(started).toHaveLength(0)
+    engine.listenChord('Em')
+    const before = damped.length
+    engine.silence()
+    expect(damped).toHaveLength(before + 1)
+    engine.listenChord('D')
+    expect(started).toHaveLength(10)
+  })
   it('utilise les cordes choisies par l’élève', async () => {
     const { files } = fakeAudio()
     await new AudioEngine().setStrings('nylon')

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { transport } from '../../audio/transport'
 import { ExerciseView } from '../../components/exercises/ExerciseView'
 import { StarIcon } from '../../components/icons'
 import { Mascot } from '../../components/Mascot'
@@ -61,6 +62,7 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
   }
 
   const advance = (newFails: number[], okChords: ChordId[] = chordsOk) => {
+    transport.stop()
     if (idx + 1 >= total) finish(newFails, okChords)
     else setIdx(idx + 1)
   }

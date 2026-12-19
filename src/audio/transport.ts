@@ -63,7 +63,7 @@ class Transport {
       onStep: (step, time) => {
         const bar = Math.floor(step / STEPS_PER_BAR) - (cfg.countIn ? 1 : 0)
         if (cfg.bars !== undefined && bar >= cfg.bars) {
-          this.visual.push(window.setTimeout(() => this.stop(), Math.max(0, (time - audio.now()) * 1000)))
+          this.visual.push(window.setTimeout(() => this.end(), Math.max(0, (time - audio.now()) * 1000)))
           scheduler.stop()
           return
         }
@@ -91,7 +91,14 @@ class Transport {
     else begin()
   }
 
+  /** Arrêt demandé, ou changement d'écran : le silence est immédiat. */
   stop(): void {
+    this.end()
+    audio.silence()
+  }
+
+  /** Fin du morceau : le dernier accord finit de résonner. */
+  private end(): void {
     this.scheduler?.stop()
     this.scheduler = null
     this.visual.forEach((id) => window.clearTimeout(id))

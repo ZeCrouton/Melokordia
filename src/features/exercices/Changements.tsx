@@ -37,6 +37,7 @@ export function Changements({ onDone }: { onDone: (best: number | null) => void 
     transport.start({ id: ID, bpm: () => bpm, metronome: true, pattern: ONE_STROKE, chords: pair, bars: BARS, countIn: true })
   }
   const answer = (held: boolean) => {
+    transport.stop()
     const top = held ? Math.max(best ?? 0, bpm) : best
     if (round + 1 >= ROUNDS) return onDone(top)
     setBest(top)

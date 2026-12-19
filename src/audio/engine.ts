@@ -14,6 +14,8 @@ type Ctor = typeof AudioContext
 export class AudioEngine {
   private ctx: AudioContext | null = null
   private master: GainNode | null = null
+  /** Passage commun des sons en cours : le couper fait taire aussi ceux déjà programmés. */
+  private bus: GainNode | null = null
   private cordes: Cordes = 'acier'
   private sounds = new Map<Cordes, Map<number, AudioBuffer>>()
   private loading = new Map<Cordes, Promise<void>>()
@@ -39,9 +41,24 @@ export class AudioEngine {
       this.master = this.ctx.createGain()
       this.master.connect(comp).connect(this.ctx.destination)
       this.applyGain()
+      this.openBus()
     }
     if (this.ctx.state === 'suspended') void this.ctx.resume()
     return this.ctx
+  }
+
+  private openBus(): void {
+    if (!this.ctx || !this.master) return
+    this.bus = this.ctx.createGain()
+    this.bus.connect(this.master)
+  }
+
+  /** Fait taire tout ce qui sonne, ce qui est programmé et ce qui attend la fin du chargement. Un fondu très court évite un claquement. */
+  silence(): void {
+    if (!this.ctx || !this.bus) return
+    this.bus.gain.setTargetAtTime(0, this.ctx.currentTime, 0.012)
+    this.ringing.clear()
+    this.openBus()
   }
 
   /** Heure de l'horloge audio en secondes, ou 0 tant que le son n'est pas démarré. */
@@ -84,10 +101,11 @@ export class AudioEngine {
     return job
   }
 
-  /** Appelle `play` dès que les sons sont chargés : tout de suite, sauf juste après l'ouverture de l'application. */
+  /** Appelle `play` dès que les sons sont chargés : tout de suite, sauf juste après l'ouverture de l'application. Abandonne si le silence est demandé entre-temps. */
   whenReady(play: () => void): void {
+    const { bus } = this
     if (this.sounds.has(this.cordes)) play()
-    else void this.load().then(play)
+    else void this.load().then(() => void (bus === this.bus && play()))
   }
 
   /** Pince une corde à une case donnée, à l'heure `when` (0 = tout de suite). */
@@ -96,11 +114,11 @@ export class AudioEngine {
   }
 
   private play(string: StringNo, fret: number, when: number, velocity: number): void {
-    const { ctx, master } = this
+    const { ctx, bus } = this
     const midi = midiAt(string, fret)
     const note = nearest(this.cordes, midi)
     const buf = this.sounds.get(this.cordes)?.get(note)
-    if (!ctx || !master || !buf) return
+    if (!ctx || !bus || !buf) return
     const at = Math.max(when, ctx.currentTime)
     this.damp(string, at)
     const src = ctx.createBufferSource()
@@ -108,7 +126,7 @@ export class AudioEngine {
     src.playbackRate.value = 2 ** ((midi - note) / 12)
     const g = ctx.createGain()
     g.gain.value = 0.3 * velocity
-    src.connect(g).connect(master)
+    src.connect(g).connect(bus)
     src.start(at)
     this.ringing.set(string, g)
   }
@@ -154,7 +172,7 @@ export class AudioEngine {
   /** Un clic de métronome. Le premier temps de la mesure est plus aigu et plus fort. */
   click(accent: boolean, when = 0): void {
     const ctx = this.ensure()
-    if (!ctx || !this.master) return
+    if (!ctx || !this.bus) return
     const t = Math.max(when, ctx.currentTime)
     const osc = ctx.createOscillator()
     const g = ctx.createGain()
@@ -164,7 +182,7 @@ export class AudioEngine {
     g.gain.setValueAtTime(0, t)
     g.gain.linearRampToValueAtTime(peak, t + 0.002)
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06)
-    osc.connect(g).connect(this.master)
+    osc.connect(g).connect(this.bus)
     osc.start(t)
     osc.stop(t + 0.07)
   }
