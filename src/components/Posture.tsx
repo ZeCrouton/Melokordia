@@ -8,7 +8,7 @@ const WOOD = '#ff9a3d'
 const WOOD_DARK = '#c8651b'
 const SUN = '#ffd23f'
 
-const ANGLE = { bon: 65, 'manche-plat': 90, 'manche-bas': 122 } as const
+const ANGLE = { bon: 65, 'manche-plat': 90, 'manche-bas': 112 } as const
 const CAPTION = {
   bon: 'Assis, dos droit, caisse sur la cuisse, manche un peu levé',
   'manche-plat': 'Manche à l’horizontale',
@@ -55,6 +55,7 @@ export function Posture({ variant, annotated }: { variant: keyof typeof ANGLE; a
         <circle cx="25" cy="-212" r="4" fill={INK} />
         <circle cx="0" cy="-46" r="34" fill={WOOD} {...stroke} />
         <circle cx="0" cy="0" r="44" fill={WOOD} {...stroke} />
+        <circle cx="0" cy="-46" r="32.2" fill={WOOD} />
         <circle cx="0" cy="-30" r="13" fill={INK} />
         <rect x="-18" y="24" width="36" height="8" rx="3" fill={WOOD_DARK} {...stroke} />
         <line x1="-3" x2="-3" y1="28" y2="-200" stroke="#f4f1ff" strokeWidth="1.4" />

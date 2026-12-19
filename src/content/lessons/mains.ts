@@ -178,8 +178,9 @@ export const MAINS: Lesson[] = [
         [
           'Le pouce n’a pas de numéro : il reste derrière le manche, à peu près en face de ton index ou de ton majeur.',
           'Derrière le manche, il sert d’appui : les doigts restent arrondis et libres de bouger au-dessus des cordes. Il ne pince pas fort, ta main reste détendue.',
+          'S’il passe par-dessus, la paume se colle au manche : les doigts n’ont plus la place de s’arrondir et touchent les cordes voisines.',
         ],
-        { kind: 'pouce', variant: 'derriere' },
+        { kind: 'pouce' },
       ),
       match(
         'Relie chaque numéro à son doigt.',
@@ -232,7 +233,7 @@ export const MAINS: Lesson[] = [
           'Trop loin de cette barre, la corde grésille. Posé sur la barre, le son est étouffé.',
           'Appuie avec le bout du doigt, la partie un peu dure, et pas avec le plat du doigt : à plat, tu touches aussi la corde voisine.',
         ],
-        { kind: 'appui', variant: 'loin' },
+        { kind: 'appui', variant: 'erreurs' },
       ),
       info('Ongles courts, doigts qui piquent', [
         'Garde les ongles de la main qui appuie courts : un ongle long empêche le bout du doigt de se poser bien droit sur la corde.',
@@ -291,9 +292,9 @@ export const MAINS: Lesson[] = [
         'Pouce ou médiator',
         [
           'Tu peux gratter avec le pouce, ou avec un médiator : une petite pièce de plastique en forme de triangle. Pour commencer, le médiator est souvent plus simple.',
-          'Tiens-le entre le pouce et l’index, avec seulement la pointe qui dépasse : si trop de plastique dépasse, il fléchit et le geste devient imprécis.',
+          'Replie l’index, pose le médiator à plat sur son côté, puis recouvre-le avec le pouce. Seule la pointe dépasse : si trop de plastique dépasse, il fléchit et le geste devient imprécis.',
         ],
-        { kind: 'mediator', variant: 'bon' },
+        { kind: 'mediator' },
       ),
       info('Un poignet souple', [
         'Le mouvement vient du poignet, comme quand tu secoues une main mouillée. Le bras reste calme : le poignet est plus rapide et plus précis, et il fatigue moins.',

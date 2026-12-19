@@ -65,14 +65,14 @@ export function Picture({ it, notation, leftHanded }: { it: Illustration; notati
     case 'grille':
       return <GridPicture chords={it.chords} pattern={it.pattern} notation={notation} leftHanded={leftHanded} />
     case 'hand':
-      return <HandFingers />
+      return <HandFingers leftHanded={leftHanded} />
     case 'posture':
       return <Posture variant={it.variant} annotated={it.annotated} />
     case 'appui':
       return <Appui variant={it.variant} />
     case 'pouce':
-      return <Pouce variant={it.variant} />
+      return <Pouce />
     case 'mediator':
-      return <Mediator variant={it.variant} />
+      return <Mediator />
   }
 }

@@ -1,56 +1,55 @@
 import { FINGERS } from '../content/notes'
+import { CREASE, Flesh, INK, LABEL } from './flesh'
 
-const INK = '#1d1347'
-const SKIN = '#ffd9b0'
-const SHADE = '#f0b98b'
+const DIGITS = [
+  { n: 4, name: 'auriculaire', base: [108, 222], tip: [66, 138], label: [48, 104], w: 33 },
+  { n: 3, name: 'annulaire', base: [146, 210], tip: [124, 88], label: [108, 54], w: 37 },
+  { n: 2, name: 'majeur', base: [186, 206], tip: [184, 68], label: [186, 34], w: 38 },
+  { n: 1, name: 'index', base: [226, 214], tip: [244, 92], label: [256, 58], w: 37 },
+] as const
 
-// de gauche à droite : auriculaire (4), annulaire (3), majeur (2), index (1)
-const FING = [
-  { n: 4, x: 46, w: 40, h: 104 },
-  { n: 3, x: 92, w: 44, h: 138 },
-  { n: 2, x: 142, w: 46, h: 156 },
-  { n: 1, x: 194, w: 44, h: 130 },
-]
-const BASE = 190
-
-/** La main gauche, paume vers toi, avec le numéro de chaque doigt. Le pouce n'a pas de numéro. */
-export function HandFingers() {
-  const shapes = (stroke: boolean) => {
-    const s = stroke ? { stroke: INK, strokeWidth: 3.5 } : {}
-    return (
-      <>
-        {FING.map((f) => (
-          <rect key={f.n} x={f.x} y={BASE - f.h} width={f.w} height={f.h + 30} rx={f.w / 2} fill={SKIN} {...s} />
-        ))}
-        <path d="M46 176 H238 Q246 176 246 196 V250 Q246 298 200 298 H92 Q46 298 46 250 Z" fill={SKIN} {...s} />
-        <line x1="226" y1="268" x2="292" y2="204" stroke={stroke ? INK : SKIN} strokeWidth={stroke ? 49 : 42} strokeLinecap="round" />
-      </>
-    )
-  }
+/** La main qui appuie, paume vers soi. En mode gaucher, c'est la main droite : le dessin est reflété. */
+export function HandFingers({ leftHanded = false }: { leftHanded?: boolean }) {
+  const X = (x: number) => (leftHanded ? 340 - x : x)
   return (
-    <svg viewBox="0 0 340 330" className="mx-auto block w-full max-w-xs" role="img" aria-label="Main gauche, paume vers toi : index 1, majeur 2, annulaire 3, auriculaire 4. Le pouce n’a pas de numéro.">
-      {shapes(true)}
-      {shapes(false)}
-      {FING.map((f) => (
-        <g key={f.n} fill="none" stroke={SHADE} strokeWidth="3" strokeLinecap="round">
-          <path d={`M${f.x + 9} ${BASE - f.h * 0.42} q${f.w / 2 - 9} 6 ${f.w - 18} 0`} />
-          <path d={`M${f.x + 9} ${BASE - f.h * 0.12} q${f.w / 2 - 9} 6 ${f.w - 18} 0`} />
+    <svg
+      viewBox="0 0 340 370"
+      className="mx-auto block w-full max-w-xs"
+      role="img"
+      aria-label={`Main ${leftHanded ? 'droite' : 'gauche'}, paume vers toi : index 1, majeur 2, annulaire 3, auriculaire 4. Le pouce n’a pas de numéro.`}
+    >
+      <g transform={leftHanded ? 'translate(340 0) scale(-1 1)' : undefined}>
+        <Flesh
+          parts={[
+            ...DIGITS.map((f) => ({ d: `M${f.base.join(' ')} L${f.tip.join(' ')}`, w: f.w })),
+            { d: 'M118 232 L218 226 L208 296 L136 298 Z M140 250 H206 M140 275 H206', w: 44 },
+            { d: 'M196 292 L262 262 L304 206', w: 40 },
+            { d: 'M170 300 V390', w: 92 },
+          ]}
+        />
+        {/* plis de la paume et des doigts */}
+        <g fill="none" stroke={CREASE} strokeWidth="3" strokeLinecap="round">
+          <path d="M222 240 Q176 238 168 300" />
+          <path d="M112 262 Q150 268 190 246" />
+          {DIGITS.map((f) => {
+            const at = (t: number) => [f.base[0] + (f.tip[0] - f.base[0]) * t, f.base[1] + (f.tip[1] - f.base[1]) * t]
+            return [0.22, 0.6].map((t) => <path key={`${f.n}${t}`} d={`M${at(t)[0] - 9} ${at(t)[1]} h18`} />)
+          })}
         </g>
-      ))}
-      <path d="M90 232 Q148 250 206 232" fill="none" stroke={SHADE} strokeWidth="3" strokeLinecap="round" />
-      {FING.map((f) => (
+      </g>
+      {DIGITS.map((f) => (
         <g key={f.n}>
-          <circle cx={f.x + f.w / 2} cy={BASE - f.h + 27} r="17" fill={FINGERS[f.n - 1].color} stroke={INK} strokeWidth="3.5" />
-          <text x={f.x + f.w / 2} y={BASE - f.h + 34} textAnchor="middle" fontFamily="'Fredoka Variable', sans-serif" fontWeight="700" fontSize="21" fill={f.n === 1 ? '#fff' : INK}>
+          <circle cx={X(f.tip[0])} cy={f.tip[1]} r="16" fill={FINGERS[f.n - 1].color} stroke={INK} strokeWidth="3" />
+          <text x={X(f.tip[0])} y={f.tip[1] + 7} textAnchor="middle" {...LABEL} fontWeight={700} fontSize={20} fill={f.n === 1 ? '#fff' : INK}>
             {f.n}
+          </text>
+          <text x={X(f.label[0])} y={f.label[1]} textAnchor="middle" {...LABEL}>
+            {f.name}
           </text>
         </g>
       ))}
-      <text x="300" y="170" textAnchor="middle" fontFamily="'Fredoka Variable', sans-serif" fontWeight="600" fontSize="16" fill={INK}>
+      <text x={X(306)} y="172" textAnchor="middle" {...LABEL}>
         pouce
-      </text>
-      <text x="170" y="322" textAnchor="middle" fontFamily="'Nunito Variable', sans-serif" fontWeight="700" fontSize="14" fill={INK}>
-        1 index · 2 majeur · 3 annulaire · 4 auriculaire
       </text>
     </svg>
   )

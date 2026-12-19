@@ -1,40 +1,47 @@
-import { Verdict } from './Verdict'
+import { CREASE, Flesh, INK } from './flesh'
 
-const INK = '#1d1347'
-const SKIN = '#ffd9b0'
-const CAPTION = { bon: 'Seule la pointe du médiator dépasse', 'trop-sort': 'Presque tout le médiator dépasse' } as const
-
-const PICK = 'M84 22 H176 Q190 22 184 36 L146 184 Q130 206 114 184 L76 36 Q70 22 84 22 Z'
-const LABEL = { fontFamily: "'Fredoka Variable', sans-serif", fontWeight: 600, fontSize: 13, fill: INK } as const
-
-/** Le médiator pincé : le côté de l'index d'un côté, la pulpe du pouce de l'autre. Seul l'endroit du pincement change. */
-export function Mediator({ variant }: { variant: keyof typeof CAPTION }) {
-  const good = variant === 'bon'
-  const y = good ? 112 : 64 // hauteur du pincement
-  // largeur du médiator à cette hauteur : les doigts s'arrêtent sur ses bords
-  const half = 46 - ((y - 22) / 162) * 26
+function Hand() {
   return (
-    <svg viewBox="0 0 280 240" className="mx-auto block w-full max-w-[17rem]" role="img" aria-label={CAPTION[variant]}>
-      <path d={PICK} fill="#ff7ab8" stroke={INK} strokeWidth="3.5" strokeLinejoin="round" />
-      {/* index (côté gauche) et pouce (côté droit) : deux capsules face à face */}
-      <line x1="40" y1={y} x2={130 - half + 6} y2={y} stroke={INK} strokeWidth="47" strokeLinecap="round" />
-      <line x1="240" y1={y} x2={130 + half - 6} y2={y} stroke={INK} strokeWidth="47" strokeLinecap="round" />
-      <line x1="40" y1={y} x2={130 - half + 6} y2={y} stroke={SKIN} strokeWidth="40" strokeLinecap="round" />
-      <line x1="240" y1={y} x2={130 + half - 6} y2={y} stroke={SKIN} strokeWidth="40" strokeLinecap="round" />
-      <text x="62" textAnchor="middle" {...LABEL}>
-        <tspan x="62" y={y - 42}>côté de</tspan>
-        <tspan x="62" y={y - 27}>l’index</tspan>
-      </text>
-      <text x="212" textAnchor="middle" {...LABEL}>
-        <tspan x="212" y={y - 42}>pulpe du</tspan>
-        <tspan x="212" y={y - 27}>pouce</tspan>
-      </text>
-      {/* partie qui dépasse sous les doigts */}
-      <path d={`M218 ${y + 30} V190 M210 ${y + 30} h16 M210 190 h16`} fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" />
-      <text x="232" y={(y + 30 + 190) / 2 + 4} {...LABEL}>
-        {good ? 'pointe' : 'trop'}
-      </text>
-      <Verdict ok={good} x={22} y={214} />
-    </svg>
+    <>
+      <Flesh parts={[{ d: 'M196 120 L300 100', w: 96 }]} />
+      <Flesh parts={[{ d: 'M190 160 L150 168', w: 30 }]} />
+      <Flesh parts={[{ d: 'M196 136 L130 146', w: 30 }]} />
+      <Flesh parts={[{ d: 'M200 84 L96 76 L72 112 L118 124', w: 32 }]} />
+    </>
+  )
+}
+
+function Pick() {
+  return <path d="M70 92 Q96 82 122 92 Q128 96 125 104 L104 162 Q96 174 88 162 L67 104 Q64 96 70 92 Z" fill="#ff7ab8" stroke={INK} strokeWidth="3.5" strokeLinejoin="round" />
+}
+
+const STEPS = [
+  { title: '1. Pose-le', text: 'à plat sur le côté de l’index replié, pointe vers les cordes' },
+  { title: '2. Recouvre-le', text: 'avec le pouce : seule la pointe dépasse' },
+]
+
+/** Tenir le médiator, en deux temps. */
+export function Mediator() {
+  return (
+    <div className="mx-auto grid w-full max-w-lg grid-cols-2 gap-3">
+      {STEPS.map((s, i) => (
+        <figure key={s.title} className="text-center">
+          <svg viewBox="30 30 230 190" className="block w-full" role="img" aria-label={`${s.title} ${s.text}`}>
+            <Hand />
+            <Pick />
+            {i === 1 && (
+              <>
+                <Flesh parts={[{ d: 'M250 150 L180 122 L98 118', w: 38 }]} />
+                <path d="M92 108 q-12 10 0 20 h18 q8 -10 0 -20 Z" fill="#fff1e0" stroke={CREASE} strokeWidth="2.5" />
+              </>
+            )}
+          </svg>
+          <figcaption className="mt-1 text-sm leading-tight">
+            <strong className="block font-display">{s.title}</strong>
+            {s.text}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   )
 }

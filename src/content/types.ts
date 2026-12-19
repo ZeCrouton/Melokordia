@@ -23,11 +23,11 @@ export type Illustration =
   /** Une personne assise avec sa guitare. `bon` est la bonne position ; `annotated` ajoute les consignes. */
   | { kind: 'posture'; variant: 'bon' | 'manche-bas' | 'manche-plat'; annotated?: boolean }
   /** Un doigt posé sur une corde, vu de dessus, dans une case. */
-  | { kind: 'appui'; variant: 'bon' | 'loin' | 'sur-barre' | 'plat' }
+  | { kind: 'appui'; variant: 'bon' | 'loin' | 'erreurs' }
   /** Le manche vu par le bout, avec la place du pouce. */
-  | { kind: 'pouce'; variant: 'derriere' | 'dessus' }
+  | { kind: 'pouce' }
   /** Le médiator tenu entre le pouce et l'index. */
-  | { kind: 'mediator'; variant: 'bon' | 'trop-sort' }
+  | { kind: 'mediator' }
 
 /**
  * Dans tous les textes, {s1} à {s6} sont remplacés par le nom de la note à vide
