@@ -178,7 +178,7 @@ export const MAINS: Lesson[] = [
         [
           'Le pouce n’a pas de numéro : il reste derrière le manche, à peu près en face de ton index ou de ton majeur.',
           'Derrière le manche, il sert d’appui : les doigts restent arrondis et libres de bouger au-dessus des cordes. Il ne pince pas fort, ta main reste détendue.',
-          'S’il passe par-dessus, la paume se colle au manche : les doigts n’ont plus la place de s’arrondir et touchent les cordes voisines.',
+          'S’il passe par-dessus pendant que tu joues, la main remonte : les doigts n’ont plus la place de s’arrondir, se couchent et touchent les cordes voisines.',
         ],
         { kind: 'pouce' },
       ),
