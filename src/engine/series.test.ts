@@ -53,6 +53,18 @@ describe('séries : contenu selon les leçons terminées', () => {
   it('connaît les huit accords à la fin des premiers accords', () => {
     expect(knownChords(upTo('accords-memo')).sort()).toEqual([...BASE_CHORDS].sort())
   })
+  it('joue chaque motif à l’oreille sur un accord connu, et pas toujours le même', () => {
+    const known = knownChords(upTo('rythme-motifs'))
+    const used = new Set<string>()
+    for (let i = 0; i < 20; i++)
+      for (const e of seriesPool('rythmes', upTo('rythme-motifs'))) {
+        expect(e.type === 'strum' && e.chord && known.includes(e.chord)).toBeTruthy()
+        if (e.type === 'strum' && e.chord) used.add(e.chord)
+      }
+    expect(used.size).toBeGreaterThan(1)
+    const first = buildSeries(FAMILIES.find((f) => f.id === 'rythmes')!, upTo('rythme-motifs'))
+    expect(new Set(first.map((e) => (e.type === 'strum' ? e.chord : ''))).size).toBeGreaterThan(1)
+  })
   it('propose une autre paire d’accords quand il y en a une', () => {
     for (let i = 0; i < 30; i++) expect(pickPair(['Em', 'Am', 'C'], ['Em', 'Am'])).toContain('C')
     expect(pickPair(['Em', 'Am'], ['Em', 'Am'])).toEqual(['Em', 'Am'])

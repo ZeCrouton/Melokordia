@@ -52,7 +52,7 @@ export function StrumView({
       <p className="my-4 font-semibold text-mute">
         Écoute autant de fois que tu veux, et ralentis le tempo si besoin. La case jouée s’allume dans ta rythmique, et le clic du métronome marque les temps 1, 2, 3 et 4.
       </p>
-      <StrumPlayer id={modelId} pattern={ex.pattern} label="Modèle" showPattern={shown} />
+      <StrumPlayer id={modelId} pattern={ex.pattern} chord={ex.chord} label="Modèle" showPattern={shown} />
       {/* La solution n'est proposée qu'après une erreur, ou si le son est coupé. */}
       {(fails > 0 || muted) && (
         <button type="button" className="btn-soft mt-3 !min-h-11 px-4 text-base" aria-expanded={shown} onClick={() => setShown((s) => !s)}>

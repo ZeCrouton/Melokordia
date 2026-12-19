@@ -141,12 +141,13 @@ const MOTIFS: Strum[][] = Array.from({ length: 256 }, (_, n) => Array.from({ len
 
 const beats = (p: Strum[], stroke: Strum) => p.flatMap((s, i) => (s === stroke ? [Math.floor(i / 2) + 1] : []))
 
-const rhythmQuestion = (pattern: Strum[]): Exercise => {
+const rhythmQuestion = (pattern: Strum[], chord: ChordId): Exercise => {
   const up = beats(pattern, 'U')
   return {
     type: 'strum',
     prompt: 'Retrouve ce motif à l’oreille.',
     pattern,
+    chord,
     explain: `Vers le bas sur ${listed(beats(pattern, 'D'))}${up.length ? `, vers le haut sur le « et » qui suit ${listed(up)}` : ''}. Ailleurs, la main passe sans gratter.`,
     hint: 'La main descend sur les chiffres et remonte sur les « et ». Réécoute en suivant la case qui s’allume : y a-t-il un coup à cet endroit ?',
   }
@@ -166,7 +167,8 @@ export function seriesPool(id: Family['id'], completed: string[], chords = known
     case 'accords':
       return [...chords.map(placeQuestion), ...chords.map((c) => nameQuestion(c, chords))]
     case 'rythmes':
-      return MOTIFS.map(rhythmQuestion)
+      // Chaque motif sonne sur un accord connu tiré au hasard : un même accord à chaque question lasse vite l'oreille.
+      return MOTIFS.map((m) => rhythmQuestion(m, shuffled(chords.length ? chords : ['Em' as ChordId])[0]))
     case 'changements':
       return []
   }

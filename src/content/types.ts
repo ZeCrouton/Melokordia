@@ -100,6 +100,8 @@ export interface StrumExercise {
   type: 'strum'
   prompt: string
   pattern: Strum[]
+  /** L'accord sur lequel le motif est joué ; Mi mineur si absent. Varié d'une question à l'autre pour que l'oreille se concentre sur le rythme. */
+  chord?: ChordId
   explain: string
   hint?: string
 }
