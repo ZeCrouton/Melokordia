@@ -1,11 +1,7 @@
 import type { ReactNode } from 'react'
 import { Mascot } from '../Mascot'
 
-const PRAISE = ['Bravo !', 'Bien joué !', 'Exact !', 'Parfait !']
-const TRY_AGAIN = ['Pas tout à fait.', 'Presque !', 'Oups, pas cette fois.']
-
-export const praise = (n: number) => PRAISE[n % PRAISE.length]
-export const tryAgain = (n: number) => TRY_AGAIN[n % TRY_AGAIN.length]
+export { praise, tryAgain } from './feedback-texts'
 
 /** Retour après une réponse : jamais un simple « faux », toujours une explication. */
 export function Feedback({

@@ -13,7 +13,7 @@ const FAMILIES: [string, string, string][] = [
 export function Exercices() {
   return (
     <div className="flex flex-col gap-8">
-      <PageHead title="Exercices" say="Pour l’instant, les exercices se font dans les leçons. Les séries d’entraînement libres arrivent bientôt. Voici les six familles prévues !" />
+      <PageHead title="Exercices" say="Les exercices se font pour l’instant dans les leçons. Des séries d’entraînement libres arriveront ici." />
       <Link to="/explorer" className="btn-pop w-full">
         Explorer le manche et les accords
       </Link>

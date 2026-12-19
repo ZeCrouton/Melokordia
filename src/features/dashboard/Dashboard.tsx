@@ -45,9 +45,9 @@ export function Dashboard() {
       <section aria-labelledby="titre-accueil" className="flex flex-col gap-6">
         <MascotSays size={124}>
           <h1 id="titre-accueil" className="text-3xl">
-            {greeting()} !
+            {greeting()}
           </h1>
-          <p className="mt-1 text-lg font-semibold leading-snug">Prêt à faire chanter tes cordes ?</p>
+          <p className="mt-1 text-lg font-semibold leading-snug">Quelques minutes de pratique régulière valent mieux qu’une longue séance.</p>
         </MascotSays>
 
         <div className="sticker flex items-center gap-4 p-4">
@@ -84,7 +84,7 @@ export function Dashboard() {
         {next ? (
           <p className="-mt-2 font-semibold text-mute">Prochaine leçon : {withNotes(next.title, data.settings.notation)}</p>
         ) : (
-          <p className="-mt-2 font-semibold text-mute">Tu as terminé toutes les leçons disponibles. D’autres arrivent bientôt !</p>
+          <p className="-mt-2 font-semibold text-mute">Tu as terminé toutes les leçons disponibles. D’autres arriveront bientôt.</p>
         )}
       </section>
 
@@ -150,7 +150,7 @@ export function Dashboard() {
         <div className="sticker p-4" style={{ background: 'var(--color-bubble)' }}>
           <h2 className="text-xl">Dernière leçon</h2>
           <p className="mt-1 font-semibold">
-            {last ? withNotes(last.title, data.settings.notation) : 'Aucune pour l’instant. Lance ta première leçon !'}
+            {last ? withNotes(last.title, data.settings.notation) : 'Aucune pour l’instant.'}
           </p>
         </div>
         <div className="sticker p-4" style={{ background: 'var(--color-sky)' }}>

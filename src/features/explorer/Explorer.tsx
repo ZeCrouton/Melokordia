@@ -30,7 +30,7 @@ export function Explorer() {
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHead title="Explorer" say="Touche une case : je te montre où cette note se cache ailleurs sur le manche !" />
+      <PageHead title="Explorer" say="Touche une case : je t’indique où la même note se joue ailleurs sur le manche." />
 
       <section className="sticker flex flex-col gap-4 p-5" aria-labelledby="manche-titre">
         <h2 id="manche-titre" className="text-2xl">Le manche</h2>

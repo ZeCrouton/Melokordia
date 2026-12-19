@@ -24,7 +24,7 @@ export const ACCORDS_SUITE: Lesson[] = [
       ]),
       info('Les erreurs fréquentes', [
         'Garde tes doigts en petite arche. Si l’index est à plat, il touche la corde 1 ou la corde 3 et les étouffe.',
-        'N’oublie pas la croix : si la corde 6 sonne, l’accord sonne faux. Commence ton coup à la corde 5.',
+        'N’oublie pas la croix : le socle de {c:C} est la note de la corde 5, case 3, qui donne son nom à l’accord. Si la corde 6 sonne, une autre note grave prend sa place. Commence ton geste à la corde 5.',
       ]),
       chord(
         'Place tes doigts pour {c:C}.',
@@ -40,7 +40,7 @@ export const ACCORDS_SUITE: Lesson[] = [
           ['Le doigt 3, l’annulaire', 'L’annulaire est sur la corde 5, tout à gauche.'],
           ['Aucun, la corde 2 est à vide', 'La corde 2 porte l’index, case 1. Ce sont les cordes 3 et 1 qui sont à vide.'],
         ],
-        'La corde 2 porte l’index, à la case 1.',
+        'La corde 2 porte l’index, à la case 1 : sur le schéma, le chiffre 1 est dans le pion de la corde 2.',
         'Lis le chiffre dans le pion de la corde 2.',
         { kind: 'chord', chord: 'C' },
       ),
@@ -72,7 +72,7 @@ export const ACCORDS_SUITE: Lesson[] = [
       ),
       info('Où poser les doigts', [
         'Majeur (2) : corde 6, case 3. Index (1) : corde 5, case 2. Annulaire (3) : corde 1, case 3.',
-        'Pose-les dans cet ordre : d’abord le majeur, puis l’index, et le dernier est l’annulaire.',
+        'Pose d’abord le majeur et l’index, côte à côte sur les cordes 6 et 5, puis l’annulaire sur la corde 1 : les deux doigts les plus proches te servent de repère pour placer le troisième.',
       ]),
       info('Les erreurs fréquentes', [
         'Ouvre bien la main : l’écart entre le majeur et l’annulaire est grand. Garde le pouce derrière le manche.',
@@ -92,7 +92,7 @@ export const ACCORDS_SUITE: Lesson[] = [
           ['Le doigt 2, case 3', 'Le majeur est sur la corde 6, case 3.'],
           ['Aucun, la corde 1 est à vide', 'La corde 1 porte un doigt : l’annulaire, case 3.'],
         ],
-        'L’annulaire (3) est sur la corde 1, case 3.',
+        'L’annulaire (3) est sur la corde 1, case 3 : c’est le pion de la colonne de droite, marqué du chiffre 3.',
         'Cherche le pion de la dernière colonne, à droite.',
         { kind: 'chord', chord: 'G' },
       ),
@@ -135,7 +135,7 @@ export const ACCORDS_SUITE: Lesson[] = [
         'Les cordes 6 et 5 ne font pas partie de l’accord : il faut commencer à la corde 4',
         [
           ['Tes doigts sont trop près de la barre', 'Ce n’est pas la cause : le problème vient des cordes que tu grattes.'],
-          ['Il faut gratter plus doucement', 'La force n’y change rien : deux cordes en trop font sonner faux.'],
+          ['Il faut gratter plus doucement', 'La force n’y change rien : les cordes 6 et 5 jouent {s6} et {s5}, des notes qui ne servent pas ici, et brouillent l’accord.'],
           ['{c:D} se joue avec toutes les cordes', 'Sur le schéma, les cordes 6 et 5 portent une croix : on ne les gratte pas.'],
         ],
         '{c:D} se joue sur quatre cordes, de la 4 à la 1. Les cordes 6 et 5, marquées d’une croix, ne se grattent pas.',
@@ -178,7 +178,7 @@ export const ACCORDS_SUITE: Lesson[] = [
         'Les cordes 6, 2 et 1 sont jouées à vide.',
       ]),
       info('La petite différence', [
-        'Entre {c:Em} et {c:E}, un seul doigt change : l’index sur la corde 3. Ce petit changement transforme le son : {c:Em} sonne plus triste, {c:E} plus lumineux.',
+        'Entre {c:Em} et {c:E}, un seul doigt change : l’index sur la corde 3. Ce petit changement transforme le son : la note de la corde 3 monte d’un demi-ton. C’est elle qui décide si l’accord est mineur ({c:Em}, plus sombre) ou majeur ({c:E}, plus lumineux).',
         'Joue-les l’un après l’autre pour entendre la différence.',
       ]),
       choice(

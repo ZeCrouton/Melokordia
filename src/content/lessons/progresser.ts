@@ -1,5 +1,5 @@
 import type { Lesson } from '../types'
-import { choice, chord, info, order, practice } from './helpers'
+import { choice, chord, info, practice } from './helpers'
 
 /** Univers 6 : pour aller plus loin. Cet univers pourra être enrichi plus tard. */
 export const PROGRESSER: Lesson[] = [
@@ -11,7 +11,7 @@ export const PROGRESSER: Lesson[] = [
     minutes: 5,
     steps: [
       info('Une corde après l’autre', [
-        'Un arpège, c’est jouer les cordes d’un accord une par une, au lieu de toutes ensemble. Le son est plus doux, comme une petite cascade.',
+        'Un arpège, c’est jouer les notes d’un accord une par une, au lieu de toutes ensemble. Ce sont les mêmes notes ; seul le moment où elles sont jouées change. Le son est plus doux, comme une petite cascade.',
         'Les doigts de la main qui appuie ne changent pas : c’est seulement la façon de gratter qui change.',
       ]),
       info(
@@ -21,12 +21,6 @@ export const PROGRESSER: Lesson[] = [
           'Laisse les notes résonner ensemble : n’étouffe pas la corde précédente.',
         ],
         { kind: 'chord', chord: 'Em' },
-      ),
-      order(
-        'Remets cet arpège dans l’ordre.',
-        ['Corde 6', 'Corde 3', 'Corde 2', 'Corde 1'],
-        'On commence par la corde la plus grave (6), puis on monte vers les plus aiguës : 3, 2, 1.',
-        'On part de la corde la plus grave de l’arpège.',
       ),
       choice(
         'Pour que ton arpège sonne comme une cascade, que fais-tu des notes déjà jouées ?',
@@ -82,7 +76,7 @@ export const PROGRESSER: Lesson[] = [
       ),
       info('Difficile, et c’est normal', [
         'Les barrés demandent de la force et de la patience. Beaucoup de débutants mettent des semaines : ne te décourage pas.',
-        'Appuie avec le côté de l’index, pas avec le plat, et rapproche ton coude. Tu peux y revenir plus tard.',
+        'Appuie avec le côté de l’index, la partie osseuse et plus ferme, pas avec le plat charnu, et rapproche ton coude du corps pour aider le poids du bras. Tu peux y revenir plus tard.',
       ]),
       choice(
         'Dans ton barré, certaines cordes grésillent. Que fais-tu ?',
@@ -128,7 +122,7 @@ export const PROGRESSER: Lesson[] = [
         '{c:A} : trois doigts alignés',
         [
           'Index (1) : corde 4, case 2. Majeur (2) : corde 3, case 2. Annulaire (3) : corde 2, case 2.',
-          'La corde 5 est à vide, et la corde 6 porte une croix. Les trois doigts sont alignés sur la même case.',
+          'La corde 5 est à vide, et la corde 6 porte une croix : la note grave de {c:A} est {s5}, celle qui donne son nom à l’accord. Les trois doigts sont alignés sur la même case.',
         ],
         { kind: 'chord', chord: 'A' },
       ),

@@ -1,0 +1,31 @@
+# Charte du contenu Melokordia
+
+Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engine/qualite.test.ts` en vérifient une partie ; le reste se vérifie à la relecture.
+
+## Ton
+- Coach calme et précis. Phrases pleines, vocabulaire juste, tutoiement.
+- Pas de point d'exclamation, pas de « bravo », « oups », « super ». Un retour dit si c'est juste ou non, et pourquoi.
+- Le design (mascotte, stickers) reste ludique ; le texte, lui, ne prend jamais l'élève pour un enfant.
+
+## Toute règle porte sa raison
+- Une consigne sans « pourquoi » est incomplète. Si on écrit « fais X », on écrit aussi pourquoi (mécanique, acoustique, musique).
+- Une exception à une règle est expliquée, pas seulement signalée (ex. case 4 au lieu de 5 entre les cordes 3 et 2).
+- Avant d'écrire un « pourquoi », le vérifier : un faux raisonnement est pire que pas de raisonnement.
+
+## Exercices
+- Pas de questions évidentes ni de par cœur pur (« touche la rosace »). Préférer un cas concret à diagnostiquer, ou une lecture de schéma qui sert à jouer.
+- Pas d'exercice à réponse arbitraire (remettre dans l'ordre des numéros, etc.).
+- Chaque exercice : une explication d'au moins une phrase construite, un indice, et une raison pour chaque mauvaise réponse.
+
+## Exactitude
+- Accords : la note la plus grave est la fondamentale, et seules les notes de l'accord sont jouées (testé).
+- Les notes sont écrites avec `{s1}`…`{s6}` et `{c:Em}` pour respecter la notation choisie (Do/C).
+- Toute affirmation musicale ou technique est vérifiée avant publication.
+
+## Règles du cahier des charges (à respecter aussi)
+- Tout ce qui est visuel (position, geste, pièce, schéma) est montré par une illustration, ou répondu en touchant le dessin.
+- On n'évalue jamais ce qui n'a pas été enseigné à l'écran.
+- Pas de question dont la réponse se lit sur l'image ou se recopie de la leçon.
+- Un minuteur seulement pour jouer en boucle (rythmes, changements d'accord, grille).
+- Les schémas montrent toujours le manche debout, tête en haut, corde 6 à gauche, corde 1 à droite.
+- Français simple : tout terme technique (demi-ton, tonalité, BPM, contretemps…) est expliqué la première fois qu'il apparaît.

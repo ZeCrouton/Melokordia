@@ -66,7 +66,7 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
       <div className="flex flex-col items-center gap-6 text-center">
         <Mascot size={170} mood="cheer" decorative />
         <h1 ref={(el) => { heading.current = el }} tabIndex={-1} className="text-4xl outline-none">
-          Leçon terminée !
+          Leçon terminée
         </h1>
         <p className="text-xl font-semibold">{t(lesson.title)}</p>
         <div className="flex gap-2" role="img" aria-label={`${stars} étoile${stars > 1 ? 's' : ''} sur 3`}>
@@ -83,10 +83,10 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
           <p className="font-display text-3xl font-bold">+{summary.xpGained} XP</p>
         </div>
         {!summary.firstCompletion && (
-          <p className="font-semibold text-mute">Leçon déjà réussie : on s’entraîne, mais l’XP n’est gagné qu’une fois.</p>
+          <p className="font-semibold text-mute">Leçon déjà validée : l’XP n’est attribué qu’à la première réussite.</p>
         )}
         {summary.levelUp && (
-          <p className="sticker w-full bg-bubble p-3 font-display text-2xl font-semibold">Niveau {summary.levelUp} atteint !</p>
+          <p className="sticker w-full bg-bubble p-3 font-display text-2xl font-semibold">Niveau {summary.levelUp} atteint</p>
         )}
         <div className="flex w-full flex-col gap-4">
           {summary.nextId && (

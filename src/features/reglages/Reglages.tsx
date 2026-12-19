@@ -49,7 +49,7 @@ export function Reglages() {
 
   return (
     <div className="flex flex-col gap-5">
-      <PageHead title="Réglages" say="Règle l’appli à ta façon : tout se sauvegarde tout seul !" />
+      <PageHead title="Réglages" say="Adapte l’application à ta pratique. Tout est enregistré automatiquement." />
 
       <Row title="Noms des notes" hint="Do, Ré, Mi ou C, D, E : à toi de choisir.">
         <Segmented<Notation>

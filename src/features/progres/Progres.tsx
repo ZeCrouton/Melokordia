@@ -19,7 +19,7 @@ export function Progres() {
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHead title="Mes progrès" say="Ici, tu retrouves tout ce que tu as accompli. Bravo d’avance !" />
+      <PageHead title="Mes progrès" say="Ton parcours, ta régularité et ce qu’il te reste à consolider." />
 
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {stats.map(([label, value, color]) => (

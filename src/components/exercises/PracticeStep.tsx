@@ -57,7 +57,7 @@ export function PracticeStep({
           ) : left > 0 ? (
             <p className="font-display text-4xl font-bold">{left} s</p>
           ) : (
-            <p className="font-display text-2xl font-bold">Temps écoulé, bravo !</p>
+            <p className="font-display text-2xl font-bold">Temps écoulé.</p>
           )}
         </div>
       )}

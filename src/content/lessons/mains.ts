@@ -1,5 +1,5 @@
 import type { Lesson } from '../types'
-import { choice, fret, info, match, order, part, picChoice, practice } from './helpers'
+import { choice, fret, info, match, part, picChoice, practice } from './helpers'
 
 /** Univers 1 : la fin (accordage). Les trois premières leçons sont dans decouvrir.ts. */
 export const ACCORDAGE: Lesson[] = [
@@ -13,7 +13,8 @@ export const ACCORDAGE: Lesson[] = [
       info(
         'Pourquoi accorder sa guitare ?',
         [
-          'Une guitare se désaccorde vite, surtout quand elle est neuve ou quand la température change. Désaccordée, elle sonne faux, même si tu joues les bons accords.',
+          'Une guitare se désaccorde : les cordes s’étirent un peu, surtout quand elles sont neuves, et le bois réagit à la température et à l’humidité. La tension de chaque corde change, et sa note avec elle.',
+          'Désaccordée, elle sonne faux, même si tu joues les bons accords.',
           'Accorder, c’est régler chaque corde pour qu’elle donne sa bonne note.',
         ],
         { kind: 'strings' },
@@ -23,6 +24,7 @@ export const ACCORDAGE: Lesson[] = [
         [
           'Chaque corde est attachée à une mécanique, la petite clé sur la tête de la guitare. En la tournant, tu tends ou tu détends la corde.',
           'Corde plus tendue : note plus aiguë. Corde plus détendue : note plus grave. Tourne tout doucement : un petit mouvement change déjà beaucoup.',
+          'Accorde de préférence en montant vers la note. Si tu la dépasses, redescends un peu sous la bonne note, puis remonte : la mécanique se stabilise et la corde reste juste plus longtemps.',
         ],
         { kind: 'parts', highlight: ['mecaniques'] },
       ),
@@ -54,14 +56,16 @@ export const ACCORDAGE: Lesson[] = [
         [
           'Sans accordeur, tu peux accorder une corde à partir de la corde d’à côté, si celle-là est déjà juste.',
           'Appuie sur la corde 6, case 5 (le rond sur le schéma) et gratte. La note doit être la même que celle de la corde 5 à vide. Si elles sonnent différemment, tourne la mécanique de la corde 5 jusqu’à ce qu’elles soient identiques.',
-          'La même astuce marche de la corde 5 à la corde 4 et de la corde 4 à la corde 3 : case 5. Et aussi de la corde 2 à la corde 1 : case 5.',
+          'La même astuce marche de la corde 5 à la corde 4, de la corde 4 à la corde 3, et de la corde 2 à la corde 1 : toujours la case 5.',
+          'Pourquoi 5 ? Chaque case monte la note d’un demi-ton. Entre deux cordes voisines, la guitare est accordée avec un écart de 5 demi-tons : à la case 5, tu retrouves donc exactement la note de la corde suivante.',
         ],
         { kind: 'fretboard', frets: 7, marks: [{ string: 6, fret: 5, label: '5' }] },
       ),
       info(
         'Une seule exception',
         [
-          'Pour accorder la corde 2 à partir de la corde 3, appuie à la case 4 et non à la case 5.',
+          'Entre la corde 3 ({s3}) et la corde 2 ({s2}), l’écart est de 4 demi-tons au lieu de 5. C’est pourquoi, pour accorder la corde 2 à partir de la corde 3, tu appuies à la case 4 et non à la case 5.',
+          'C’est la façon standard d’accorder une guitare : ce compromis rend beaucoup d’accords faciles à placer sous les doigts. Ce n’est pas une irrégularité à corriger.',
         ],
         { kind: 'fretboard', frets: 7, marks: [{ string: 3, fret: 4, label: '4' }] },
       ),
@@ -98,7 +102,7 @@ export const MAINS: Lesson[] = [
       info(
         'Assis, le dos droit',
         [
-          'Assieds-toi sur une chaise sans accoudoirs, le dos droit et les pieds à plat sur le sol.',
+          'Assieds-toi sur une chaise sans accoudoirs, qui laissent ton bras libre. Garde le dos droit et les pieds à plat sur le sol : tu restes stable et tu peux jouer longtemps sans te fatiguer.',
           'La caisse de la guitare repose sur ta cuisse, la droite si tu es droitier. Elle touche ton ventre sans être serrée.',
         ],
         { kind: 'posture', variant: 'bon', annotated: true },
@@ -106,7 +110,7 @@ export const MAINS: Lesson[] = [
       info(
         'Le manche monte un peu',
         [
-          'Le manche pointe légèrement vers le haut. Il ne doit pas tomber vers le sol, ni rester à plat.',
+          'Le manche pointe légèrement vers le haut. Cette inclinaison garde ton poignet gauche dans son axe naturel et ramène les cordes à portée des doigts. Il ne doit pas tomber vers le sol, ni rester à plat.',
           'Ton bras qui gratte retient doucement la caisse. Tes épaules restent détendues.',
         ],
         { kind: 'posture', variant: 'bon' },
@@ -129,15 +133,15 @@ export const MAINS: Lesson[] = [
         'Un manche un peu levé garde ton poignet naturel et ton dos droit.',
         'Compare avec le dessin de la leçon.',
       ),
-      match(
-        'Relie chaque partie du corps à sa bonne position.',
+      choice(
+        'Après dix minutes, tu as mal au bas du dos et tu te penches pour voir ta main gauche. Quelle est la bonne correction ?',
+        'Je redresse le dos et je relève un peu le manche pour garder la main dans mon champ de vision',
         [
-          ['Le dos', 'Reste droit'],
-          ['Les pieds', 'À plat sur le sol'],
-          ['La caisse', 'Sur la cuisse'],
-          ['Le manche', 'Un peu levé'],
+          ['Je me penche encore plus', 'En te penchant, tu voûtes le dos : la douleur augmente.'],
+          ['Je pose la guitare à plat sur mes genoux', 'À plat, ton poignet se tord et se fatigue vite.'],
+          ['Je serre la guitare contre moi', 'Serrer étouffe la caisse, donc le son, et raidit l’épaule.'],
         ],
-        'Dos droit, pieds à plat, caisse sur la cuisse, manche un peu levé : c’est la position de base.',
+        'Un dos droit et un manche un peu levé évitent de te pencher : le dos est soulagé et ta main reste visible.',
         'Relis les deux premières étapes.',
       ),
       practice(
@@ -169,7 +173,7 @@ export const MAINS: Lesson[] = [
         'Le pouce reste derrière',
         [
           'Le pouce n’a pas de numéro : il reste derrière le manche, à peu près en face de ton index ou de ton majeur.',
-          'Il sert d’appui, il ne pince pas fort. Ta main doit rester détendue.',
+          'Derrière le manche, il sert d’appui : les doigts restent arrondis et libres de bouger au-dessus des cordes. Il ne pince pas fort, ta main reste détendue.',
         ],
         { kind: 'pouce', variant: 'derriere' },
       ),
@@ -226,7 +230,7 @@ export const MAINS: Lesson[] = [
         'Où poser le doigt dans la case',
         [
           'Une case est l’espace entre deux barres de métal. Place le bout de ton doigt tout près de la barre du bas, du côté de la caisse, sans la toucher (le doigt sur le schéma).',
-          'Il suffit alors d’appuyer légèrement pour que la corde sonne net.',
+          'C’est la barre de métal qui arrête la corde : plus ton doigt est près d’elle, moins il faut appuyer pour que la corde sonne net.',
         ],
         { kind: 'appui', variant: 'bon' },
       ),
@@ -239,8 +243,8 @@ export const MAINS: Lesson[] = [
         { kind: 'appui', variant: 'loin' },
       ),
       info('Ongles courts, doigts qui piquent', [
-        'Garde les ongles de la main qui appuie courts : sinon, ils gênent le bout du doigt.',
-        'Au début, le bout des doigts peut faire un peu mal. C’est normal, ça passe avec quelques jours de pratique. Si ça fait vraiment mal, fais une pause.',
+        'Garde les ongles de la main qui appuie courts : un ongle long empêche le bout du doigt de se poser bien droit sur la corde.',
+        'Au début, le bout des doigts peut faire mal. La peau s’épaissit en quelques semaines de pratique régulière, et la gêne disparaît. Si ça fait vraiment mal, fais une pause.',
       ]),
       choice(
         'Tu appuies sur la corde 2, case 1, et le son grésille. Que fais-tu ?',
@@ -260,7 +264,7 @@ export const MAINS: Lesson[] = [
           ['La corde grésille', 'Doigt trop loin de la barre'],
           ['Le son est étouffé', 'Doigt posé sur la barre'],
           ['Une corde voisine sonne mal', 'Doigt trop à plat'],
-          ['Le bout des doigts fait mal', 'Normal au début'],
+          ['Le bout des doigts fait mal', 'Normal au début, la peau s’épaissit'],
         ],
         'Grésillement : rapproche le doigt de la barre. Son étouffé : décale-le avant la barre. Corde voisine : appuie avec le bout du doigt. Douleur : ça passe avec la pratique.',
         'Relis les deux premières étapes.',
@@ -286,7 +290,7 @@ export const MAINS: Lesson[] = [
         'Où gratter',
         [
           'La main qui gratte passe au-dessus de la rosace, le grand trou rond de la caisse. Le son y est rond et plein.',
-          'Près du chevalet, en bas, il devient dur. Près du manche, il devient maigre.',
+          'Près du chevalet, la corde est plus tendue : le son devient fin et métallique. Près du manche, il devient sourd et mou. Au-dessus de la rosace, tu obtiens le meilleur équilibre.',
         ],
         { kind: 'parts', highlight: ['rosace'] },
       ),
@@ -294,19 +298,19 @@ export const MAINS: Lesson[] = [
         'Pouce ou médiator',
         [
           'Tu peux gratter avec le pouce, ou avec un médiator : une petite pièce de plastique en forme de triangle. Pour commencer, le médiator est souvent plus simple.',
-          'Tiens-le entre le pouce et l’index, avec seulement la pointe qui dépasse.',
+          'Tiens-le entre le pouce et l’index, avec seulement la pointe qui dépasse : si trop de plastique dépasse, il fléchit et le geste devient imprécis.',
         ],
         { kind: 'mediator', variant: 'bon' },
       ),
       info('Un poignet souple', [
-        'Le mouvement vient du poignet, comme quand tu secoues une main mouillée. Le bras reste calme.',
-        'Ne serre pas le médiator : plus tu serres, plus le son est dur.',
+        'Le mouvement vient du poignet, comme quand tu secoues une main mouillée. Le bras reste calme : le poignet est plus rapide et plus précis, et il fatigue moins.',
+        'Ne serre pas le médiator : une main crispée bloque le poignet et accroche les cordes. Un médiator tenu souplement glisse dessus, et le geste reste fluide.',
       ]),
       part(
-        'Touche l’endroit où tu grattes les cordes.',
+        'Où places-tu la main qui gratte pour obtenir le son le plus équilibré ?',
         'rosace',
-        'Oui : on gratte au-dessus de la rosace, là où le son est le plus rond.',
-        'C’est le grand trou rond de la caisse.',
+        'Au-dessus de la rosace : plus près du chevalet, le son est fin et métallique ; plus près du manche, il est sourd.',
+        'Ni trop près du chevalet, ni trop près du manche : au milieu, au-dessus du grand trou.',
       ),
       choice(
         'Après quelques minutes, ton avant-bras est crispé et le son est dur. Que fais-tu ?',
@@ -318,17 +322,6 @@ export const MAINS: Lesson[] = [
         ],
         'Un médiator peu serré et un poignet souple donnent un geste léger et un son rond.',
         'Pense à secouer une main mouillée.',
-      ),
-      order(
-        'Remets ces étapes dans l’ordre.',
-        [
-          'Prendre le médiator entre le pouce et l’index',
-          'Laisser dépasser seulement la pointe',
-          'Placer la main au-dessus de la rosace',
-          'Faire descendre le médiator sur les 6 cordes',
-        ],
-        'On prend le médiator, on règle la pointe, on place la main, puis on gratte.',
-        'Commence par ce qui se passe dans la main, avant de bouger.',
       ),
       practice(
         'Gratte les cordes à vide',

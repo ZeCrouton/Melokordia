@@ -1,5 +1,5 @@
 import type { Lesson } from '../types'
-import { choice, chord, info, order, practice } from './helpers'
+import { choice, chord, info, practice } from './helpers'
 
 const TEMPS: ('D' | 'U' | '-')[] = ['D', '-', 'D', '-', 'D', '-', 'D', '-']
 const POP_FOLK: ('D' | 'U' | '-')[] = ['D', '-', 'D', 'U', '-', 'U', 'D', 'U']
@@ -15,10 +15,11 @@ export const ENCHAINER: Lesson[] = [
     steps: [
       info('Le vrai défi', [
         'Poser un accord, c’est une chose. Passer d’un accord à l’autre sans casser le rythme, c’est le vrai défi.',
-        'Pas de panique : c’est normal d’être lent au début. La vitesse vient avec la répétition.',
+        'Il est normal d’être lent au début : le geste devient automatique à force de répétitions, et la vitesse suit.',
       ]),
       info('Tous les doigts ensemble', [
-        'Pour changer, lève tous les doigts d’un coup et pose-les d’un coup sur le nouvel accord.',
+        'Pour changer, lève tous les doigts d’un coup et pose-les d’un coup sur le nouvel accord : un seul mouvement se cale plus facilement sur le temps que plusieurs gestes décalés.',
+        'Si un doigt reste à la même place dans les deux accords, comme le majeur et l’annulaire entre {c:Em} et {c:E}, laisse-le posé.',
         'Regarde où ils vont avant de bouger. Va doucement : la précision d’abord, la vitesse ensuite.',
       ]),
       info(
@@ -39,12 +40,6 @@ export const ENCHAINER: Lesson[] = [
         ],
         'Ralentir te laisse le temps de bien placer les doigts, sans arrêter le rythme.',
         'Le rythme ne doit jamais s’arrêter.',
-      ),
-      order(
-        'Remets les étapes d’un changement d’accord dans l’ordre.',
-        ['Regarder où vont les doigts', 'Lever tous les doigts ensemble', 'Poser tous les doigts ensemble', 'Gratter le nouvel accord'],
-        'On repère, on lève, on pose, puis on gratte.',
-        'On prépare toujours avant de bouger.',
       ),
       chord('Place tes doigts pour {c:Am}.', 'Am', 'L’index (1) sur la corde 2, case 1, puis le majeur (2) sur la corde 4 et l’annulaire (3) sur la corde 3, case 2.', 'Trois doigts : un sur la case 1, deux sur la case 2.'),
       practice(
@@ -81,7 +76,7 @@ export const ENCHAINER: Lesson[] = [
       info(
         'Une grille très courante',
         [
-          '{c:Em}, {c:C}, {c:G}, {c:D} : quatre accords que tu connais déjà, et qu’on retrouve dans beaucoup de chansons.',
+          '{c:Em}, {c:C}, {c:G}, {c:D} : quatre accords que tu connais déjà, et qu’on retrouve dans beaucoup de chansons. Ils vont bien ensemble parce qu’ils sont construits avec les mêmes notes : on dit qu’ils sont dans la même tonalité, ici celle de {c:G}.',
           'On joue un accord par mesure, puis on recommence au début.',
         ],
         { kind: 'chords', chords: ['Em', 'C', 'G', 'D'] },
@@ -89,12 +84,18 @@ export const ENCHAINER: Lesson[] = [
       info('Du plus facile au plus rapide', [
         'Commence avec un coup vers le bas sur chaque temps, un accord par mesure.',
         'Quand c’est facile, passe au motif pop-folk. Tu peux aussi ralentir pour garder le rythme.',
+        'Prépare le changement pendant le temps 4 : ta main est alors déjà en route, et tu poses l’accord suivant pile sur le temps 1.',
       ]),
-      order(
-        'Remets cette grille dans l’ordre.',
-        ['Mesure 1 : {c:Em}', 'Mesure 2 : {c:C}', 'Mesure 3 : {c:G}', 'Mesure 4 : {c:D}'],
-        'Mesure 1 {c:Em}, mesure 2 {c:C}, mesure 3 {c:G}, mesure 4 {c:D}.',
-        'Les numéros de mesure te guident.',
+      choice(
+        'Une grille indique : {c:Em}, {c:Em}, {c:C}, {c:G}. Que joues-tu pendant les deux premières mesures ?',
+        'J’enchaîne deux mesures de {c:Em}, sans changer d’accord',
+        [
+          ['Je joue {c:Em} une mesure, puis je passe à {c:C}', 'Chaque case est une mesure : {c:Em} apparaît deux fois de suite, il dure donc deux mesures.'],
+          ['Je joue {c:Em} puis {c:Am}', '{c:Am} n’est pas dans la grille.'],
+          ['Je joue {c:Em} une seule fois, puis je m’arrête', 'La grille est jouée en continu : chaque case dure une mesure complète.'],
+        ],
+        'Une case, une mesure de 4 temps. Un accord répété occupe plusieurs mesures de suite.',
+        'Compte les cases : une case est une mesure.',
       ),
       practice(
         'Une grille, un accord par mesure',
@@ -130,7 +131,7 @@ export const ENCHAINER: Lesson[] = [
         'La grille du morceau',
         [
           'Voici une grille folk simple de huit mesures : {c:G}, {c:G}, {c:C}, {c:C}, {c:G}, {c:D}, {c:G}, {c:G}. Chaque accord dure une mesure.',
-          'Cette grille accompagne beaucoup de chansons traditionnelles. Tu peux fredonner une mélodie que tu connais par-dessus.',
+          'Cette grille accompagne beaucoup de chansons traditionnelles. {c:G}, {c:C} et {c:D} vont bien ensemble parce qu’ils sont construits avec les mêmes notes (on dit qu’ils sont dans la même tonalité). Tu peux fredonner une mélodie que tu connais par-dessus.',
         ],
         { kind: 'chords', chords: ['G', 'C', 'D'] },
       ),
@@ -138,11 +139,16 @@ export const ENCHAINER: Lesson[] = [
         'Joue d’abord la grille très lentement, avec un coup vers le bas par temps. Tu changes d’accord sur le temps 4.',
         'Quand tu y arrives sans t’arrêter, ajoute le motif pop-folk, puis accélère un peu.',
       ]),
-      order(
-        'Remets quelques mesures de la grille dans l’ordre.',
-        ['Mesure 1 : {c:G}', 'Mesure 3 : {c:C}', 'Mesure 5 : {c:G}', 'Mesure 6 : {c:D}'],
-        'Mesure 1 {c:G}, mesure 3 {c:C}, mesure 5 {c:G}, mesure 6 {c:D}.',
-        'Classe par numéro de mesure.',
+      choice(
+        'Dans la grille {c:G}, {c:G}, {c:C}, {c:C}, {c:G}, {c:D}, {c:G}, {c:G}, combien de changements d’accord dois-tu faire en un tour ?',
+        'Quatre',
+        [
+          ['Huit', 'Huit, c’est le nombre de mesures. Quand un accord se répète, tu ne changes pas.'],
+          ['Trois', 'Il y en a un de plus : pense aussi au retour de {c:D} vers {c:G}.'],
+          ['Deux', 'Il y en a davantage : {c:G} vers {c:C}, puis {c:C} vers {c:G}, {c:G} vers {c:D}, {c:D} vers {c:G}.'],
+        ],
+        'Quatre changements : {c:G} vers {c:C}, {c:C} vers {c:G}, {c:G} vers {c:D}, {c:D} vers {c:G}. Les autres mesures répètent le même accord.',
+        'Un changement n’a lieu que lorsque l’accord est différent du précédent.',
       ),
       practice(
         'Joue la grille lentement',
@@ -157,7 +163,7 @@ export const ENCHAINER: Lesson[] = [
         'Ajoute le motif pop-folk',
         [
           'Rejoue la grille avec le motif pop-folk. Garde la main qui balance, même quand ta tête réfléchit au changement.',
-          'Bravo : si tu y arrives, tu viens de jouer ton premier morceau d’accompagnement.',
+          'Si tu y arrives, tu viens de jouer un premier accompagnement complet.',
         ],
         { kind: 'strum', pattern: POP_FOLK },
         120,

@@ -28,7 +28,7 @@ export const RYTHME: Lesson[] = [
       ),
       info('Vite ou lent : le tempo', [
         'La vitesse de la pulsation s’appelle le tempo. Plus il est rapide, plus les battements se suivent vite.',
-        'Pour commencer, choisis un tempo lent : à peu près un battement par seconde.',
+        'On le mesure en battements par minute (BPM). Un battement par seconde, c’est 60 BPM. Pour commencer, choisis un tempo lent : un geste lent et exact s’apprend mieux, et la vitesse vient ensuite d’elle-même.',
       ]),
       choice(
         'Tu tapes du pied en comptant 1, 2, 3, 4, 1, 2, 3, 4. Combien de mesures as-tu comptées ?',
@@ -73,7 +73,7 @@ export const RYTHME: Lesson[] = [
       ]),
       info('La main ne s’arrête jamais', [
         'Astuce de guitaristes : ta main descend sur les chiffres et remonte sur les « et », même quand tu ne grattes pas.',
-        'Elle balance toujours, comme un pendule. C’est ce qui garde le rythme régulier.',
+        'Elle balance toujours, comme un pendule. Ce mouvement continu est ton horloge interne : tes coups tombent au bon endroit parce que ta main ne s’arrête jamais, même quand elle ne touche pas les cordes.',
       ]),
       match(
         'Relie chaque élément à sa signification.',

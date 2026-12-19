@@ -91,6 +91,7 @@ export function GuitarParts({
               ['caisse', <circle key="a" cx="110" cy="160" r="44" />],
               ['caisse', <circle key="b" cx="110" cy="218" r="54" />],
               ['manche', <rect key="c" x="94" y="50" width="32" height="106" />],
+              ...[70, 94, 118, 142].map((y) => ['frettes', <rect key={`f${y}`} x="94" y={y - 6} width="32" height="12" />] as [GuitarPart, ReactElement]),
               ['tete', <rect key="d" x="90" y="6" width="40" height="44" />],
               ['mecaniques', <rect key="e" x="70" y="4" width="20" height="46" />],
               ['mecaniques', <rect key="f" x="130" y="4" width="20" height="46" />],
