@@ -30,15 +30,15 @@ export const ENCHAINER: Lesson[] = [
         { kind: 'chords', chords: ['Em', 'Am'] },
       ),
       choice(
-        'Quelle est la meilleure façon de changer d’accord ?',
-        'Lever tous les doigts ensemble, puis les poser ensemble',
+        'Tu perds le rythme à chaque passage de {c:Em} à {c:Am}. Que fais-tu ?',
+        'Je ralentis et je garde la main qui gratte en mouvement',
         [
-          ['Les déplacer un par un', 'Un par un, tu perds du temps et le son est coupé.'],
-          ['Aller le plus vite possible dès le début', 'Trop vite, tu t’embrouilles. Commence doucement.'],
-          ['Regarder ta main qui gratte', 'Regarde plutôt tes doigts de la main qui appuie.'],
+          ['J’accélère pour rattraper', 'Plus vite, tu te trompes plus : la vitesse vient après la précision.'],
+          ['J’arrête de compter pendant le changement', 'Sans compter, tu perds encore plus le rythme.'],
+          ['Je déplace un doigt à la fois', 'Un doigt à la fois, tu perds du temps : on change tous les doigts ensemble.'],
         ],
-        'Tous les doigts ensemble : le geste est court et régulier.',
-        'Pense au mot « ensemble ».',
+        'Ralentir te laisse le temps de bien placer les doigts, sans arrêter le rythme.',
+        'Le rythme ne doit jamais s’arrêter.',
       ),
       order(
         'Remets les étapes d’un changement d’accord dans l’ordre.',
@@ -90,18 +90,6 @@ export const ENCHAINER: Lesson[] = [
         'Commence avec un coup vers le bas sur chaque temps, un accord par mesure.',
         'Quand c’est facile, passe au motif pop-folk. Tu peux aussi ralentir pour garder le rythme.',
       ]),
-      choice(
-        'Dans la grille {c:Em}, {c:C}, {c:G}, {c:D}, quel accord vient juste après {c:C} ?',
-        '{c:G}',
-        [
-          ['{c:Em}', '{c:Em} est le premier accord : on y revient après {c:D}.'],
-          ['{c:D}', '{c:D} est le dernier accord de la grille.'],
-          ['{c:Am}', '{c:Am} ne fait pas partie de cette grille.'],
-        ],
-        'La grille est {c:Em}, {c:C}, {c:G}, {c:D} : après {c:C}, on joue {c:G}.',
-        'Suis la liste dans l’ordre.',
-        { kind: 'chords', chords: ['Em', 'C', 'G', 'D'] },
-      ),
       order(
         'Remets cette grille dans l’ordre.',
         ['Mesure 1 : {c:Em}', 'Mesure 2 : {c:C}', 'Mesure 3 : {c:G}', 'Mesure 4 : {c:D}'],
@@ -150,17 +138,6 @@ export const ENCHAINER: Lesson[] = [
         'Joue d’abord la grille très lentement, avec un coup vers le bas par temps. Tu changes d’accord sur le temps 4.',
         'Quand tu y arrives sans t’arrêter, ajoute le motif pop-folk, puis accélère un peu.',
       ]),
-      choice(
-        'Quel accord joues-tu à la mesure 6 ?',
-        '{c:D}',
-        [
-          ['{c:C}', '{c:C} est joué aux mesures 3 et 4.'],
-          ['{c:G}', '{c:G} est joué aux mesures 1, 2, 5, 7 et 8.'],
-          ['{c:Em}', '{c:Em} ne fait pas partie de cette grille.'],
-        ],
-        'La mesure 6 est le seul {c:D} de la grille.',
-        'Compte les mesures : G, G, C, C, G, puis… ?',
-      ),
       order(
         'Remets quelques mesures de la grille dans l’ordre.',
         ['Mesure 1 : {c:G}', 'Mesure 3 : {c:C}', 'Mesure 5 : {c:G}', 'Mesure 6 : {c:D}'],

@@ -35,15 +35,15 @@ export const ACCORDAGE: Lesson[] = [
         { kind: 'strings' },
       ),
       choice(
-        'Tu veux que la note d’une corde devienne plus aiguë. Que fais-tu ?',
-        'Je tends la corde avec la mécanique',
+        'Ton accordeur indique que la corde est trop grave. Que fais-tu ?',
+        'Je tends la corde en tournant la mécanique un tout petit peu',
         [
-          ['Je détends la corde avec la mécanique', 'Détendre la corde rend le son plus grave, pas plus aigu.'],
-          ['Je pose un doigt sur la corde', 'Un doigt change la note quand tu joues, mais n’accorde pas la corde.'],
-          ['Je gratte plus fort', 'La force du coup ne change pas la note.'],
+          ['Je détends la corde', 'Détendre la corde rendrait la note encore plus grave.'],
+          ['Je gratte plus fort pour monter la note', 'La force du coup ne change pas la note.'],
+          ['Je laisse, ça se règle en jouant', 'Une corde fausse reste fausse : tous tes accords sonneront faux.'],
         ],
+        'Trop grave : il faut tendre la corde, doucement, en regardant l’accordeur.',
         'Plus la corde est tendue, plus la note est aiguë.',
-        'Pense à un élastique : plus il est tendu, plus il sonne aigu.',
       ),
       info('Le plus simple : un accordeur gratuit', [
         'Installe une application d’accordeur gratuite sur ton téléphone. Gratte une corde à vide : l’application te dit si la note est trop grave, trop aiguë ou juste.',
@@ -129,18 +129,6 @@ export const MAINS: Lesson[] = [
         'Un manche un peu levé garde ton poignet naturel et ton dos droit.',
         'Compare avec le dessin de la leçon.',
       ),
-      choice(
-        'Sur ce dessin, où repose la caisse de la guitare ?',
-        'Sur la cuisse',
-        [
-          ['Sur le sol, entre les pieds', 'Sur le dessin, la caisse est posée plus haut : sur la cuisse.'],
-          ['Sur le ventre, sans appui', 'La caisse repose sur la cuisse, elle ne tient pas toute seule contre le ventre.'],
-          ['Sur la chaise', 'La chaise est sous la cuisse. La caisse est posée sur la cuisse.'],
-        ],
-        'La caisse sur la cuisse garde la guitare stable et laisse tes mains libres.',
-        'Regarde le dessin : la guitare est posée sur ton genou.',
-        { kind: 'posture', variant: 'bon', annotated: true },
-      ),
       match(
         'Relie chaque partie du corps à sa bonne position.',
         [
@@ -195,13 +183,6 @@ export const MAINS: Lesson[] = [
         ],
         'On compte à partir de l’index : 1 index, 2 majeur, 3 annulaire, 4 petit doigt.',
         'Le 1 est le doigt le plus proche du pouce.',
-      ),
-      picChoice(
-        'Quel dessin montre le pouce bien placé ?',
-        ['Le pouce derrière le manche', { kind: 'pouce', variant: 'derriere' }],
-        [['Le pouce par-dessus le manche', { kind: 'pouce', variant: 'dessus' }, 'Par-dessus, le pouce gêne les cordes et ta main se crispe.']],
-        'Le pouce soutient le manche par derrière et laisse les 4 doigts libres.',
-        'Le pouce n’a pas de numéro : il reste de l’autre côté du manche.',
       ),
       choice(
         'Sur ce schéma, quel doigt est posé sur la corde 4 ?',
@@ -261,25 +242,17 @@ export const MAINS: Lesson[] = [
         'Garde les ongles de la main qui appuie courts : sinon, ils gênent le bout du doigt.',
         'Au début, le bout des doigts peut faire un peu mal. C’est normal, ça passe avec quelques jours de pratique. Si ça fait vraiment mal, fais une pause.',
       ]),
-      picChoice(
-        'Quel dessin montre le bon endroit pour le doigt ?',
-        ['Près de la barre côté caisse', { kind: 'appui', variant: 'bon' }],
+      choice(
+        'Tu appuies sur la corde 2, case 1, et le son grésille. Que fais-tu ?',
+        'Je rapproche le doigt de la barre côté caisse',
         [
-          ['Loin de la barre', { kind: 'appui', variant: 'loin' }, 'Là, il faut appuyer très fort et la corde grésille.'],
-          ['Sur la barre', { kind: 'appui', variant: 'sur-barre' }, 'Sur la barre, le son est étouffé.'],
+          ['J’éloigne le doigt de la barre', 'Plus tu es loin de la barre, plus la corde grésille.'],
+          ['Je gratte moins fort', 'Le grésillement vient de l’appui, pas de la force du coup.'],
+          ['Je pose le doigt sur la barre', 'Sur la barre, le son devient étouffé.'],
         ],
-        'Tout près de la barre côté caisse, sans la toucher : le son est net.',
-        'Regarde où est le doigt par rapport à la barre du bas.',
-      ),
-      picChoice(
-        'Sur quel dessin le doigt touche-t-il aussi la corde voisine ?',
-        ['Le doigt à plat', { kind: 'appui', variant: 'plat' }],
-        [
-          ['Le bout du doigt près de la barre', { kind: 'appui', variant: 'bon' }, 'Ici le doigt ne touche qu’une seule corde.'],
-          ['Le doigt loin de la barre', { kind: 'appui', variant: 'loin' }, 'Ici aussi le doigt ne touche qu’une seule corde.'],
-        ],
-        'À plat, le doigt étouffe la corde d’à côté. Il faut appuyer avec le bout du doigt.',
-        'Regarde combien de cordes le doigt recouvre.',
+        'Un doigt tout près de la barre côté caisse suffit pour un son net.',
+        'Regarde où est ton doigt par rapport à la barre du bas.',
+        { kind: 'appui', variant: 'loin' },
       ),
       match(
         'Relie chaque problème à sa cause.',
@@ -335,22 +308,15 @@ export const MAINS: Lesson[] = [
         'Oui : on gratte au-dessus de la rosace, là où le son est le plus rond.',
         'C’est le grand trou rond de la caisse.',
       ),
-      picChoice(
-        'Quel dessin montre la bonne façon de tenir le médiator ?',
-        ['Seule la pointe dépasse', { kind: 'mediator', variant: 'bon' }],
-        [['Presque tout le médiator dépasse', { kind: 'mediator', variant: 'trop-sort' }, 'Il plie et glisse : tu perds le contrôle de ton geste.']],
-        'Seule la pointe dépasse : le médiator est bien tenu et le son est net.',
-        'Regarde ce qui dépasse entre les doigts.',
-      ),
       choice(
-        'D’où vient le mouvement pour gratter ?',
-        'Du poignet',
+        'Après quelques minutes, ton avant-bras est crispé et le son est dur. Que fais-tu ?',
+        'Je desserre le médiator et je gratte avec le poignet souple',
         [
-          ['De l’épaule', 'Avec l’épaule, tu te fatigues vite et tu manques de précision.'],
-          ['Du coude seulement', 'Le coude fait bouger tout le bras : le coup devient lourd.'],
-          ['Des doigts crispés', 'Des doigts crispés donnent un son dur et fatiguent la main.'],
+          ['Je gratte plus fort', 'Plus fort, tu te crispes encore plus et le son devient plus dur.'],
+          ['Je serre mieux le médiator', 'Plus tu serres, plus le son est dur.'],
+          ['Je gratte avec tout le bras', 'Le bras entier fatigue vite et manque de précision.'],
         ],
-        'Le poignet souple donne un geste léger, régulier et sans fatigue.',
+        'Un médiator peu serré et un poignet souple donnent un geste léger et un son rond.',
         'Pense à secouer une main mouillée.',
       ),
       order(

@@ -115,39 +115,6 @@ export const DECOUVRIR: Lesson[] = [
       {
         kind: 'exercise',
         exercise: {
-          type: 'choice',
-          prompt: 'Quelle est la corde la plus grave ?',
-          options: [
-            { text: 'La corde 6' },
-            { text: 'La corde 1', why: 'La corde 1 est la plus fine, donc la plus aiguë. C’est l’inverse.' },
-            { text: 'La corde 3', why: 'La corde 3 est au milieu : ni la plus grave, ni la plus aiguë.' },
-            { text: 'La corde 4', why: 'La corde 4 est plutôt grave, mais la corde 6 l’est encore plus.' },
-          ],
-          answer: 0,
-          explain: 'Oui : la corde 6 est la plus épaisse, donc la plus grave.',
-          hint: 'La corde la plus grave est aussi la plus épaisse.',
-          illustration: { kind: 'strings' },
-        },
-      },
-      {
-        kind: 'exercise',
-        exercise: {
-          type: 'choice',
-          prompt: 'Quelle note joue la corde 5 à vide ?',
-          options: [
-            { text: '{s5}' },
-            { text: '{s4}', why: '{s4} est la note de la corde 4, juste à côté.' },
-            { text: '{s6}', why: '{s6} est la note de la corde 6, la plus grave.' },
-            { text: '{s3}', why: '{s3} est la note de la corde 3.' },
-          ],
-          answer: 0,
-          explain: 'Oui : la corde 5 joue {s5}.',
-          hint: 'Les notes se suivent ainsi, de la corde 6 à la corde 1 : {s6}, {s5}, {s4}, {s3}, {s2}, {s1}.',
-        },
-      },
-      {
-        kind: 'exercise',
-        exercise: {
           type: 'match',
           prompt: 'Associe chaque corde à sa note à vide.',
           pairs: [
@@ -241,16 +208,16 @@ export const DECOUVRIR: Lesson[] = [
         kind: 'exercise',
         exercise: {
           type: 'choice',
-          prompt: 'Sur le manche, plus tu descends vers la caisse, plus le son est…',
+          prompt: 'Sur la même corde, tu joues la case 2, puis la case 7. Comment sonne la deuxième note ?',
           options: [
-            { text: 'plus aigu' },
-            { text: 'plus grave', why: 'C’est le contraire : en descendant vers la caisse, le son devient plus aigu.' },
-            { text: 'le même', why: 'Non : appuyer sur une case change la note.' },
-            { text: 'plus fort', why: 'La force du son ne dépend pas de la case, seulement de la façon dont tu grattes.' },
+            { text: 'Plus aiguë que la première' },
+            { text: 'Plus grave que la première', why: 'C’est l’inverse : plus tu descends vers la caisse, plus la note monte.' },
+            { text: 'Pareille que la première', why: 'Chaque case change la note : cinq cases d’écart, ça s’entend.' },
           ],
           answer: 0,
-          explain: 'Plus tu descends sur le manche, plus la note est aiguë.',
-          hint: 'Regarde l’exemple de la corde 6 : la case 3 est plus aiguë que la corde à vide.',
+          explain: 'Plus tu descends vers la caisse, plus la corde vibrante est courte, et plus la note est aiguë.',
+          hint: 'Pense à une corde plus courte.',
+          illustration: { kind: 'fretboard', frets: 7, marks: [{ string: 3, fret: 2 }, { string: 3, fret: 7 }] },
         },
       },
       {

@@ -26,18 +26,6 @@ export const ACCORDS_SUITE: Lesson[] = [
         'Garde tes doigts en petite arche. Si l’index est à plat, il touche la corde 1 ou la corde 3 et les étouffe.',
         'N’oublie pas la croix : si la corde 6 sonne, l’accord sonne faux. Commence ton coup à la corde 5.',
       ]),
-      choice(
-        'Quelle corde ne gratte-t-on pas pour {c:C} ?',
-        'La corde 6',
-        [
-          ['La corde 1', 'La corde 1 est jouée à vide : il y a un rond, pas une croix.'],
-          ['La corde 3', 'La corde 3 est jouée à vide : il y a un rond, pas une croix.'],
-          ['La corde 5', 'La corde 5 porte l’annulaire : on la joue.'],
-        ],
-        'La croix est sur la corde 6 : elle n’appartient pas à cet accord.',
-        'Cherche la croix en haut du schéma.',
-        { kind: 'chord', chord: 'C' },
-      ),
       chord(
         'Place tes doigts pour {c:C}.',
         'C',
@@ -90,18 +78,6 @@ export const ACCORDS_SUITE: Lesson[] = [
         'Ouvre bien la main : l’écart entre le majeur et l’annulaire est grand. Garde le pouce derrière le manche.',
         'Fais attention à ce que l’index ne touche pas la corde 4 : elle doit sonner à vide.',
       ]),
-      choice(
-        'Combien de cordes grattes-tu pour {c:G} ?',
-        'Six cordes',
-        [
-          ['Cinq cordes', 'Aucune croix n’est dessinée sur le schéma : toutes les cordes sont jouées.'],
-          ['Quatre cordes', 'Il n’y a que des ronds et des doigts : on joue les 6 cordes.'],
-          ['Trois cordes', 'Les 3 doigts sont sur trois cordes, mais les cordes à vide sonnent aussi.'],
-        ],
-        'Il n’y a pas de croix : les 6 cordes sont jouées.',
-        'Cherche les croix sur le schéma.',
-        { kind: 'chord', chord: 'G' },
-      ),
       chord(
         'Place tes doigts pour {c:G}.',
         'G',
@@ -155,15 +131,15 @@ export const ACCORDS_SUITE: Lesson[] = [
         'Pour ne pas gratter les cordes 6 et 5, commence ton coup de médiator sur la corde 4.',
       ]),
       choice(
-        'Par quelle corde commences-tu à gratter {c:D} ?',
-        'La corde 4',
+        'Tu grattes {c:D} depuis la corde 6 et ça sonne faux. Pourquoi ?',
+        'Les cordes 6 et 5 ne font pas partie de l’accord : il faut commencer à la corde 4',
         [
-          ['La corde 6', 'La corde 6 porte une croix : on ne la gratte pas.'],
-          ['La corde 5', 'La corde 5 porte une croix aussi.'],
-          ['La corde 1', 'On commence par la plus grave des cordes jouées, pas par la plus aiguë.'],
+          ['Tes doigts sont trop près de la barre', 'Ce n’est pas la cause : le problème vient des cordes que tu grattes.'],
+          ['Il faut gratter plus doucement', 'La force n’y change rien : deux cordes en trop font sonner faux.'],
+          ['{c:D} se joue avec toutes les cordes', 'Sur le schéma, les cordes 6 et 5 portent une croix : on ne les gratte pas.'],
         ],
-        'On joue les cordes 4, 3, 2 et 1 : on commence donc à la corde 4.',
-        'Quelle est la première corde sans croix, en partant de la gauche ?',
+        '{c:D} se joue sur quatre cordes, de la 4 à la 1. Les cordes 6 et 5, marquées d’une croix, ne se grattent pas.',
+        'Regarde les croix sur le schéma.',
         { kind: 'chord', chord: 'D' },
       ),
       chord(
@@ -171,18 +147,6 @@ export const ACCORDS_SUITE: Lesson[] = [
         'D',
         'L’index (1) sur la corde 3, case 2, le majeur (2) sur la corde 1, case 2, et l’annulaire (3) sur la corde 2, case 3.',
         'Deux doigts à la case 2 et un à la case 3, tout à droite du schéma.',
-      ),
-      choice(
-        'Combien de doigts utilises-tu pour {c:D} ?',
-        'Trois doigts',
-        [
-          ['Deux doigts', 'Il y a trois pions colorés sur le schéma.'],
-          ['Quatre doigts', 'Le petit doigt (4) n’est pas utilisé.'],
-          ['Un seul doigt', 'Un seul doigt ne suffit pas : il y a trois pions.'],
-        ],
-        'Trois pions, donc trois doigts : 1, 2 et 3.',
-        'Compte les pions colorés.',
-        { kind: 'chord', chord: 'D' },
       ),
       practice(
         'Joue {c:D}',

@@ -31,27 +31,15 @@ export const RYTHME: Lesson[] = [
         'Pour commencer, choisis un tempo lent : à peu près un battement par seconde.',
       ]),
       choice(
-        'Qu’est-ce que la pulsation ?',
-        'Le battement régulier de la musique',
+        'Tu tapes du pied en comptant 1, 2, 3, 4, 1, 2, 3, 4. Combien de mesures as-tu comptées ?',
+        'Deux mesures',
         [
-          ['La note la plus aiguë', 'La pulsation n’a rien à voir avec la hauteur des notes.'],
-          ['Le nom d’un accord', 'Un accord est un ensemble de notes : la pulsation, c’est le rythme.'],
-          ['La vitesse de la musique', 'La vitesse, c’est le tempo. La pulsation est le battement lui-même.'],
+          ['Une mesure', 'Une mesure se compte 1, 2, 3, 4 : ici tu as compté deux fois.'],
+          ['Huit mesures', 'Huit, c’est le nombre de battements : une mesure en contient quatre.'],
+          ['Quatre mesures', 'Quatre, c’est le nombre de battements dans une seule mesure.'],
         ],
-        'La pulsation est le battement régulier sur lequel on compte 1, 2, 3, 4.',
-        'Pense à ton pied qui tape en musique.',
-      ),
-      choice(
-        'Dans les rythmiques de cette leçon, combien y a-t-il de battements dans une mesure ?',
-        'Quatre',
-        [
-          ['Deux', 'On compte jusqu’à 4 : 1, 2, 3, 4.'],
-          ['Six', 'On compte jusqu’à 4 : 1, 2, 3, 4.'],
-          ['Huit', 'Les huit cases comptent aussi les « et », mais les battements sont seulement 4 : 1, 2, 3, 4.'],
-        ],
-        'Une mesure se compte 1, 2, 3, 4 : quatre battements.',
-        'Regarde les chiffres en gras sur le schéma.',
-        { kind: 'strum', pattern: TEMPS },
+        'Une mesure = 4 battements. Huit battements font deux mesures.',
+        'Un groupe de 1, 2, 3, 4 = une mesure.',
       ),
       practice(
         'Tape la pulsation',
@@ -87,18 +75,6 @@ export const RYTHME: Lesson[] = [
         'Astuce de guitaristes : ta main descend sur les chiffres et remonte sur les « et », même quand tu ne grattes pas.',
         'Elle balance toujours, comme un pendule. C’est ce qui garde le rythme régulier.',
       ]),
-      choice(
-        'Sur ce schéma, que fais-tu sur le « et » qui suit le 1 ?',
-        'Un coup vers le haut',
-        [
-          ['Un coup vers le bas', 'La flèche sous ce « et » est bleue et pointe vers le haut.'],
-          ['Rien, c’est une pause', 'Il y a une flèche, ce n’est pas une pause.'],
-          ['Je compte le temps 2', 'Le 2 vient juste après : le « et » est un contretemps.'],
-        ],
-        'Sous chaque « et », la flèche bleue indique un coup vers le haut.',
-        'Regarde la couleur de la flèche.',
-        { kind: 'strum', pattern: BAS_HAUT },
-      ),
       match(
         'Relie chaque élément à sa signification.',
         [
