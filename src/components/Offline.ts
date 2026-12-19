@@ -18,3 +18,13 @@ export function Offline() {
   }, [])
   return null
 }
+
+/** Repart d'une version propre : oublie le service worker et ses fichiers gardés, puis recharge. La progression (IndexedDB) n'est pas touchée. */
+export async function refreshApp() {
+  try {
+    await Promise.all(((await navigator.serviceWorker?.getRegistrations()) ?? []).map((r) => r.unregister()))
+    await Promise.all((await caches.keys()).filter((k) => k.startsWith('melokordia-')).map((k) => caches.delete(k)))
+  } finally {
+    location.reload()
+  }
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { CheckIcon, Logo } from '../../components/icons'
+import { Brand } from '../../components/Brand'
+import { CheckIcon } from '../../components/icons'
 import { MascotSays } from '../../components/Mascot'
 import { MODES } from '../../content/modes'
 import { withNotes } from '../../content/notes'
@@ -16,10 +17,7 @@ export function ChoixMode() {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-6 px-5 py-6">
-      <div className="flex items-center gap-2">
-        <Logo />
-        <span className="font-display text-3xl font-bold">Melokordia</span>
-      </div>
+      <Brand />
       <MascotSays size={96}>
         <h1 ref={heading} tabIndex={-1} className="text-2xl outline-none">
           Où en es-tu avec la guitare ?

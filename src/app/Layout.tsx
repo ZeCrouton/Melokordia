@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { ChartIcon, GearIcon, HomeIcon, Logo, NeckIcon, PathIcon, TargetIcon } from '../components/icons'
+import { Brand } from '../components/Brand'
+import { ChartIcon, GearIcon, HomeIcon, NeckIcon, PathIcon, TargetIcon } from '../components/icons'
 import { useAppState } from '../state/AppState'
 
 const NAV = [
@@ -12,15 +13,6 @@ const NAV = [
 
 /** En mode Libre, il n'y a pas de parcours : l'exploration du manche prend sa place. */
 const NAV_LIBRE = NAV.map((n) => (n.to === '/parcours' ? { to: '/explorer', icon: <NeckIcon />, long: 'Explorer le manche', short: 'Explorer' } : n))
-
-function Brand() {
-  return (
-    <div className="flex items-center gap-2">
-      <Logo />
-      <span className="font-display text-3xl font-bold">Melokordia</span>
-    </div>
-  )
-}
 
 export function Layout() {
   const { status, data } = useAppState()
