@@ -7,13 +7,14 @@ import { transport } from './transport'
 /** L'état du lecteur : `playing` vaut l'identifiant de ce qui joue, ou null. */
 export const useTransport = () => useSyncExternalStore(transport.subscribe, transport.getState)
 
-/** Applique les réglages de volume et de son coupé au moteur audio. À poser une fois, à la racine. */
+/** Applique les réglages de volume, de son coupé et de type de cordes au moteur audio. À poser une fois, à la racine. */
 export function useAudioSettings(): void {
   const { settings } = useAppState().data
   useEffect(() => {
     audio.setVolume(settings.soundVolume)
     audio.setMuted(settings.soundMuted)
   }, [settings.soundVolume, settings.soundMuted])
+  useEffect(() => void audio.setStrings(settings.cordes), [settings.cordes])
 }
 
 /** Le tempo réglé par l'utilisateur, et de quoi le lire à tout moment depuis l'ordonnanceur (même pendant la lecture). */

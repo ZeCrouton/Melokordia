@@ -78,6 +78,7 @@ export const DECOUVRIR: Lesson[] = [
         [
           'Ta guitare a six cordes, numérotées de 1 à 6. La corde 1 est la plus fine et donne le son le plus aigu. La corde 6 est la plus épaisse et donne le son le plus grave.',
           'La hauteur d’une corde dépend de deux choses : son épaisseur et sa tension. Plus elle est fine et tendue, plus elle est aiguë.',
+          'Regarde tes trois cordes les plus fines : du fil de métal, ce sont des cordes en acier ; du fil de pêche, ce sont des cordes en nylon, au son plus doux. Indique les tiennes dans les Réglages, et les sons de l’application leur ressembleront.',
         ],
         { kind: 'strings' },
       ),

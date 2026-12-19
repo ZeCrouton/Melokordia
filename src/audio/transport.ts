@@ -52,14 +52,14 @@ class Transport {
     if (!audio.ensure()) return
     const chords = cfg.chords?.length ? cfg.chords : (['Em'] as ChordId[])
     this.set({ playing: cfg.id, slot: -1, chord: 0 })
-    this.scheduler = new Scheduler({
+    const scheduler = new Scheduler({
       now: () => audio.now(),
       bpm: cfg.bpm,
       onStep: (step, time) => {
         const bar = Math.floor(step / STEPS_PER_BAR)
         if (cfg.bars !== undefined && bar >= cfg.bars) {
           this.visual.push(window.setTimeout(() => this.stop(), Math.max(0, (time - audio.now()) * 1000)))
-          this.scheduler?.stop()
+          scheduler.stop()
           return
         }
         const slot = step % STEPS_PER_BAR
@@ -71,7 +71,13 @@ class Transport {
         this.visual.push(window.setTimeout(() => this.set({ playing: cfg.id, slot, chord: chordIdx }), Math.max(0, (time - audio.now()) * 1000)))
       },
     })
-    this.scheduler.start()
+    this.scheduler = scheduler
+    const begin = () => {
+      // Arrêté ou remplacé pendant le chargement des sons : on ne démarre pas.
+      if (this.scheduler === scheduler) scheduler.start()
+    }
+    if (cfg.pattern) audio.whenReady(begin)
+    else begin()
   }
 
   stop(): void {

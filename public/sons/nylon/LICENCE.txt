@@ -1,0 +1,12 @@
+Guitare classique, cordes en nylon (Yamaha Eterna)
+
+Enregistrements : quartertone, "ClassicalGuitar-multisampled"
+https://freesound.org/people/quartertone/packs/11573/
+Licence : Creative Commons Attribution 4.0 - https://creativecommons.org/licenses/by/4.0/
+
+Version préparée par Nicholaus Brosowsky, tonejs-instruments
+https://github.com/nbrosowsky/tonejs-instruments
+Licence : Creative Commons Attribution 3.0 - https://creativecommons.org/licenses/by/3.0/
+
+Modifications pour Melokordia (2026) : choix de 13 notes, coupe, accord corrigé de quelques
+centièmes de demi-ton, volume égalisé, conversion en 22 050 Hz.

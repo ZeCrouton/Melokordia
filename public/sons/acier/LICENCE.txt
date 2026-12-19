@@ -1,0 +1,17 @@
+Guitare folk, cordes en acier
+
+Copyright 2008 Gary Campion (FlameStudios), "FS Seagull Steel String Acoustic Guitar"
+Modified 2016-2020 by roberto@zenvoid.org for the FreePats project.
+Source : https://freepats.zenvoid.org/Guitar/steel-acoustic-guitar.html
+
+Licence : GNU General Public License, version 3 ou ultérieure (texte complet : gpl.txt).
+
+As a special exception, if you create a composition which uses these sounds,
+and mix these sounds or unaltered portions of these sounds into the
+composition, these sounds do not by themselves cause the entire composition
+as a whole to be covered by the GNU General Public License. This exception
+does not however invalidate any other reasons why the composition might be
+covered by the GNU General Public License.
+
+Modifications pour Melokordia (2026) : choix de 13 notes, coupe, accord corrigé de quelques
+centièmes de demi-ton, volume égalisé, conversion en 22 050 Hz. Ces versions gardent la même licence.

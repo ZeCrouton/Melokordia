@@ -19,6 +19,13 @@ Réglage à faire une fois : *Settings > Pages > Source : GitHub Actions*.
 
 Chemins relatifs (`base: ./`) : le site fonctionne quelle que soit la casse du nom du dépôt (`/Melokordia/`).
 
+## Sons
+
+Vrais enregistrements de guitare dans `public/sons/`, retouchés (coupe, accord, volume). Chaque dossier contient sa licence.
+
+- `acier/` : Gary Campion (FlameStudios) et FreePats, GPL 3 ou ultérieure avec exception
+- `nylon/` : quartertone (CC BY 4.0), préparés par Nicholaus Brosowsky (CC BY 3.0)
+
 ## Structure
 
 ```

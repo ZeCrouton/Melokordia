@@ -1,4 +1,6 @@
-export const SCHEMA_VERSION = 4
+import type { Cordes } from '../audio/samples'
+
+export const SCHEMA_VERSION = 5
 
 export type Notation = 'fr' | 'en'
 export const GOALS = [5, 10, 15, 20] as const
@@ -12,6 +14,8 @@ export interface Settings {
   /** Volume des sons, de 0 à 1. */
   soundVolume: number
   soundMuted: boolean
+  /** Cordes de la guitare de l'élève : les sons joués leur ressemblent. */
+  cordes: Cordes
   /** Tempo du métronome et des rythmiques, en battements par minute. */
   bpm: number
 }
@@ -56,7 +60,7 @@ export function defaultData(): SaveData {
   return {
     app: 'melokordia',
     schemaVersion: SCHEMA_VERSION,
-    settings: { notation: 'fr', leftHanded: false, dailyGoalMin: 10, reduceMotion: false, soundVolume: 0.8, soundMuted: false, bpm: 70 },
+    settings: { notation: 'fr', leftHanded: false, dailyGoalMin: 10, reduceMotion: false, soundVolume: 0.8, soundMuted: false, cordes: 'acier', bpm: 70 },
     profile: { xp: 0, lastLessonId: null, completedLessons: [], lessonStats: {}, badges: [], chordDays: {} },
     sessions: [],
   }
@@ -101,6 +105,7 @@ export function sanitize(raw: unknown): SaveData {
       reduceMotion: s.reduceMotion === true,
       soundVolume: typeof s.soundVolume === 'number' && s.soundVolume >= 0 && s.soundVolume <= 1 ? s.soundVolume : base.settings.soundVolume,
       soundMuted: s.soundMuted === true,
+      cordes: s.cordes === 'nylon' ? 'nylon' : 'acier',
       bpm: typeof s.bpm === 'number' && s.bpm >= BPM_MIN && s.bpm <= BPM_MAX ? Math.round(s.bpm) : base.settings.bpm,
     },
     profile: {

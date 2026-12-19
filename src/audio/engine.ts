@@ -1,7 +1,8 @@
 import type { ChordId } from '../content/chords'
 import type { StringNo } from '../engine/fretboard'
-import { pluckSamples } from './karplus'
-import { chordNotes, freqAt } from './pitch'
+import { chordNotes, midiAt } from './pitch'
+import { loadNotes, nearest } from './samples'
+import type { Cordes } from './samples'
 
 type Ctor = typeof AudioContext
 
@@ -13,7 +14,9 @@ type Ctor = typeof AudioContext
 export class AudioEngine {
   private ctx: AudioContext | null = null
   private master: GainNode | null = null
-  private cache = new Map<number, AudioBuffer>()
+  private cordes: Cordes = 'acier'
+  private sounds = new Map<Cordes, Map<number, AudioBuffer>>()
+  private loading = new Map<Cordes, Promise<void>>()
   /** Ce qui sonne sur chaque corde : une corde ne joue qu'une note à la fois. */
   private ringing = new Map<StringNo, GainNode>()
   private volume = 0.8
@@ -61,32 +64,51 @@ export class AudioEngine {
     if (this.master) this.master.gain.value = this.muted ? 0 : this.volume * this.volume
   }
 
-  private buffer(freq: number): AudioBuffer | null {
-    if (!this.ctx) return null
-    const key = Math.round(freq * 100)
-    let buf = this.cache.get(key)
-    if (!buf) {
-      const data = pluckSamples(freq, this.ctx.sampleRate)
-      buf = this.ctx.createBuffer(1, data.length, this.ctx.sampleRate)
-      buf.copyToChannel(data as Float32Array<ArrayBuffer>, 0)
-      this.cache.set(key, buf)
+  /** Choisit les cordes de l'élève et charge leurs sons. */
+  setStrings(cordes: Cordes): Promise<void> {
+    this.cordes = cordes
+    return this.load()
+  }
+
+  private load(): Promise<void> {
+    const cordes = this.cordes
+    if (this.sounds.has(cordes)) return Promise.resolve()
+    let job = this.loading.get(cordes)
+    if (!job) {
+      job = loadNotes(cordes)
+        .then((notes) => void this.sounds.set(cordes, notes))
+        .catch(() => {}) // pas de réseau : le prochain appui réessaiera
+        .finally(() => this.loading.delete(cordes))
+      this.loading.set(cordes, job)
     }
-    return buf
+    return job
+  }
+
+  /** Appelle `play` dès que les sons sont chargés : tout de suite, sauf juste après l'ouverture de l'application. */
+  whenReady(play: () => void): void {
+    if (this.sounds.has(this.cordes)) play()
+    else void this.load().then(play)
   }
 
   /** Pince une corde à une case donnée, à l'heure `when` (0 = tout de suite). */
   pluck(string: StringNo, fret: number, when = 0, velocity = 1): void {
-    const ctx = this.ensure()
-    if (!ctx || !this.master) return
-    const buf = this.buffer(freqAt(string, fret))
-    if (!buf) return
+    if (this.ensure()) this.whenReady(() => this.play(string, fret, when, velocity))
+  }
+
+  private play(string: StringNo, fret: number, when: number, velocity: number): void {
+    const { ctx, master } = this
+    const midi = midiAt(string, fret)
+    const note = nearest(this.cordes, midi)
+    const buf = this.sounds.get(this.cordes)?.get(note)
+    if (!ctx || !master || !buf) return
     const at = Math.max(when, ctx.currentTime)
     this.damp(string, at)
     const src = ctx.createBufferSource()
     src.buffer = buf
+    src.playbackRate.value = 2 ** ((midi - note) / 12)
     const g = ctx.createGain()
     g.gain.value = 0.3 * velocity
-    src.connect(g).connect(this.master)
+    src.connect(g).connect(master)
     src.start(at)
     this.ringing.set(string, g)
   }
@@ -105,8 +127,6 @@ export class AudioEngine {
     const ctx = this.ensure()
     if (!ctx) return
     const notes = chordNotes(id)
-    // Les sons sont préparés avant de fixer l'heure de départ, sinon le premier accord partirait en retard et tassé.
-    notes.forEach((n) => this.buffer(freqAt(n.string, n.fret)))
     const start = Math.max(when, ctx.currentTime + 0.01)
     // Une corde en croix ne doit pas continuer à sonner depuis l'accord précédent.
     for (const s of [...this.ringing.keys()]) if (!notes.some((n) => n.string === s)) this.damp(s, start)
@@ -122,7 +142,7 @@ export class AudioEngine {
 
   /** Fait entendre un accord : ses cordes grattées d'un seul coup, et rien d'autre. */
   listenChord(id: ChordId): void {
-    this.strum(id, 'D')
+    if (this.ensure()) this.whenReady(() => this.strum(id, 'D'))
   }
 
   /** Un clic de métronome. Le premier temps de la mesure est plus aigu et plus fort. */

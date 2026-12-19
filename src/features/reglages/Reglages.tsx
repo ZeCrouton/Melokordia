@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { audio } from '../../audio/engine'
+import type { Cordes } from '../../audio/samples'
 import { ListenButton } from '../../components/audio/controls'
 import { PageHead } from '../../components/PageHead'
 import { Segmented } from '../../components/Segmented'
@@ -83,6 +84,21 @@ export function Reglages() {
           value={settings.dailyGoalMin}
           onChange={(v) => set('dailyGoalMin', v)}
           options={GOALS.map((g) => ({ value: g, label: `${g} min` }))}
+        />
+      </Row>
+
+      <Row
+        title="Cordes de ta guitare"
+        hint="Regarde les trois cordes les plus fines. En acier, elles ressemblent à du fil de métal. En nylon, elles ressemblent à du fil de pêche. Les sons de l’application s’adaptent."
+      >
+        <Segmented<Cordes>
+          label="Cordes de ta guitare"
+          value={settings.cordes}
+          onChange={(v) => set('cordes', v)}
+          options={[
+            { value: 'acier', label: 'Acier (folk)' },
+            { value: 'nylon', label: 'Nylon (classique)' },
+          ]}
         />
       </Row>
 
@@ -189,6 +205,17 @@ export function Reglages() {
 
       <p className="text-center font-semibold text-mute">
         Melokordia est gratuit, sans publicité, sans compte. Rien ne quitte ton appareil.
+      </p>
+      <p className="text-center text-sm text-mute">
+        Sons de guitare : acier par{' '}
+        <a className="underline" href="https://freepats.zenvoid.org/Guitar/steel-acoustic-guitar.html">
+          Gary Campion et FreePats
+        </a>{' '}
+        (<a className="underline" href="./sons/acier/LICENCE.txt">GPL 3</a>), nylon par{' '}
+        <a className="underline" href="https://freesound.org/people/quartertone/packs/11573/">
+          quartertone
+        </a>{' '}
+        et Nicholaus Brosowsky (<a className="underline" href="./sons/nylon/LICENCE.txt">CC BY</a>), notes retouchées.
       </p>
     </div>
   )
