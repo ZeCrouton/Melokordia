@@ -381,10 +381,11 @@ export const LESSON_DRILLS: LessonDrill[] = [
   {
     id: 'solo',
     lessonId: 'progresser-pentatonique',
-    title: 'Répondre à une phrase',
+    title: 'Inventer la suite d’une mélodie',
     body: [
-      'Joue la première mesure telle qu’elle est écrite, puis invente la réponse avec les notes de la gamme. Recommence avec une réponse différente à chaque fois.',
-      'Garde un silence entre les deux : il fait entendre la question. Termine tes réponses sur {n:9}.',
+      'Un solo ressemble souvent à un dialogue : quelques notes posent une question, les suivantes y répondent. La question semble rester en suspens, la réponse donne l’impression que c’est fini.',
+      'Joue la première mesure telle qu’elle est écrite : c’est la question. Laisse un court silence, puis invente ta réponse avec les notes de la gamme. Les mesures suivantes te donnent un exemple.',
+      'Termine ta réponse sur {n:9}, la note de repos de cette gamme. Recommence avec une réponse différente à chaque fois.',
     ],
     goal: 'Trois réponses différentes, qui se terminent toutes sur {n:9}.',
     illustration: solo([...QUESTION, ...REPONSE, ...RELANCE, ...REPONSE]),
