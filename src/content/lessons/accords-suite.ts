@@ -24,7 +24,7 @@ export const ACCORDS_SUITE: Lesson[] = [
       ]),
       info('Les erreurs fréquentes', [
         'Garde tes doigts en petite arche. Si l’index est à plat, il touche la corde 1 ou la corde 3 et les étouffe.',
-        'N’oublie pas la croix : le socle de {c:C} est la note de la corde 5, case 3, qui donne son nom à l’accord. Si la corde 6 sonne, une autre note grave prend sa place. Commence ton geste à la corde 5.',
+        'N’oublie pas la croix : le socle de {c:C} est la note de la corde 5, case 3, qui donne son nom à l’accord. Si la corde 6 sonne, une autre note passe à la basse et {c:C} perd sa fondamentale en bas. Commence ton geste à la corde 5.',
       ]),
       chord(
         'Place tes doigts pour {c:C}.',
@@ -36,7 +36,7 @@ export const ACCORDS_SUITE: Lesson[] = [
         'Joue {c:C}',
         [
           'Pose les doigts, puis gratte les cordes une par une, de la 5 à la 1. Chaque note doit sonner net.',
-          'Si une corde est étouffée, relève un peu le doigt qui la touche.',
+          'Si une corde est étouffée, arrondis le doigt qui appuie : appuie avec la pointe, et vérifie qu’il ne touche pas la corde voisine.',
         ],
         { kind: 'chord', chord: 'C' },
         undefined,
@@ -70,7 +70,7 @@ export const ACCORDS_SUITE: Lesson[] = [
         'Place tes doigts pour {c:G}.',
         'G',
         'Le majeur (2) sur la corde 6, case 3, l’index (1) sur la corde 5, case 2, et l’annulaire (3) sur la corde 1, case 3.',
-        'Deux doigts à la case 3 : un tout en haut du schéma (corde 6) et un tout à l’autre bout (corde 1).',
+        'Deux doigts à la case 3 : un tout à gauche du schéma (corde 6) et un tout à droite (corde 1).',
       ),
       practice(
         'Joue {c:G}',
@@ -107,14 +107,14 @@ export const ACCORDS_SUITE: Lesson[] = [
         'Pour ne pas gratter les cordes 6 et 5, commence ton coup de médiator sur la corde 4.',
       ]),
       choice(
-        'Tu grattes {c:D} depuis la corde 6 et ça sonne faux. Pourquoi ?',
-        'Les cordes 6 et 5 ne font pas partie de l’accord : il faut commencer à la corde 4',
+        'Tu grattes {c:D} depuis la corde 6 et l’accord sonne brouillé. Pourquoi ?',
+        'La corde 6 joue une note étrangère à l’accord, et la corde 5 déplace la basse : il faut commencer à la corde 4',
         [
           ['Tes doigts sont trop près de la barre', 'Ce n’est pas la cause : le problème vient des cordes que tu grattes.'],
-          ['Il faut gratter plus doucement', 'La force n’y change rien : les cordes 6 et 5 jouent {s6} et {s5}, des notes qui ne servent pas ici, et brouillent l’accord.'],
+          ['Il faut gratter plus doucement', 'La force n’y change rien : la corde 6 ({s6}) est étrangère à l’accord, et la corde 5 ({s5}) met à la basse une autre note que {c:D}.'],
           ['{c:D} se joue avec toutes les cordes', 'Sur le schéma, les cordes 6 et 5 portent une croix : on ne les gratte pas.'],
         ],
-        '{c:D} se joue sur quatre cordes, de la 4 à la 1. Les cordes 6 et 5, marquées d’une croix, ne se grattent pas.',
+        '{c:D} se joue sur quatre cordes, de la 4 à la 1, pour que la note la plus grave soit celle qui donne son nom à l’accord. Les cordes 6 et 5, marquées d’une croix, ne se grattent pas.',
         'Regarde les croix sur le schéma.',
         { kind: 'chord', chord: 'D' },
       ),

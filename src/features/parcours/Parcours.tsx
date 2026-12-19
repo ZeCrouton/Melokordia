@@ -13,7 +13,7 @@ export function Parcours() {
   const done = data.profile.completedLessons
   return (
     <div className="flex flex-col gap-8">
-      <PageHead title="Mon parcours" say="Six étapes, des bases jusqu’aux premiers morceaux." />
+      <PageHead title="Mon parcours" say="Six étapes, des bases jusqu’à une première grille complète." />
       <ol className="flex flex-col gap-8">
         {UNIVERSES.map((u) => (
           <li key={u.id} className="flex flex-col gap-3">

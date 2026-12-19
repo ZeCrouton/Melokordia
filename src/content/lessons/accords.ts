@@ -14,6 +14,7 @@ export const ACCORDS: Lesson[] = [
         body: [
           'Un accord, ce sont plusieurs notes jouées ensemble : en grattant plusieurs cordes, dont certaines avec un doigt posé sur le manche. Au moins trois notes différentes se combinent, et leur association donne à l’accord son caractère. C’est ce qui sert à accompagner une chanson.',
           'Voici le schéma de l’accord {c:Em}. Il se lit comme le manche : la tête en haut, la corde 6 à gauche, la corde 1 à droite.',
+          'Le « m » de {c:Em} veut dire mineur : un accord au caractère plus sombre. Sans « m », l’accord est majeur, plus lumineux.',
         ],
         illustration: { kind: 'chord', chord: 'Em' },
       },
@@ -23,7 +24,7 @@ export const ACCORDS: Lesson[] = [
         body: [
           'Un pion coloré montre où poser un doigt. Le chiffre dans le pion dit quel doigt : 1 = index, 2 = majeur, 3 = annulaire, 4 = auriculaire.',
           'Un rond au-dessus d’une corde : tu grattes cette corde à vide, sans doigt dessus.',
-          'Une croix au-dessus d’une corde : tu ne grattes pas cette corde. La note la plus grave joue le rôle de socle : on y place de préférence celle qui donne son nom à l’accord. On écarte donc les cordes graves qui ne remplissent pas ce rôle ou qui n’appartiennent pas à l’accord.',
+          'Une croix au-dessus d’une corde : tu ne grattes pas cette corde. La note la plus grave joue le rôle de socle : on y place de préférence celle qui donne son nom à l’accord. On laisse donc de côté les cordes plus graves que cette note.',
         ],
         illustration: { kind: 'chord', chord: 'Em' },
       },
@@ -76,7 +77,7 @@ export const ACCORDS: Lesson[] = [
         title: 'Joue {c:Em} et {c:Am}',
         body: [
           'Pose {c:Em} et gratte les six cordes une par une : chaque note doit sonner net. Fais pareil avec {c:Am}, sans la corde 6.',
-          'Si une corde est étouffée, relève le doigt qui la touche.',
+          'Si une corde est étouffée, arrondis le doigt qui appuie : appuie avec la pointe, et vérifie qu’il ne touche pas la corde voisine.',
         ],
         illustration: { kind: 'chords', chords: ['Em', 'Am'] },
         seconds: undefined,

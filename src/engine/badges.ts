@@ -25,7 +25,7 @@ export const BADGES: Badge[] = [
   { id: 'six-accords', title: 'Six accords maîtrisés', how: 'Maîtriser les six accords de base : mi mineur, la mineur, do, sol, ré et mi.', test: (d) => BASE_CHORDS.every((c) => isMastered(d, c)) },
   { id: 'changement', title: 'Changer d’accord', how: 'Terminer la leçon « Changer d’accord ».', test: (d) => done(d, 'enchainer-changer') },
   { id: 'grille', title: 'Première grille', how: 'Terminer la leçon « Suivre une grille d’accords ».', test: (d) => done(d, 'enchainer-grille') },
-  { id: 'morceau', title: 'Premier morceau', how: 'Terminer la leçon « Ton premier morceau ».', test: (d) => done(d, 'enchainer-morceau') },
+  { id: 'morceau', title: 'Premier accompagnement', how: 'Terminer la leçon « Ton premier accompagnement ».', test: (d) => done(d, 'enchainer-morceau') },
   ...UNIVERSES.map((u) => ({
     id: `univers-${u.id}`,
     title: `Univers terminé : ${u.title}`,

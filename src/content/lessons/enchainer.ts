@@ -46,7 +46,7 @@ export const ENCHAINER: Lesson[] = [
         'De {c:Em} à {c:Am}, et retour',
         [
           'Pose {c:Em}, gratte une fois, compte jusqu’à 4. Change pour {c:Am}, gratte une fois, compte jusqu’à 4. Reviens à {c:Em}.',
-          'Recommence sans t’arrêter. Si tu bloques, ralentis plutôt que de te presser.',
+          'Recommence sans t’arrêter, vers 60 à 70 battements par minute pour commencer. Si tu bloques, ralentis plutôt que de te presser.',
         ],
         { kind: 'chords', chords: ['Em', 'Am'] },
         60,
@@ -84,7 +84,7 @@ export const ENCHAINER: Lesson[] = [
       info('Du plus facile au plus rapide', [
         'Commence avec un coup vers le bas sur chaque temps, un accord par mesure.',
         'Quand c’est facile, passe au motif pop-folk. Tu peux aussi ralentir pour garder le rythme.',
-        'Prépare le changement pendant le temps 4 : ta main est alors déjà en route, et tu poses l’accord suivant pile sur le temps 1.',
+        'Le coup du temps 4 sonne encore sur l’ancien accord. Tes doigts partent juste après et arrivent avant le temps 1, pour que l’accord suivant sonne dès le temps 1.',
       ]),
       choice(
         'Une grille indique : {c:Em}, {c:Em}, {c:C}, {c:G}. Que joues-tu pendant les deux premières mesures ?',
@@ -101,7 +101,7 @@ export const ENCHAINER: Lesson[] = [
         'Une grille, un accord par mesure',
         [
           'Joue la grille {c:Em}, {c:C}, {c:G}, {c:D} avec un coup vers le bas sur chaque temps, un accord par mesure.',
-          'Compte à voix haute : 1, 2, 3, 4. Change d’accord pendant le 4.',
+          'Compte à voix haute : 1, 2, 3, 4. Le coup du 4 sonne encore sur l’ancien accord : tes doigts partent juste après et arrivent avant le 1.',
         ],
         { kind: 'strum', pattern: TEMPS },
         90,
@@ -109,7 +109,7 @@ export const ENCHAINER: Lesson[] = [
       practice(
         'Avec le motif pop-folk',
         [
-          'Même grille, mais avec le motif pop-folk. Ralentis autant qu’il le faut.',
+          'Même grille, mais avec le motif pop-folk. Ralentis autant qu’il le faut, et reviens au coup vers le bas sur chaque temps si tu perds le fil au moment de changer.',
           'Garde la main qui balance : le rythme compte plus que la vitesse.',
         ],
         { kind: 'strum', pattern: POP_FOLK },
@@ -120,8 +120,8 @@ export const ENCHAINER: Lesson[] = [
   {
     id: 'enchainer-morceau',
     universeId: 'enchainer',
-    title: 'Ton premier morceau',
-    summary: 'Une grille folk de huit mesures pour accompagner une mélodie.',
+    title: 'Ton premier accompagnement',
+    summary: 'Une grille folk de huit mesures, jouée en continu et en rythme.',
     minutes: 8,
     steps: [
       info('Tout ce que tu sais faire', [
@@ -131,7 +131,7 @@ export const ENCHAINER: Lesson[] = [
         'La grille du morceau',
         [
           'Voici une grille folk simple de huit mesures : {c:G}, {c:G}, {c:C}, {c:C}, {c:G}, {c:D}, {c:G}, {c:G}. Chaque accord dure une mesure.',
-          'Cette grille accompagne beaucoup de chansons traditionnelles. {c:G}, {c:C} et {c:D} vont bien ensemble parce qu’ils sont construits avec les mêmes notes (on dit qu’ils sont dans la même tonalité). Tu peux fredonner une mélodie que tu connais par-dessus.',
+          'Cette grille accompagne beaucoup de chansons traditionnelles. {c:G}, {c:C} et {c:D} vont bien ensemble parce qu’ils sont construits avec les mêmes notes (on dit qu’ils sont dans la même tonalité).',
         ],
         { kind: 'grille', chords: ['G', 'G', 'C', 'C', 'G', 'D', 'G', 'G'], pattern: TEMPS },
       ),

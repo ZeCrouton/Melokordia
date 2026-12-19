@@ -36,13 +36,13 @@ export const DECOUVRIR: Lesson[] = [
       info(
         'La caisse, la rosace et le chevalet',
         [
-          'Une corde seule fait très peu de bruit. C’est la caisse, creuse, qui amplifie sa vibration. La rosace, le trou rond, laisse sortir le son.',
+          'Une corde seule fait très peu de bruit. C’est la caisse, creuse, qui amplifie sa vibration. La rosace, le trou rond, laisse vibrer l’air de la caisse et renforce les graves.',
           'Le chevalet, collé en bas de la caisse, retient les cordes et transmet leur vibration à la table de la guitare.',
         ],
         { kind: 'parts', highlight: ['caisse', 'rosace', 'chevalet'] },
       ),
       part(
-        'La corde du milieu sonne trop grave. Quelle pièce utilises-tu pour la corriger ?',
+        'La corde 3 sonne trop grave. Quelle pièce utilises-tu pour la corriger ?',
         'mecaniques',
         'Les mécaniques règlent la tension de la corde. En la tendant, tu montes la note.',
         'Cherche la pièce qui tend les cordes.',
@@ -50,7 +50,7 @@ export const DECOUVRIR: Lesson[] = [
       part(
         'Tu veux jouer une note plus aiguë en raccourcissant la corde. Où poses-tu ton doigt ?',
         'frettes',
-        'Le doigt se pose entre deux frettes, juste derrière la barre de métal : la corde est raccourcie et la note monte.',
+        'Le doigt se pose entre deux frettes, côté caisse, tout contre la barre de métal : la corde est raccourcie et la note monte.',
         'La note change quand on modifie la longueur de la corde qui vibre. Cherche les barres de métal.',
       ),
       choice(
@@ -61,7 +61,7 @@ export const DECOUVRIR: Lesson[] = [
           ['Le manche', 'Il sert à choisir les notes, pas à les amplifier.'],
           ['Le chevalet seul', 'Il transmet la vibration à la caisse, mais c’est elle qui amplifie.'],
         ],
-        'La corde seule est presque silencieuse : la caisse en amplifie la vibration, et la rosace laisse sortir le son.',
+        'La corde seule est presque silencieuse : la caisse en amplifie la vibration, et la rosace laisse vibrer l’air de la caisse, ce qui renforce les graves.',
         'Pense à ce qui est creux.',
       ),
     ],
@@ -105,7 +105,7 @@ export const DECOUVRIR: Lesson[] = [
           ['La corde 3, au milieu', 'Elle donne une note intermédiaire.'],
         ],
         'La corde 6 est la plus épaisse : c’est elle qui donne le son le plus grave.',
-        'Épaisse et lâche, c’est grave.',
+        'Épaisse et lourde, c’est grave.',
         { kind: 'strings' },
       ),
       choice(
@@ -183,13 +183,6 @@ export const DECOUVRIR: Lesson[] = [
         [{ string: 6, fret: 3 }],
         'La case 3 de la corde 6 donne {s3}, la même note que la corde 3 à vide. Retiens que la même note existe à plusieurs endroits du manche.',
         'Elle se trouve sur le premier point repère.',
-      ),
-      fret(
-        'Sur la corde 6, trouve la case qui donne la même note que la corde 5 à vide.',
-        7,
-        [{ string: 6, fret: 5 }],
-        'La case 5 de la corde 6 donne la même note que la corde 5 à vide. Cette équivalence sert à accorder une guitare à l’oreille, ce que tu verras à la leçon suivante.',
-        'Elle se trouve sur le deuxième point repère.',
       ),
     ],
   },

@@ -36,8 +36,8 @@ export const PROGRESSER: Lesson[] = [
       practice(
         'Arpège sur {c:Em}',
         [
-          'Pose {c:Em}. Joue l’arpège : corde 6, 3, 2, 1, puis reviens : 2, 3. Recommence en boucle, sans te presser.',
-          'Compte 1, 2, 3, 4 pour garder la régularité.',
+          'Pose {c:Em}. Avec le médiator, joue les cordes 6, 3, 2, puis 3 : une note à chaque temps, en comptant 1, 2, 3, 4. Recommence en boucle, sans te presser.',
+          'Garde les doigts posés pour que les notes résonnent ensemble.',
         ],
         { kind: 'chord', chord: 'Em' },
         60,
@@ -52,14 +52,14 @@ export const PROGRESSER: Lesson[] = [
     minutes: 5,
     steps: [
       info('Un doigt pour toutes les cordes', [
-        'Pour un accord barré, l’index se pose à plat sur toutes les cordes, dans la même case.',
+        'Pour un accord barré, l’index se pose en travers de toutes les cordes, dans la même case, sur son côté (le bord du côté du pouce).',
         'Ce doigt joue le rôle de la grosse barre du haut : il permet de jouer la même forme d’accord ailleurs sur le manche.',
       ]),
       info(
-        'Un premier barré : Fa majeur',
+        'Un premier barré, en case 1',
         [
           'Index sur les 6 cordes, case 1. Majeur : corde 3, case 2. Annulaire : corde 5, case 3. Petit doigt : corde 4, case 3.',
-          'C’est la forme de {c:E}, décalée d’une case vers la caisse.',
+          'C’est la forme de {c:E}, décalée d’une case vers la caisse : l’accord obtenu est un demi-ton plus haut.',
         ],
         {
           kind: 'fretboard',
@@ -75,7 +75,8 @@ export const PROGRESSER: Lesson[] = [
         },
       ),
       info('Difficile, et c’est normal', [
-        'Les barrés demandent de la force et de la patience. Beaucoup de débutants mettent des semaines : ne te décourage pas.',
+        'Les barrés demandent de la force et de la patience. Beaucoup de débutants y arrivent après plusieurs semaines, parfois plusieurs mois : ne te décourage pas.',
+        'Ne cherche pas à écraser les cordes : si ta main tremble ou si ton avant-bras chauffe, arrête et reprends plus tard.',
         'Appuie avec le côté de l’index, la partie osseuse et plus ferme, pas avec le plat charnu, et rapproche ton coude du corps pour aider le poids du bras. Tu peux y revenir plus tard.',
       ]),
       choice(
@@ -92,7 +93,7 @@ export const PROGRESSER: Lesson[] = [
       practice(
         'Teste ton index',
         [
-          'Pose ton index à plat sur les 6 cordes, case 1, près de la barre. Gratte les cordes une par une : lesquelles sonnent mal ?',
+          'Pose ton index en travers des 6 cordes, sur son côté, case 1, près de la barre. Gratte les cordes une par une : lesquelles sonnent mal ?',
           'Penche légèrement l’index sur le côté, et appuie un peu plus fort là où ça grésille. Fais des pauses.',
         ],
         {
@@ -150,12 +151,12 @@ export const PROGRESSER: Lesson[] = [
         'Tu connais maintenant huit accords, plusieurs rythmiques et une grille complète. Pour continuer : rejoue les leçons, invente tes propres grilles avec les accords que tu connais, et garde la main qui balance.',
       ]),
       practice(
-        'Joue {c:A}, puis {c:Dm}',
+        'Joue {c:A}, puis {c:D}',
         [
-          'Joue {c:A} pendant une mesure, puis {c:Dm} pendant une mesure, plusieurs fois, avec un coup vers le bas par temps.',
+          'Joue {c:A} pendant une mesure, puis {c:D} pendant une mesure, plusieurs fois, avec un coup vers le bas par temps.',
           'Reste détendu : c’est la régularité qui compte.',
         ],
-        { kind: 'chords', chords: ['A', 'Dm'] },
+        { kind: 'chords', chords: ['A', 'D'] },
         90,
       ),
     ],

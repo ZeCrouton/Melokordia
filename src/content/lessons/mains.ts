@@ -25,6 +25,8 @@ export const ACCORDAGE: Lesson[] = [
           'Chaque corde est attachée à une mécanique, la petite clé sur la tête de la guitare. En la tournant, tu tends ou tu détends la corde.',
           'Corde plus tendue : note plus aiguë. Corde plus détendue : note plus grave. Tourne tout doucement : un petit mouvement change déjà beaucoup.',
           'Accorde de préférence en montant vers la note. Si tu la dépasses, redescends un peu sous la bonne note, puis remonte : la mécanique se stabilise et la corde reste juste plus longtemps.',
+          'Ne force pas : une corde trop tendue peut casser. Avant de tourner, vérifie que tu agis sur la mécanique de la bonne corde.',
+          'Des cordes neuves se désaccordent pendant plusieurs jours : réaccorde souvent, c’est normal.',
         ],
         { kind: 'parts', highlight: ['mecaniques'] },
       ),
@@ -58,6 +60,8 @@ export const ACCORDAGE: Lesson[] = [
           'Appuie sur la corde 6, case 5 (le rond sur le schéma) et gratte. La note doit être la même que celle de la corde 5 à vide. Si elles sonnent différemment, tourne la mécanique de la corde 5 jusqu’à ce qu’elles soient identiques.',
           'La même astuce marche de la corde 5 à la corde 4, de la corde 4 à la corde 3, et de la corde 2 à la corde 1 : toujours la case 5.',
           'Pourquoi 5 ? Chaque case monte la note d’un demi-ton. Entre deux cordes voisines, la guitare est accordée avec un écart de 5 demi-tons : à la case 5, tu retrouves donc exactement la note de la corde suivante.',
+          'Pour entendre l’écart : tant que les deux notes diffèrent, un battement, une sorte de « ouah-ouah », se superpose. Il ralentit à mesure que tu t’approches, et disparaît quand la corde est juste.',
+          'Cette astuce suppose que la première corde est juste : accorde d’abord la corde 6 avec l’accordeur. Elle dépanne, mais l’accordeur reste la référence.',
         ],
         { kind: 'fretboard', frets: 7, marks: [{ string: 6, fret: 5, label: '5' }] },
       ),
@@ -102,7 +106,7 @@ export const MAINS: Lesson[] = [
       info(
         'Assis, le dos droit',
         [
-          'Assieds-toi sur une chaise sans accoudoirs, qui laissent ton bras libre. Garde le dos droit et les pieds à plat sur le sol : tu restes stable et tu peux jouer longtemps sans te fatiguer.',
+          'Assieds-toi sur une chaise sans accoudoirs, qui laissent ton bras libre. Garde le dos droit et les pieds à plat sur le sol : tu restes stable et tu te fatigues moins vite.',
           'La caisse de la guitare repose sur ta cuisse, la droite si tu es droitier. Elle touche ton ventre sans être serrée.',
         ],
         { kind: 'posture', variant: 'bon', annotated: true },
@@ -233,6 +237,7 @@ export const MAINS: Lesson[] = [
       info('Ongles courts, doigts qui piquent', [
         'Garde les ongles de la main qui appuie courts : un ongle long empêche le bout du doigt de se poser bien droit sur la corde.',
         'Au début, le bout des doigts peut faire mal. La peau s’épaissit en quelques semaines de pratique régulière, et la gêne disparaît. Si ça fait vraiment mal, fais une pause.',
+        'Une douleur au poignet, au pouce ou à l’avant-bras n’est pas normale : arrête-toi. Dix à quinze minutes, souvent, valent mieux qu’une longue séance.',
       ]),
       choice(
         'Tu appuies sur la corde 2, case 1, et le son grésille. Que fais-tu ?',
@@ -278,7 +283,7 @@ export const MAINS: Lesson[] = [
         'Où gratter',
         [
           'La main qui gratte passe au-dessus de la rosace, le grand trou rond de la caisse. Le son y est rond et plein.',
-          'Près du chevalet, la corde est plus tendue : le son devient fin et métallique. Près du manche, il devient sourd et mou. Au-dessus de la rosace, tu obtiens le meilleur équilibre.',
+          'Près du chevalet, la corde est plus rigide et vibre moins largement : le son devient fin et métallique. Près du manche, il devient sourd et mou. Au-dessus de la rosace, tu obtiens le meilleur équilibre.',
         ],
         { kind: 'parts', highlight: ['rosace'] },
       ),
