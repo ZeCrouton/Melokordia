@@ -45,12 +45,12 @@ export function ChordDiagram({
   return (
     <figure className={`mx-auto ${size === 'small' ? 'w-full max-w-36' : 'w-56'}`}>
       <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={desc}>
-        <rect x={LEFT} y={TOP} width={COL * 5} height={ROW * ROWS} fill="#fff" />
+        <rect x={LEFT - 14} y={TOP} width={COL * 5 + 28} height={ROW * ROWS} rx="4" fill="#fff0cf" stroke={INK} strokeWidth="3" />
         {Array.from({ length: ROWS + 1 }, (_, r) => (
-          <line key={r} x1={LEFT} x2={LEFT + COL * 5} y1={TOP + r * ROW} y2={TOP + r * ROW} stroke={INK} strokeWidth={r === 0 ? 7 : 2} />
+          <line key={r} x1={LEFT - 14} x2={LEFT + COL * 5 + 14} y1={TOP + r * ROW} y2={TOP + r * ROW} stroke={r === 0 ? INK : '#9a8fc0'} strokeWidth={r === 0 ? 9 : 3} />
         ))}
         {[6, 5, 4, 3, 2, 1].map((s) => (
-          <line key={s} x1={colX(s)} x2={colX(s)} y1={TOP} y2={TOP + ROW * ROWS} stroke={INK} strokeWidth={1.2 + (7 - s) * 0.35} />
+          <line key={s} x1={colX(s)} x2={colX(s)} y1={TOP} y2={TOP + ROW * ROWS} stroke="#6b4a2a" strokeWidth={1.6 + (7 - s) * 0.45} />
         ))}
         {muted.map((s) => (
           <path key={s} d={`m${colX(s) - 7} ${TOP - 26}l14 14m0-14l-14 14`} stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
@@ -65,7 +65,8 @@ export function ChordDiagram({
         ))}
         {fretted(c).map((p) => (
           <g key={p.string}>
-            <circle cx={colX(p.string)} cy={TOP + (p.fret - 0.5) * ROW} r="13.500" fill={FINGERS[p.finger - 1].color} stroke={INK} strokeWidth="3" />
+            <circle cx={colX(p.string) + 1.5} cy={TOP + (p.fret - 0.5) * ROW + 2.5} r="14.500" fill={INK} />
+            <circle cx={colX(p.string)} cy={TOP + (p.fret - 0.5) * ROW} r="14.500" fill={FINGERS[p.finger - 1].color} stroke={INK} strokeWidth="3" />
             <text x={colX(p.string)} y={TOP + (p.fret - 0.5) * ROW + 6} textAnchor="middle" fontFamily="'Fredoka Variable', sans-serif" fontWeight="700" fontSize="16" fill={p.finger === 1 ? '#fff' : INK}>
               {p.finger}
             </text>
