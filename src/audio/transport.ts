@@ -1,0 +1,86 @@
+import type { ChordId } from '../content/chords'
+import type { Strum } from '../content/types'
+import { audio } from './engine'
+import { Scheduler, STEPS_PER_BAR } from './scheduler'
+
+export interface TransportConfig {
+  /** Identifie qui joue : chaque lecteur à l'écran ne s'affiche « en cours » que pour son propre identifiant. */
+  id: string
+  bpm: () => number
+  /** Clic de métronome sur chaque temps. */
+  metronome: boolean
+  /** Rythmique de 8 pas par mesure ; sans elle, seul le métronome sonne. */
+  pattern?: Strum[]
+  /** Un accord par mesure, répétés en boucle. */
+  chords?: ChordId[]
+  /** S'arrête seul après ce nombre de mesures. Sans lui, joue jusqu'à l'arrêt. */
+  bars?: number
+}
+
+export interface TransportState {
+  playing: string | null
+  /** Case de la mesure en cours (0 à 7) et rang de l'accord joué. */
+  slot: number
+  chord: number
+}
+
+const IDLE: TransportState = { playing: null, slot: -1, chord: 0 }
+
+/** Un seul son à la fois : lancer un lecteur arrête le précédent. */
+class Transport {
+  private state = IDLE
+  private listeners = new Set<() => void>()
+  private scheduler: Scheduler | null = null
+  private visual: number[] = []
+
+  subscribe = (fn: () => void) => {
+    this.listeners.add(fn)
+    return () => {
+      this.listeners.delete(fn)
+    }
+  }
+
+  getState = () => this.state
+
+  private set(next: TransportState) {
+    this.state = next
+    this.listeners.forEach((l) => l())
+  }
+
+  start(cfg: TransportConfig): void {
+    this.stop()
+    if (!audio.ensure()) return
+    const chords = cfg.chords?.length ? cfg.chords : (['Em'] as ChordId[])
+    this.set({ playing: cfg.id, slot: -1, chord: 0 })
+    this.scheduler = new Scheduler({
+      now: () => audio.now(),
+      bpm: cfg.bpm,
+      onStep: (step, time) => {
+        const bar = Math.floor(step / STEPS_PER_BAR)
+        if (cfg.bars !== undefined && bar >= cfg.bars) {
+          this.visual.push(window.setTimeout(() => this.stop(), Math.max(0, (time - audio.now()) * 1000)))
+          this.scheduler?.stop()
+          return
+        }
+        const slot = step % STEPS_PER_BAR
+        const chordIdx = bar % chords.length
+        const stroke = cfg.pattern?.[slot]
+        if (stroke === 'D' || stroke === 'U') audio.strum(chords[chordIdx], stroke, time)
+        if (cfg.metronome && slot % 2 === 0) audio.click(slot === 0, time)
+        // L'affichage suit le son : on le met à jour à l'heure exacte du pas, pas au moment où il a été programmé.
+        this.visual.push(window.setTimeout(() => this.set({ playing: cfg.id, slot, chord: chordIdx }), Math.max(0, (time - audio.now()) * 1000)))
+      },
+    })
+    this.scheduler.start()
+  }
+
+  stop(): void {
+    this.scheduler?.stop()
+    this.scheduler = null
+    this.visual.forEach((id) => window.clearTimeout(id))
+    this.visual = []
+    if (this.state !== IDLE) this.set(IDLE)
+  }
+}
+
+export const transport = new Transport()

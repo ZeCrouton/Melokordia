@@ -16,6 +16,8 @@ export type Illustration =
   | { kind: 'chords'; chords: ChordId[] }
   /** Une mesure à 4 temps découpée en 8 : 1 et 2 et 3 et 4 et. */
   | { kind: 'strum'; pattern: Strum[] }
+  /** Une grille : un accord par mesure, avec une rythmique, qu'on peut écouter. */
+  | { kind: 'grille'; chords: ChordId[]; pattern: Strum[] }
   /** La main gauche avec le numéro de chaque doigt. */
   | { kind: 'hand' }
   /** Une personne assise avec sa guitare. `bon` est la bonne position ; `annotated` ajoute les consignes. */

@@ -1,4 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react'
+import { audio } from '../../audio/engine'
+import { ListenButton } from '../../components/audio/controls'
 import { PageHead } from '../../components/PageHead'
 import { Segmented } from '../../components/Segmented'
 import { dayKey } from '../../engine/stats'
@@ -82,6 +84,33 @@ export function Reglages() {
           onChange={(v) => set('dailyGoalMin', v)}
           options={GOALS.map((g) => ({ value: g, label: `${g} min` }))}
         />
+      </Row>
+
+      <Row title="Son" hint="Volume des notes, des accords et du métronome. Le son ne démarre que lorsque tu le demandes.">
+        <div className="flex flex-col gap-4">
+          <Segmented<boolean>
+            label="Son"
+            value={settings.soundMuted}
+            onChange={(v) => set('soundMuted', v)}
+            options={[
+              { value: false, label: 'Activé' },
+              { value: true, label: 'Coupé' },
+            ]}
+          />
+          <label className="flex flex-col gap-2 font-semibold">
+            Volume : {Math.round(settings.soundVolume * 100)} %
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={Math.round(settings.soundVolume * 100)}
+              onChange={(e) => set('soundVolume', Number(e.target.value) / 100)}
+              disabled={settings.soundMuted}
+              className="h-8 w-full accent-[var(--color-ink)]"
+            />
+          </label>
+          <ListenButton label="Tester le son" playing={false} onPlay={() => audio.listenChord('Em')} className="w-full" />
+        </div>
       </Row>
 
       <Row title="Animations" hint="Désactive les mouvements décoratifs. Ton système peut aussi le demander seul.">

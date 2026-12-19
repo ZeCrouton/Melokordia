@@ -3,7 +3,9 @@ import { withNotes } from '../../content/notes'
 import type { Strum, StrumExercise } from '../../content/types'
 import type { Notation } from '../../storage/schema'
 import { StrumPattern } from '../StrumPattern'
-import { Feedback, praise, tryAgain } from './Feedback'
+import { StrumPlayer } from '../audio/Players'
+import { Feedback } from './Feedback'
+import { praise, tryAgain } from './feedback-texts'
 
 const COUNTS = ['1', 'et', '2', 'et', '3', 'et', '4', 'et']
 
@@ -41,8 +43,8 @@ export function StrumView({
   return (
     <div>
       <h2 className="text-3xl">{t(ex.prompt)}</h2>
-      <p className="mt-4 font-semibold text-mute">Le modèle :</p>
-      <StrumPattern pattern={ex.pattern} label="Modèle" />
+      <p className="mt-4 font-semibold text-mute">Le modèle : écoute-le, puis reproduis-le.</p>
+      <StrumPlayer id={`modele-${ex.pattern.join('')}`} pattern={ex.pattern} label="Modèle" />
       <p className="mt-4 font-semibold text-mute">À toi : remplis les cases dans l’ordre.</p>
       <StrumPattern pattern={slots} label="Ta rythmique" />
       {state === 'idle' && (

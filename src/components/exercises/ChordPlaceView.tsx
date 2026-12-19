@@ -1,3 +1,5 @@
+import { audio } from '../../audio/engine'
+import { ListenButton } from '../audio/controls'
 import { useState } from 'react'
 import { chordById, fretted } from '../../content/chords'
 import { withNotes } from '../../content/notes'
@@ -8,7 +10,8 @@ import type { Notation } from '../../storage/schema'
 import { ChordDiagram } from '../ChordDiagram'
 import { Fretboard } from '../Fretboard'
 import type { Mark } from '../Fretboard'
-import { Feedback, praise, tryAgain } from './Feedback'
+import { Feedback } from './Feedback'
+import { praise, tryAgain } from './feedback-texts'
 
 /** Poser les doigts de l'accord : une case par corde au maximum, on peut défaire en retouchant. */
 export function ChordPlaceView({
@@ -39,6 +42,7 @@ export function ChordPlaceView({
       setPlaced((cur) => cur.filter((q) => q.string !== p.string))
       return
     }
+    audio.pluck(p.string, p.fret)
     setPlaced((cur) => (cur.some((q) => samePos(q, p)) ? cur.filter((q) => !samePos(q, p)) : [...cur.filter((q) => q.string !== p.string), p]))
   }
 
@@ -107,6 +111,7 @@ export function ChordPlaceView({
       {state === 'right' && (
         <Feedback ok title={praise(step)} actionLabel="Continuer" onAction={() => onContinue(fails)}>
           <p>{t(ex.explain)}</p>
+          <ListenButton label="Écouter l’accord" playing={false} onPlay={() => audio.listenChord(ex.chord)} className="mt-2 w-full" />
         </Feedback>
       )}
     </div>

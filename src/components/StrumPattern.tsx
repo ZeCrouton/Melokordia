@@ -9,7 +9,7 @@ const SLOT = 40
  * Flèche vers le bas = coup vers le bas, flèche vers le haut = coup vers le haut, tiret = on ne gratte pas.
  * Une case `null` est vide (rythmique en cours de saisie).
  */
-export function StrumPattern({ pattern, label = 'Rythmique' }: { pattern: (Strum | null)[]; label?: string }) {
+export function StrumPattern({ pattern, label = 'Rythmique', active }: { pattern: (Strum | null)[]; label?: string; /** Case en cours de lecture (0 à 7), pour suivre le son. */ active?: number }) {
   const W = SLOT * 8 + 8
   const spoken = pattern.map((p, i) => `${COUNTS[i]} ${p === 'D' ? 'bas' : p === 'U' ? 'haut' : p === '-' ? 'pause' : 'vide'}`).join(', ')
   return (
@@ -22,7 +22,7 @@ export function StrumPattern({ pattern, label = 'Rythmique' }: { pattern: (Strum
             <text x={cx} y="22" textAnchor="middle" fontFamily="'Fredoka Variable', sans-serif" fontWeight={onBeat ? 700 : 500} fontSize={onBeat ? 22 : 15} fill={onBeat ? INK : '#6a5fa3'}>
               {COUNTS[i]}
             </text>
-            <rect x={cx - SLOT / 2 + 3} y="34" width={SLOT - 6} height="70" rx="12" fill={p === null ? 'none' : '#fff'} stroke={INK} strokeWidth={p === null ? 2 : 3} strokeDasharray={p === null ? '5 5' : undefined} />
+            <rect x={cx - SLOT / 2 + 3} y="34" width={SLOT - 6} height="70" rx="12" fill={active === i ? '#ffd23f' : p === null ? 'none' : '#fff'} stroke={INK} strokeWidth={p === null ? 2 : 3} strokeDasharray={p === null ? '5 5' : undefined} />
             {p === 'D' && <path d={`M${cx} 46v36m-11-12 11 14 11-14`} stroke="#ff5a5f" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />}
             {p === 'U' && <path d={`M${cx} 92V56m-11 12 11-14 11 14`} stroke="#4cc9f0" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />}
             {p === '-' && <path d={`M${cx - 8} 70h16`} stroke="#8277b8" strokeWidth="5" strokeLinecap="round" />}

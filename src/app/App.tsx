@@ -1,4 +1,7 @@
-import { HashRouter, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { useAudioSettings } from '../audio/hooks'
+import { transport } from '../audio/transport'
 import { AppStateProvider } from '../state/AppState'
 import { Dashboard } from '../features/dashboard/Dashboard'
 import { Explorer } from '../features/explorer/Explorer'
@@ -9,10 +12,19 @@ import { Reglages } from '../features/reglages/Reglages'
 import { Lecon } from '../features/lecon/Lecon'
 import { Layout } from './Layout'
 
+/** Applique le volume choisi, et coupe tout son quand on change de page. */
+function AudioSync() {
+  useAudioSettings()
+  const { pathname } = useLocation()
+  useEffect(() => () => transport.stop(), [pathname])
+  return null
+}
+
 export default function App() {
   return (
     <AppStateProvider>
       <HashRouter>
+        <AudioSync />
         <Routes>
           <Route path="lecon/:id" element={<Lecon />} />
           <Route element={<Layout />}>

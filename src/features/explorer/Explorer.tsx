@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { audio } from '../../audio/engine'
+import { MutedNotice } from '../../components/audio/controls'
 import { ChordDiagram } from '../../components/ChordDiagram'
 import { Fretboard } from '../../components/Fretboard'
 import type { Mark } from '../../components/Fretboard'
@@ -48,16 +50,17 @@ export function Explorer() {
           notation={notation}
           leftHanded={leftHanded}
           marks={marks}
-          onPick={mode === 'touch' ? setTouched : undefined}
+          onPick={mode === 'touch' ? (p) => { audio.pluck(p.string, p.fret); setTouched(p) } : undefined}
           label="Manche de guitare de 12 cases"
         />
         <p className="min-h-12 font-semibold" aria-live="polite">
           {mode === 'all'
-            ? 'Les notes sans dièse (♯) du manche. Le dièse est la touche noire du piano : un cran au-dessus.'
+            ? 'Seules les notes naturelles sont nommées. Les cases sans nom sont des notes avec dièse (♯), situées entre deux notes naturelles.'
             : touched
               ? `${describePos(touched)[0].toUpperCase()}${describePos(touched).slice(1)} : ${noteName(touched, notation)}. Cette note se trouve ${same} fois sur le manche, en jaune.`
-              : 'Touche une case pour voir sa note.'}
+              : 'Touche une case pour voir sa note et l’entendre.'}
         </p>
+        <MutedNotice />
       </section>
 
       <section aria-labelledby="accords-titre" className="flex flex-col gap-4">

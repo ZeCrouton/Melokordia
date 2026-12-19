@@ -3,7 +3,8 @@ import { withNotes } from '../../content/notes'
 import type { GuitarPart, PartExercise } from '../../content/types'
 import type { Notation } from '../../storage/schema'
 import { GuitarParts } from '../GuitarParts'
-import { Feedback, praise, tryAgain } from './Feedback'
+import { Feedback } from './Feedback'
+import { praise, tryAgain } from './feedback-texts'
 
 const NAME: Record<GuitarPart, string> = {
   tete: 'la tête',

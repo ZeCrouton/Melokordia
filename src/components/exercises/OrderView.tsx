@@ -3,7 +3,8 @@ import { withNotes } from '../../content/notes'
 import type { OrderExercise } from '../../content/types'
 import { shuffled } from '../../engine/shuffle'
 import type { Notation } from '../../storage/schema'
-import { Feedback, praise, tryAgain } from './Feedback'
+import { Feedback } from './Feedback'
+import { praise, tryAgain } from './feedback-texts'
 
 const Arrow = ({ up }: { up: boolean }) => (
   <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">

@@ -64,6 +64,10 @@ describe('contenu des leçons', () => {
         }
         if (ill?.kind === 'chords') for (const c of ill.chords) expect(CHORDS.some((x) => x.id === c), `${l.id} : ${c}`).toBe(true)
         if (ill?.kind === 'strum') expect(ill.pattern).toHaveLength(8)
+        if (ill?.kind === 'grille') {
+          expect(ill.pattern).toHaveLength(8)
+          for (const c of ill.chords) expect(CHORDS.some((x) => x.id === c), `${l.id} : ${c}`).toBe(true)
+        }
       }
   })
   it('garde des leçons de 3 à 8 minutes, avec au moins une pratique dans l’univers des accords', () => {

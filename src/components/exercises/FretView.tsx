@@ -4,9 +4,11 @@ import type { FretExercise } from '../../content/types'
 import { describePos, noteName, samePos } from '../../engine/fretboard'
 import type { Pos } from '../../engine/fretboard'
 import type { Notation } from '../../storage/schema'
+import { audio } from '../../audio/engine'
 import { Fretboard } from '../Fretboard'
 import type { Mark } from '../Fretboard'
-import { Feedback, praise, tryAgain } from './Feedback'
+import { Feedback } from './Feedback'
+import { praise, tryAgain } from './feedback-texts'
 
 /** Toucher la bonne case. Une erreur dit sur quelle note on est tombé, pour apprendre en se trompant. */
 export function FretView({
@@ -52,7 +54,7 @@ export function FretView({
           notation={notation}
           leftHanded={leftHanded}
           marks={marks}
-          onPick={state === 'idle' ? setPicked : undefined}
+          onPick={state === 'idle' ? (p) => { audio.pluck(p.string, p.fret); setPicked(p) } : undefined}
           label="Manche de guitare : touche une case"
         />
       </div>

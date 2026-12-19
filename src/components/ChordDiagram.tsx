@@ -43,7 +43,7 @@ export function ChordDiagram({
     .join(', ')}.`
 
   return (
-    <figure className={`mx-auto ${size === 'small' ? 'w-36' : 'w-56'}`}>
+    <figure className={`mx-auto ${size === 'small' ? 'w-full max-w-36' : 'w-56'}`}>
       <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={desc}>
         <rect x={LEFT} y={TOP} width={COL * 5} height={ROW * ROWS} fill="#fff" />
         {Array.from({ length: ROWS + 1 }, (_, r) => (

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Mascot } from '../Mascot'
 
-export { praise, tryAgain } from './feedback-texts'
 
 /** Retour après une réponse : jamais un simple « faux », toujours une explication. */
 export function Feedback({

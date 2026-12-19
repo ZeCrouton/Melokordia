@@ -4,7 +4,8 @@ import type { ChoiceExercise } from '../../content/types'
 import { shuffled } from '../../engine/shuffle'
 import type { Notation } from '../../storage/schema'
 import { Picture } from '../Picture'
-import { Feedback, praise, tryAgain } from './Feedback'
+import { Feedback } from './Feedback'
+import { praise, tryAgain } from './feedback-texts'
 
 export function ChoiceView({
   ex,

@@ -3,7 +3,8 @@ import { withNotes } from '../../content/notes'
 import type { MatchExercise } from '../../content/types'
 import { shuffled } from '../../engine/shuffle'
 import type { Notation } from '../../storage/schema'
-import { Feedback, praise, tryAgain } from './Feedback'
+import { Feedback } from './Feedback'
+import { praise, tryAgain } from './feedback-texts'
 
 const COLORS = ['var(--color-u1)', 'var(--color-u2)', 'var(--color-u3)', 'var(--color-u4)', 'var(--color-u5)', 'var(--color-u6)']
 

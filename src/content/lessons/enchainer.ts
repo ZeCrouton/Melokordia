@@ -79,7 +79,7 @@ export const ENCHAINER: Lesson[] = [
           '{c:Em}, {c:C}, {c:G}, {c:D} : quatre accords que tu connais déjà, et qu’on retrouve dans beaucoup de chansons. Ils vont bien ensemble parce qu’ils sont construits avec les mêmes notes : on dit qu’ils sont dans la même tonalité, ici celle de {c:G}.',
           'On joue un accord par mesure, puis on recommence au début.',
         ],
-        { kind: 'chords', chords: ['Em', 'C', 'G', 'D'] },
+        { kind: 'grille', chords: ['Em', 'C', 'G', 'D'], pattern: TEMPS },
       ),
       info('Du plus facile au plus rapide', [
         'Commence avec un coup vers le bas sur chaque temps, un accord par mesure.',
@@ -133,7 +133,7 @@ export const ENCHAINER: Lesson[] = [
           'Voici une grille folk simple de huit mesures : {c:G}, {c:G}, {c:C}, {c:C}, {c:G}, {c:D}, {c:G}, {c:G}. Chaque accord dure une mesure.',
           'Cette grille accompagne beaucoup de chansons traditionnelles. {c:G}, {c:C} et {c:D} vont bien ensemble parce qu’ils sont construits avec les mêmes notes (on dit qu’ils sont dans la même tonalité). Tu peux fredonner une mélodie que tu connais par-dessus.',
         ],
-        { kind: 'chords', chords: ['G', 'C', 'D'] },
+        { kind: 'grille', chords: ['G', 'G', 'C', 'C', 'G', 'D', 'G', 'G'], pattern: TEMPS },
       ),
       info('Comment t’y prendre', [
         'Joue d’abord la grille très lentement, avec un coup vers le bas par temps. Tu changes d’accord sur le temps 4.',
@@ -156,7 +156,7 @@ export const ENCHAINER: Lesson[] = [
           'Joue les 8 mesures : {c:G}, {c:G}, {c:C}, {c:C}, {c:G}, {c:D}, {c:G}, {c:G}. Un coup vers le bas par temps.',
           'Si tu te trompes, ne t’arrête pas : reprends au temps 1 de la mesure suivante.',
         ],
-        { kind: 'chords', chords: ['G', 'C', 'D'] },
+        { kind: 'grille', chords: ['G', 'G', 'C', 'C', 'G', 'D', 'G', 'G'], pattern: TEMPS },
         120,
       ),
       practice(

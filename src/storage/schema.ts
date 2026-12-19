@@ -1,4 +1,4 @@
-export const SCHEMA_VERSION = 2
+export const SCHEMA_VERSION = 3
 
 export type Notation = 'fr' | 'en'
 export const GOALS = [5, 10, 15, 20] as const
@@ -9,7 +9,15 @@ export interface Settings {
   leftHanded: boolean
   dailyGoalMin: DailyGoal
   reduceMotion: boolean
+  /** Volume des sons, de 0 à 1. */
+  soundVolume: number
+  soundMuted: boolean
+  /** Tempo du métronome et des rythmiques, en battements par minute. */
+  bpm: number
 }
+
+export const BPM_MIN = 40
+export const BPM_MAX = 160
 
 export interface Session {
   /** Jour local au format AAAA-MM-JJ */
@@ -44,7 +52,7 @@ export function defaultData(): SaveData {
   return {
     app: 'melokordia',
     schemaVersion: SCHEMA_VERSION,
-    settings: { notation: 'fr', leftHanded: false, dailyGoalMin: 10, reduceMotion: false },
+    settings: { notation: 'fr', leftHanded: false, dailyGoalMin: 10, reduceMotion: false, soundVolume: 0.8, soundMuted: false, bpm: 70 },
     profile: { xp: 0, lastLessonId: null, completedLessons: [], lessonStats: {} },
     sessions: [],
   }
@@ -80,6 +88,9 @@ export function sanitize(raw: unknown): SaveData {
       leftHanded: s.leftHanded === true,
       dailyGoalMin: GOALS.find((g) => g === s.dailyGoalMin) ?? base.settings.dailyGoalMin,
       reduceMotion: s.reduceMotion === true,
+      soundVolume: typeof s.soundVolume === 'number' && s.soundVolume >= 0 && s.soundVolume <= 1 ? s.soundVolume : base.settings.soundVolume,
+      soundMuted: s.soundMuted === true,
+      bpm: typeof s.bpm === 'number' && s.bpm >= BPM_MIN && s.bpm <= BPM_MAX ? Math.round(s.bpm) : base.settings.bpm,
     },
     profile: {
       xp: num(p.xp, 0),
