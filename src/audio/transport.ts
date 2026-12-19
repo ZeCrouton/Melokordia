@@ -15,11 +15,13 @@ export interface TransportConfig {
   chords?: ChordId[]
   /** S'arrête seul après ce nombre de mesures. Sans lui, joue jusqu'à l'arrêt. */
   bars?: number
+  /** Une mesure de métronome seul avant de commencer, le temps de se placer. */
+  countIn?: boolean
 }
 
 export interface TransportState {
   playing: string | null
-  /** Case de la mesure en cours (0 à 7) et rang de l'accord joué. */
+  /** Case de la mesure en cours (0 à 7) et rang de l'accord joué (-1 pendant la mesure d'attente). */
   slot: number
   chord: number
 }
@@ -51,20 +53,20 @@ class Transport {
     this.stop()
     if (!audio.ensure()) return
     const chords = cfg.chords?.length ? cfg.chords : (['Em'] as ChordId[])
-    this.set({ playing: cfg.id, slot: -1, chord: 0 })
+    this.set({ playing: cfg.id, slot: -1, chord: cfg.countIn ? -1 : 0 })
     const scheduler = new Scheduler({
       now: () => audio.now(),
       bpm: cfg.bpm,
       onStep: (step, time) => {
-        const bar = Math.floor(step / STEPS_PER_BAR)
+        const bar = Math.floor(step / STEPS_PER_BAR) - (cfg.countIn ? 1 : 0)
         if (cfg.bars !== undefined && bar >= cfg.bars) {
           this.visual.push(window.setTimeout(() => this.stop(), Math.max(0, (time - audio.now()) * 1000)))
           scheduler.stop()
           return
         }
         const slot = step % STEPS_PER_BAR
-        const chordIdx = bar % chords.length
-        const stroke = cfg.pattern?.[slot]
+        const chordIdx = bar < 0 ? -1 : bar % chords.length
+        const stroke = bar < 0 ? undefined : cfg.pattern?.[slot]
         if (stroke === 'D' || stroke === 'U') audio.strum(chords[chordIdx], stroke, time)
         if (cfg.metronome && slot % 2 === 0) audio.click(slot === 0, time)
         // L'affichage suit le son : on le met à jour à l'heure exacte du pas, pas au moment où il a été programmé.

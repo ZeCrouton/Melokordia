@@ -1,0 +1,67 @@
+import { describe, expect, it } from 'vitest'
+import { CHORDS } from '../content/chords'
+import { LESSONS } from '../content/lessons'
+import { withNotes } from '../content/notes'
+import { defaultData } from '../storage/schema'
+import { applyPracticeResult } from './progress'
+import { buildSeries, changeTip, FAMILIES, knownChords, pickPair, seriesPool } from './series'
+
+const ALL = LESSONS.map((l) => l.id)
+const upTo = (id: string) => ALL.slice(0, ALL.indexOf(id) + 1)
+const quiz = FAMILIES.filter((f) => f.size > 0)
+
+describe('séries : mêmes garde-fous que les leçons', () => {
+  it.each(['fr', 'en'] as const)('a des questions complètes et sobres (%s)', (notation) => {
+    const t = (s: string) => withNotes(s, notation)
+    for (const f of quiz)
+      for (const e of seriesPool(f.id, ALL)) {
+        expect(t(JSON.stringify(e))).not.toMatch(/\{[sc][:\d]|undefined|!|\b(bravo|oups|super|génial|relis|leçon|étape)\b/i)
+        expect(t(e.explain).length, e.prompt).toBeGreaterThanOrEqual(45)
+        expect(e.hint, e.prompt).toBeTruthy()
+        if (e.type === 'choice') {
+          expect(new Set(e.options.map((o) => t(o.text))).size).toBe(4)
+          e.options.forEach((o, i) => i !== e.answer && expect(o.why).toBeTruthy())
+        }
+        if (e.type === 'fret') for (const p of e.targets) expect(p.fret).toBeLessThanOrEqual(e.frets)
+        // La main descend sur les temps et remonte sur les « et ».
+        if (e.type === 'strum') e.pattern.forEach((s, i) => expect(['-', i % 2 ? 'U' : 'D']).toContain(s))
+      }
+  })
+  it('repère les doigts communs à deux accords', () => {
+    expect(changeTip(['Em', 'E'])).toMatch(/^Le majeur et l’annulaire gardent/)
+    expect(changeTip(['Em', 'Am'])).toMatch(/^Aucun doigt/)
+    for (const a of CHORDS) for (const b of CHORDS) expect(changeTip([a.id, b.id])).not.toMatch(/undefined|!/)
+  })
+})
+
+describe('séries : contenu selon les leçons terminées', () => {
+  it('a de quoi s’entraîner dès l’ouverture, et des séries pleines à la fin du parcours', () => {
+    for (const f of FAMILIES) {
+      expect(ALL).toContain(f.opensWith)
+      if (f.size) expect(buildSeries(f, upTo(f.opensWith)).length, f.id).toBeGreaterThanOrEqual(4)
+      else expect(knownChords(upTo(f.opensWith)).length).toBeGreaterThan(1)
+      expect(buildSeries(f, ALL)).toHaveLength(f.size)
+    }
+  })
+  it('n’interroge pas sur un accord ni un accordage pas encore vus', () => {
+    expect(knownChords(upTo('accords-premiers'))).toEqual(['Em', 'Am'])
+    expect(JSON.stringify(seriesPool('accords', upTo('accords-premiers')))).not.toMatch(/"(C|G|D|E|A|Dm)"|\{c:(C|G|D|E|A|Dm)\}/)
+    expect(JSON.stringify(seriesPool('placement', upTo('decouvrir-manche')))).not.toMatch(/accordes|\{c:/)
+  })
+  it('propose une autre paire d’accords quand il y en a une', () => {
+    for (let i = 0; i < 30; i++) expect(pickPair(['Em', 'Am', 'C'], ['Em', 'Am'])).toContain('C')
+    expect(pickPair(['Em', 'Am'], ['Em', 'Am'])).toEqual(['Em', 'Am'])
+  })
+})
+
+describe('enregistrement d’une série', () => {
+  it('compte les minutes et les accords, sans XP ni leçon validée', () => {
+    const before = defaultData()
+    const first = applyPracticeResult(before, 4, '2026-12-19', ['Em', 'Em']).data
+    expect(first.sessions).toEqual([{ date: '2026-12-19', minutes: 4, xp: 0 }])
+    expect(first.profile).toEqual({ ...before.profile, chordDays: { Em: ['2026-12-19'] }, badges: ['premier-accord'] })
+    const second = applyPracticeResult(first, 2, '2026-12-20', ['Em'])
+    expect(second.badges.map((b) => b.id)).toEqual(['accord-maitrise'])
+    expect(second.data.profile.badges).toEqual(['premier-accord', 'accord-maitrise'])
+  })
+})

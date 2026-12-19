@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ExerciseView } from '../../components/exercises/ExerciseView'
-import { CloseIcon, StarIcon } from '../../components/icons'
+import { StarIcon } from '../../components/icons'
 import { Mascot } from '../../components/Mascot'
+import { NewBadges, PlayerBar } from '../../components/player'
 import { Picture } from '../../components/Picture'
 import { PracticeStep } from '../../components/exercises/PracticeStep'
 import type { ChordId } from '../../content/chords'
@@ -89,19 +90,7 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
         {!summary.firstCompletion && (
           <p className="font-semibold text-mute">Leçon déjà validée : l’XP n’est attribué qu’à la première réussite.</p>
         )}
-        {summary.badges.length > 0 && (
-          <section className="sticker w-full bg-mint p-4 text-left" aria-label="Badges obtenus">
-            <h2 className="font-display text-2xl">{summary.badges.length > 1 ? 'Nouveaux badges' : 'Nouveau badge'}</h2>
-            <ul className="mt-2 flex flex-col gap-2">
-              {summary.badges.map((b) => (
-                <li key={b.id}>
-                  <p className="font-display text-xl font-semibold">{b.title}</p>
-                  <p className="font-semibold">{b.how}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        <NewBadges badges={summary.badges} />
         {summary.levelUp && (
           <p className="sticker w-full bg-bubble p-3 font-display text-2xl font-semibold">Niveau {summary.levelUp} atteint</p>
         )}
@@ -121,24 +110,7 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center gap-3">
-        <Link to="/parcours" className="btn-soft size-12 shrink-0 !min-h-12 !p-0" aria-label="Quitter la leçon">
-          <CloseIcon />
-        </Link>
-        <div
-          className="h-6 flex-1 overflow-hidden rounded-full border-[3px] border-ink bg-paper"
-          role="progressbar"
-          aria-label="Avancement de la leçon"
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={idx}
-        >
-          <div className="h-full bg-mint" style={{ width: `${(idx / total) * 100}%`, borderRight: idx > 0 ? '3px solid var(--color-ink)' : undefined }} />
-        </div>
-        <p className="w-14 text-right font-display text-lg font-semibold" aria-live="polite">
-          {idx + 1}/{total}
-        </p>
-      </div>
+      <PlayerBar to="/parcours" quit="Quitter la leçon" label="Avancement de la leçon" idx={idx} total={total} />
 
       {step.kind === 'practice' ? (
         <PracticeStep

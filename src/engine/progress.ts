@@ -22,6 +22,26 @@ export interface LessonOutcome {
   badges: Badge[]
 }
 
+/** Ajoute le jour à chaque accord placé sans erreur. */
+function withChordDays(data: SaveData, chordsOk: ChordId[], today: string) {
+  const chordDays = { ...data.profile.chordDays }
+  for (const c of chordsOk) if (!chordDays[c]?.includes(today)) chordDays[c] = [...(chordDays[c] ?? []), today]
+  return chordDays
+}
+
+/** Enregistre les badges mérités avec ces nouvelles données. */
+function awardBadges(next: SaveData, today: string): { data: SaveData; badges: Badge[] } {
+  const badges = newBadges(next, today)
+  return { badges, data: { ...next, profile: { ...next.profile, badges: [...next.profile.badges, ...badges.map((b) => b.id)] } } }
+}
+
+/** Enregistre un entraînement libre : le temps et les accords réussis comptent, sans XP, pour qu'on ne puisse pas en gagner en boucle. */
+export const applyPracticeResult = (data: SaveData, minutes: number, today: string, chordsOk: ChordId[] = []) =>
+  awardBadges(
+    { ...data, profile: { ...data.profile, chordDays: withChordDays(data, chordsOk, today) }, sessions: [...data.sessions, { date: today, minutes, xp: 0 }] },
+    today,
+  )
+
 /**
  * Enregistre la fin d'une leçon. L'XP n'est gagné qu'à la première réussite :
  * refaire une leçon sert à s'entraîner, pas à gonfler son niveau.
@@ -39,15 +59,13 @@ export function applyLessonResult(
   const firstCompletion = !data.profile.completedLessons.includes(lessonId)
   const xpGained = firstCompletion ? earned : 0
   const prev = data.profile.lessonStats[lessonId]
-  const chordDays = { ...data.profile.chordDays }
-  for (const c of chordsOk) if (!chordDays[c]?.includes(today)) chordDays[c] = [...(chordDays[c] ?? []), today]
   const next: SaveData = {
       ...data,
       profile: {
         ...data.profile,
         xp: data.profile.xp + xpGained,
         lastLessonId: lessonId,
-        chordDays,
+        chordDays: withChordDays(data, chordsOk, today),
         completedLessons: firstCompletion ? [...data.profile.completedLessons, lessonId] : data.profile.completedLessons,
         lessonStats: {
           ...data.profile.lessonStats,
@@ -56,7 +74,5 @@ export function applyLessonResult(
       },
       sessions: [...data.sessions, { date: today, minutes, xp: xpGained }],
   }
-  const badges = newBadges(next, today)
-  next.profile = { ...next.profile, badges: [...next.profile.badges, ...badges.map((b) => b.id)] }
-  return { firstCompletion, xpGained, score, badges, data: next }
+  return { firstCompletion, xpGained, score, ...awardBadges(next, today) }
 }

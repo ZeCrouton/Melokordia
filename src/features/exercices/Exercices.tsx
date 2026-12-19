@@ -2,16 +2,12 @@ import { Link } from 'react-router-dom'
 import { useBpm, useTransport } from '../../audio/hooks'
 import { transport } from '../../audio/transport'
 import { ListenButton, MutedNotice, TempoControl } from '../../components/audio/controls'
+import { LockIcon, PlayIcon } from '../../components/icons'
 import { PageHead } from '../../components/PageHead'
-
-const FAMILIES: [string, string, string][] = [
-  ['Reconnaissance visuelle', 'Retrouver une corde, une frette, un accord ou un doigt.', 'var(--color-u1)'],
-  ['Placement des doigts', 'Poser un doigt au bon endroit sur le manche virtuel.', 'var(--color-u2)'],
-  ['Mémorisation des accords', 'Reconstituer un diagramme à partir du nom, et l’inverse.', 'var(--color-u3)'],
-  ['Rythmes', 'Reproduire une suite de flèches vers le bas et vers le haut.', 'var(--color-u4)'],
-  ['Changements d’accords', 'Passer d’un accord à l’autre dans un temps qui diminue.', 'var(--color-u5)'],
-  ['Jeux de mémoire', 'Notes des cordes, séquences rythmiques, erreurs à repérer.', 'var(--color-u6)'],
-]
+import { lessonById } from '../../content/lessons'
+import { withNotes } from '../../content/notes'
+import { FAMILIES } from '../../engine/series'
+import { useAppState } from '../../state/AppState'
 
 /** Métronome libre : le premier temps de chaque mesure est plus aigu, les quatre points suivent le battement. */
 function Metronome() {
@@ -44,24 +40,41 @@ function Metronome() {
 }
 
 export function Exercices() {
+  const { data } = useAppState()
   return (
     <div className="flex flex-col gap-8">
-      <PageHead title="Exercices" say="Les exercices se font pour l’instant dans les leçons. Des séries d’entraînement libres arriveront ici." />
-      <Link to="/explorer" className="btn-pop w-full">
+      <PageHead title="Exercices" say="Des séries courtes pour revoir ce que tu as appris. Les questions portent seulement sur les leçons que tu as terminées." />
+      <ul className="flex flex-col gap-4">
+        {FAMILIES.map((f) => {
+          const open = data.profile.completedLessons.includes(f.opensWith)
+          const inner = (
+            <>
+              <span className="w-3 shrink-0 rounded-full border-[3px] border-ink" style={{ background: f.color }} aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <h2 className="text-xl">{f.title}</h2>
+                <p className="mt-1 font-semibold text-mute">{f.text}</p>
+                {!open && <p className="mt-2 font-bold">Termine la leçon « {withNotes(lessonById(f.opensWith)?.title ?? '', data.settings.notation)} » pour l’ouvrir.</p>}
+              </div>
+              <span className="self-center">{open ? <PlayIcon /> : <LockIcon />}</span>
+            </>
+          )
+          return (
+            <li key={f.id}>
+              {open ? (
+                <Link to={`/serie/${f.id}`} className="card-link">
+                  <div className="sticker flex items-stretch gap-4 p-4">{inner}</div>
+                </Link>
+              ) : (
+                <div className="flex items-stretch gap-4 rounded-[22px] border-[3px] border-dashed border-ink/40 p-4">{inner}</div>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      <Metronome />
+      <Link to="/explorer" className="btn-soft w-full">
         Explorer le manche et les accords
       </Link>
-      <Metronome />
-      <ul className="flex flex-col gap-4">
-        {FAMILIES.map(([title, text, color]) => (
-          <li key={title} className="sticker flex items-stretch gap-4 p-4">
-            <span className="w-3 shrink-0 rounded-full border-[3px] border-ink" style={{ background: color }} aria-hidden="true" />
-            <div>
-              <h2 className="text-xl">{title}</h2>
-              <p className="mt-1 font-semibold text-mute">{text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
     </div>
   )
 }

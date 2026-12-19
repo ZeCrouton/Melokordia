@@ -8,13 +8,13 @@ import { StrumPattern } from '../StrumPattern'
 import { ListenButton, MutedNotice, TempoControl } from './controls'
 
 /** Une rythmique qu'on peut écouter : la case jouée s'allume au rythme du son. */
-export function StrumPlayer({ id, pattern, chord = 'Em', label = 'Rythmique', showTempo = true }: { id: string; pattern: Strum[]; chord?: ChordId; label?: string; showTempo?: boolean }) {
+export function StrumPlayer({ id, pattern, chord = 'Em', label = 'Rythmique', showTempo = true, showPattern = true }: { id: string; pattern: Strum[]; chord?: ChordId; label?: string; showTempo?: boolean; showPattern?: boolean }) {
   const { getBpm } = useBpm()
   const t = useTransport()
   const playing = t.playing === id
   return (
     <div className="flex flex-col gap-3">
-      <StrumPattern pattern={pattern} label={label} active={playing ? t.slot : undefined} />
+      {showPattern && <StrumPattern pattern={pattern} label={label} active={playing ? t.slot : undefined} />}
       <ListenButton
         label="Écouter la rythmique"
         playing={playing}

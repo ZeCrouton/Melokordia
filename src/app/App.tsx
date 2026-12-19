@@ -7,6 +7,7 @@ import { AppStateProvider } from '../state/AppState'
 import { Dashboard } from '../features/dashboard/Dashboard'
 import { Explorer } from '../features/explorer/Explorer'
 import { Exercices } from '../features/exercices/Exercices'
+import { Serie } from '../features/exercices/Serie'
 import { Parcours } from '../features/parcours/Parcours'
 import { Progres } from '../features/progres/Progres'
 import { Reglages } from '../features/reglages/Reglages'
@@ -29,6 +30,7 @@ export default function App() {
         <UpdateBanner />
         <Routes>
           <Route path="lecon/:id" element={<Lecon />} />
+          <Route path="serie/:famille" element={<Serie />} />
           <Route element={<Layout />}>
             <Route index element={<Dashboard />} />
             <Route path="parcours" element={<Parcours />} />

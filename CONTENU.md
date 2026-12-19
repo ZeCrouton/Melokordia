@@ -17,6 +17,11 @@ Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engi
 - Pas d'exercice à réponse arbitraire (remettre dans l'ordre des numéros, etc.).
 - Chaque exercice : une explication d'au moins une phrase construite, un indice, et une raison pour chaque mauvaise réponse.
 
+## Séries d'entraînement (`src/engine/series.ts`)
+- Une question ne porte que sur ce que les leçons terminées ont enseigné ; toute question générée passe par `series.test.ts`.
+- Elle se comprend seule : pas de renvoi à une leçon, une étape ou un schéma qui n'est pas à l'écran.
+- Pas d'XP : le temps compte, ainsi que les accords placés sans erreur au premier passage.
+
 ## Exactitude
 - Accords : la note la plus grave est la fondamentale, et seules les notes de l'accord sont jouées (testé).
 - Les notes sont écrites avec `{s1}`…`{s6}` et `{c:Em}` pour respecter la notation choisie (Do/C).
