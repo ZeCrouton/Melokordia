@@ -50,12 +50,22 @@ function Screens() {
   )
 }
 
+/** Chaque écran s'ouvre en haut : sans cela, il hérite de la position de défilement de la liste d'où l'on vient. */
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
 export default function App() {
   return (
     <AppStateProvider>
       <HashRouter>
         <AudioSync />
         <Offline />
+        <ScrollToTop />
         <Screens />
       </HashRouter>
     </AppStateProvider>
