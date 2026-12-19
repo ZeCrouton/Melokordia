@@ -5,6 +5,7 @@ import { MatchView } from './MatchView'
 import { ChordPlaceView } from './ChordPlaceView'
 import { FretView } from './FretView'
 import { OrderView } from './OrderView'
+import { StrumView } from './StrumView'
 
 /** Affiche n'importe quel exercice. `onContinue` reçoit le nombre d'erreurs avant la bonne réponse. */
 export function ExerciseView({
@@ -24,7 +25,7 @@ export function ExerciseView({
   const hand = { ...common, leftHanded }
   switch (exercise.type) {
     case 'choice':
-      return <ChoiceView ex={exercise} {...common} />
+      return <ChoiceView ex={exercise} {...hand} />
     case 'match':
       return <MatchView ex={exercise} {...common} />
     case 'order':
@@ -33,5 +34,7 @@ export function ExerciseView({
       return <FretView ex={exercise} {...hand} />
     case 'chord':
       return <ChordPlaceView ex={exercise} {...hand} />
+    case 'strum':
+      return <StrumView ex={exercise} {...common} />
   }
 }

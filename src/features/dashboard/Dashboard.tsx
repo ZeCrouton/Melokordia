@@ -4,7 +4,7 @@ import { CalendarIcon, FlameIcon, PlayIcon, StarIcon } from '../../components/ic
 import { MascotSays } from '../../components/Mascot'
 import { UniverseCard } from '../../components/UniverseCard'
 import { lessonById } from '../../content/lessons'
-import { FINGERS } from '../../content/notes'
+import { FINGERS, withNotes } from '../../content/notes'
 import { UNIVERSES } from '../../content/universes'
 import { nextLesson } from '../../engine/curriculum'
 import { levelInfo } from '../../engine/level'
@@ -82,7 +82,7 @@ export function Dashboard() {
           Continuer mon apprentissage
         </Link>
         {next ? (
-          <p className="-mt-2 font-semibold text-mute">Prochaine leçon : {next.title}</p>
+          <p className="-mt-2 font-semibold text-mute">Prochaine leçon : {withNotes(next.title, data.settings.notation)}</p>
         ) : (
           <p className="-mt-2 font-semibold text-mute">Tu as terminé toutes les leçons disponibles. D’autres arrivent bientôt !</p>
         )}
@@ -150,7 +150,7 @@ export function Dashboard() {
         <div className="sticker p-4" style={{ background: 'var(--color-bubble)' }}>
           <h2 className="text-xl">Dernière leçon</h2>
           <p className="mt-1 font-semibold">
-            {last ? last.title : 'Aucune pour l’instant. Lance ta première leçon !'}
+            {last ? withNotes(last.title, data.settings.notation) : 'Aucune pour l’instant. Lance ta première leçon !'}
           </p>
         </div>
         <div className="sticker p-4" style={{ background: 'var(--color-sky)' }}>

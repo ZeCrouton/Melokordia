@@ -1,9 +1,23 @@
 import type { Lesson } from '../types'
 import { ACCORDS } from './accords'
+import { ACCORDS_SUITE } from './accords-suite'
 import { DECOUVRIR } from './decouvrir'
+import { ENCHAINER } from './enchainer'
+import { ACCORDAGE, MAINS } from './mains'
+import { PROGRESSER } from './progresser'
+import { RYTHME } from './rythme'
 
 /** Toutes les leçons, dans l'ordre du parcours : un univers après l'autre. C'est cet ordre qui décide du déblocage. */
-export const LESSONS: Lesson[] = [...DECOUVRIR, ...ACCORDS]
+export const LESSONS: Lesson[] = [
+  ...DECOUVRIR,
+  ...ACCORDAGE,
+  ...MAINS,
+  ...ACCORDS,
+  ...ACCORDS_SUITE,
+  ...RYTHME,
+  ...ENCHAINER,
+  ...PROGRESSER,
+]
 
 export const lessonById = (id: string | undefined): Lesson | undefined => LESSONS.find((l) => l.id === id)
 export const lessonIdsOf = (universeId: string): string[] =>

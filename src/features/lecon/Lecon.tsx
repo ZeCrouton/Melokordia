@@ -1,34 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ExerciseView } from '../../components/exercises/ExerciseView'
-import { ChordDiagram } from '../../components/ChordDiagram'
-import { Fretboard } from '../../components/Fretboard'
-import { GuitarParts } from '../../components/GuitarParts'
 import { CloseIcon, StarIcon } from '../../components/icons'
 import { Mascot } from '../../components/Mascot'
-import { StringsDiagram } from '../../components/StringsDiagram'
+import { Picture } from '../../components/Picture'
+import { PracticeStep } from '../../components/exercises/PracticeStep'
+import type { Lesson } from '../../content/types'
 import { withNotes } from '../../content/notes'
 import { lessonById } from '../../content/lessons'
-import type { Illustration, Lesson } from '../../content/types'
 import { isUnlocked, nextLesson } from '../../engine/curriculum'
 import { levelInfo } from '../../engine/level'
 import { applyLessonResult } from '../../engine/progress'
 import { dayKey } from '../../engine/stats'
 import { useAppState } from '../../state/AppState'
-import type { Notation } from '../../storage/schema'
-
-function Picture({ it, notation, leftHanded }: { it: Illustration; notation: Notation; leftHanded: boolean }) {
-  switch (it.kind) {
-    case 'parts':
-      return <GuitarParts highlight={it.highlight} />
-    case 'strings':
-      return <StringsDiagram notation={notation} highlight={it.highlight} leftHanded={leftHanded} />
-    case 'chord':
-      return <ChordDiagram id={it.chord} notation={notation} leftHanded={leftHanded} />
-    case 'fretboard':
-      return <Fretboard frets={it.frets} notation={notation} leftHanded={leftHanded} marks={it.marks} showNames={it.names} label="Schéma du manche" />
-  }
-}
 
 interface Summary {
   xpGained: number
@@ -139,7 +123,21 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
         </p>
       </div>
 
-      {step.kind === 'info' ? (
+      {step.kind === 'practice' ? (
+        <PracticeStep
+          key={idx}
+          title={step.title}
+          body={step.body}
+          illustration={step.illustration}
+          seconds={step.seconds}
+          notation={notation}
+          leftHanded={data.settings.leftHanded}
+          headingRef={(el) => {
+            heading.current = el
+          }}
+          onDone={() => advance(fails)}
+        />
+      ) : step.kind === 'info' ? (
         <section className="sticker flex flex-col gap-4 p-5">
           <h1 ref={(el) => { heading.current = el }} tabIndex={-1} className="text-3xl outline-none">
             {t(step.title)}

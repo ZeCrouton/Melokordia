@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { CheckIcon, LockIcon, PlayIcon } from '../../components/icons'
 import { PageHead } from '../../components/PageHead'
+import { withNotes } from '../../content/notes'
 import { UniverseCard } from '../../components/UniverseCard'
 import { lessonById } from '../../content/lessons'
 import { UNIVERSES } from '../../content/universes'
@@ -30,7 +31,7 @@ export function Parcours() {
                       <li key={id} className="flex items-center gap-3 rounded-2xl border-[3px] border-dashed border-ink/40 p-3 text-mute">
                         <LockIcon />
                         <div>
-                          <p className="font-display text-lg font-semibold">{lesson.title}</p>
+                          <p className="font-display text-lg font-semibold">{withNotes(lesson.title, data.settings.notation)}</p>
                           <p className="text-sm font-semibold">Termine la leçon précédente pour l’ouvrir.</p>
                         </div>
                       </li>
@@ -40,7 +41,7 @@ export function Parcours() {
                       <Link to={`/lecon/${id}`} className={`${finished ? 'btn-soft' : 'btn-pop'} w-full justify-start gap-3 px-4 text-left`}>
                         {finished ? <CheckIcon /> : <PlayIcon />}
                         <span className="min-w-0 flex-1">
-                          <span className="block text-lg leading-tight">{lesson.title}</span>
+                          <span className="block text-lg leading-tight">{withNotes(lesson.title, data.settings.notation)}</span>
                           <span className="block text-sm font-semibold">
                             {finished ? `Terminée, meilleur score ${Math.round((stat?.bestScore ?? 0) * 100)} %. Refaire` : `${lesson.minutes} min`}
                           </span>

@@ -3,16 +3,19 @@ import { withNotes } from '../../content/notes'
 import type { ChoiceExercise } from '../../content/types'
 import { shuffled } from '../../engine/shuffle'
 import type { Notation } from '../../storage/schema'
+import { Picture } from '../Picture'
 import { Feedback, praise, tryAgain } from './Feedback'
 
 export function ChoiceView({
   ex,
   notation,
+  leftHanded,
   step,
   onContinue,
 }: {
   ex: ChoiceExercise
   notation: Notation
+  leftHanded: boolean
   step: number
   onContinue: (fails: number) => void
 }) {
@@ -36,6 +39,11 @@ export function ChoiceView({
   return (
     <div>
       <h2 className="text-3xl">{t(ex.prompt)}</h2>
+      {ex.illustration && (
+        <div className="mt-4">
+          <Picture it={ex.illustration} notation={notation} leftHanded={leftHanded} />
+        </div>
+      )}
       <div role="radiogroup" aria-label={t(ex.prompt)} className="mt-5 flex flex-col gap-3">
         {options.map((o) => {
           const isWrong = wrong.includes(o.i)

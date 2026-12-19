@@ -64,7 +64,7 @@ export const UNIVERSES: Universe[] = [
     color: 'var(--color-u6)',
     order: 6,
     title: 'Progresser',
-    summary: 'Accords barrés, arpèges, nouvelles rythmiques.',
+    summary: 'Les arpèges, les accords barrés et deux nouveaux accords.',
     string: 1,
     lessonIds: lessonIdsOf('progresser'),
   },

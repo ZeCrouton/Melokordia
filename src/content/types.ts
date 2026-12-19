@@ -4,11 +4,20 @@ import type { Pos } from '../engine/fretboard'
 /** Pièces de la guitare représentées sur le schéma. */
 export type GuitarPart = 'tete' | 'mecaniques' | 'manche' | 'frettes' | 'caisse' | 'rosace' | 'chevalet'
 
+/** Un coup de main droite : D = vers le bas, U = vers le haut, - = on ne gratte pas. */
+export type Strum = 'D' | 'U' | '-'
+
 export type Illustration =
   | { kind: 'parts'; highlight?: GuitarPart[] }
   | { kind: 'strings'; highlight?: 1 | 2 | 3 | 4 | 5 | 6 }
   | { kind: 'chord'; chord: ChordId }
-  | { kind: 'fretboard'; frets: number; marks: (Pos & { label?: string })[]; names?: boolean }
+  | { kind: 'fretboard'; frets: number; marks: (Pos & { label?: string; finger?: number })[]; names?: boolean }
+  /** Plusieurs accords côte à côte. */
+  | { kind: 'chords'; chords: ChordId[] }
+  /** Une mesure à 4 temps découpée en 8 : 1 et 2 et 3 et 4 et. */
+  | { kind: 'strum'; pattern: Strum[] }
+  /** La main gauche avec le numéro de chaque doigt. */
+  | { kind: 'hand' }
 
 /**
  * Dans tous les textes, {s1} à {s6} sont remplacés par le nom de la note à vide
@@ -23,6 +32,8 @@ export interface ChoiceExercise {
   answer: number
   explain: string
   hint?: string
+  /** Schéma affiché au-dessus des réponses. */
+  illustration?: Illustration
 }
 
 export interface MatchExercise {
@@ -63,11 +74,22 @@ export interface ChordExercise {
   hint?: string
 }
 
-export type Exercise = ChoiceExercise | MatchExercise | OrderExercise | FretExercise | ChordExercise
+/** Reproduire une rythmique de 8 coups : l'élève choisit bas, haut ou pause pour chaque case. */
+export interface StrumExercise {
+  type: 'strum'
+  prompt: string
+  pattern: Strum[]
+  explain: string
+  hint?: string
+}
+
+export type Exercise = ChoiceExercise | MatchExercise | OrderExercise | FretExercise | ChordExercise | StrumExercise
 
 export type Step =
   | { kind: 'info'; title: string; body: string[]; illustration?: Illustration }
   | { kind: 'exercise'; exercise: Exercise }
+  /** « À toi de jouer » : l'élève le fait sur sa vraie guitare, puis dit qu'il a essayé. Pas de note, pas d'erreur. */
+  | { kind: 'practice'; title: string; body: string[]; illustration?: Illustration; seconds?: number }
 
 export interface Lesson {
   id: string

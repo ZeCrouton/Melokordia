@@ -50,12 +50,33 @@ describe('contenu des leçons', () => {
             }
           }
           if (e.type === 'chord') expect(CHORDS.some((c) => c.id === e.chord)).toBe(true)
+          if (e.type === 'strum') expect(e.pattern).toHaveLength(8)
         }
     }
   })
+  it('a des étapes pratiques et des schémas valides', () => {
+    for (const l of LESSONS)
+      for (const s of l.steps) {
+        const ill = s.kind === 'exercise' ? (s.exercise.type === 'choice' ? s.exercise.illustration : undefined) : s.illustration
+        if (s.kind === 'practice') {
+          expect(s.body.length, l.id).toBeGreaterThan(0)
+          if (s.seconds !== undefined) expect(s.seconds).toBeGreaterThan(0)
+        }
+        if (ill?.kind === 'chords') for (const c of ill.chords) expect(CHORDS.some((x) => x.id === c), `${l.id} : ${c}`).toBe(true)
+        if (ill?.kind === 'strum') expect(ill.pattern).toHaveLength(8)
+      }
+  })
+  it('garde des leçons de 3 à 8 minutes, avec au moins une pratique dans l’univers des accords', () => {
+    for (const l of LESSONS) {
+      expect(l.minutes, l.id).toBeGreaterThanOrEqual(3)
+      expect(l.minutes, l.id).toBeLessThanOrEqual(8)
+    }
+    for (const id of lessonIdsOf('accords')) expect(LESSONS.find((l) => l.id === id)?.steps.some((s) => s.kind === 'practice'), id).toBe(true)
+  })
   it('relie les leçons à leur univers', () => {
-    expect(lessonIdsOf('decouvrir').length).toBe(3)
-    expect(lessonIdsOf('accords').length).toBe(1)
+    expect(lessonIdsOf('decouvrir').length).toBe(4)
+    expect(lessonIdsOf('accords').length).toBe(6)
+    for (const u of UNIVERSES.slice(1)) expect(lessonIdsOf(u.id).length, u.id).toBeGreaterThan(0)
     expect(UNIVERSES[0].lessonIds).toEqual(lessonIdsOf('decouvrir'))
   })
 })

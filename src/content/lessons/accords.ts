@@ -72,6 +72,16 @@ export const ACCORDS: Lesson[] = [
           hint: 'Trois doigts : un sur la case 1, deux sur la case 2.',
         },
       },
+      {
+        kind: 'practice',
+        title: 'Joue {c:Em} et {c:Am}',
+        body: [
+          'Pose {c:Em} et gratte les six cordes une par une : chaque note doit sonner net. Fais pareil avec {c:Am}, sans la corde 6.',
+          'Si une corde est étouffée, relève le doigt qui la touche.',
+        ],
+        illustration: { kind: 'chords', chords: ['Em', 'Am'] },
+        seconds: 60,
+      },
     ],
   },
 ]
