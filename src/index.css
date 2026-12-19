@@ -71,6 +71,11 @@ h3 {
   border-radius: 12px;
 }
 
+/* Les titres reçoivent le focus par programme (changement d'étape) : pas de cadre autour. */
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
 @layer components {
   /* Autocollant : contour épais et ombre dure */
   .sticker {

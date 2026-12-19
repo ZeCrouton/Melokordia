@@ -4,7 +4,7 @@ import { Fretboard } from '../../components/Fretboard'
 import type { Mark } from '../../components/Fretboard'
 import { PageHead } from '../../components/PageHead'
 import { Segmented } from '../../components/Segmented'
-import { CHORDS, chordName, chordSymbol } from '../../content/chords'
+import { CHORDS } from '../../content/chords'
 import { STRINGS, describePos, isNatural, noteName, pitchAt, positionsOf } from '../../engine/fretboard'
 import type { Pos } from '../../engine/fretboard'
 import { useAppState } from '../../state/AppState'
@@ -50,7 +50,6 @@ export function Explorer() {
           marks={marks}
           onPick={mode === 'touch' ? setTouched : undefined}
           label="Manche de guitare de 12 cases"
-          minFretWidth={46}
         />
         <p className="min-h-12 font-semibold" aria-live="polite">
           {mode === 'all'
@@ -67,8 +66,6 @@ export function Explorer() {
           {CHORDS.map((c) => (
             <li key={c.id} className="sticker flex flex-col items-center p-3">
               <ChordDiagram id={c.id} notation={notation} leftHanded={leftHanded} size="small" />
-              <p className="text-center text-sm font-semibold text-mute">{chordName(c, notation)}</p>
-              <span className="sr-only">{chordSymbol(c, notation)}</span>
             </li>
           ))}
         </ul>

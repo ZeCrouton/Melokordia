@@ -28,7 +28,7 @@ export function ChordDiagram({
 }) {
   const c = chordById(id)
   const W = LEFT * 2 + COL * 5
-  const H = TOP + ROW * ROWS + 14
+  const H = TOP + ROW * ROWS + 30
   const colX = (s: number) => {
     const i = 6 - s // corde 6 -> 0
     return leftHanded ? LEFT + (5 - i) * COL : LEFT + i * COL
@@ -55,6 +55,11 @@ export function ChordDiagram({
         {open.map((s) => (
           <circle key={s} cx={colX(s)} cy={TOP - 19} r="7.500" fill="none" stroke={INK} strokeWidth="3.400" />
         ))}
+        {[6, 5, 4, 3, 2, 1].map((s) => (
+          <text key={s} x={colX(s)} y={TOP + ROW * ROWS + 22} textAnchor="middle" fontFamily="'Fredoka Variable', sans-serif" fontWeight="600" fontSize="15" fill="#6a5fa3" aria-hidden="true">
+            {s}
+          </text>
+        ))}
         {fretted(c).map((p) => (
           <g key={p.string}>
             <circle cx={colX(p.string)} cy={TOP + (p.fret - 0.5) * ROW} r="13.500" fill={FINGERS[p.finger - 1].color} stroke={INK} strokeWidth="3" />
@@ -64,7 +69,10 @@ export function ChordDiagram({
           </g>
         ))}
       </svg>
-      <figcaption className="mt-1 text-center font-display text-2xl font-bold">{chordSymbol(c, notation)}</figcaption>
+      <figcaption className="mt-1 text-center">
+        <span className={`block font-display font-bold leading-tight ${size === 'small' ? 'text-lg' : 'text-2xl'}`}>{chordName(c, notation)}</span>
+        <span className="block text-sm font-semibold text-mute">{chordSymbol(c, notation)}</span>
+      </figcaption>
     </figure>
   )
 }

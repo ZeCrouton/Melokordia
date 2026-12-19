@@ -22,7 +22,7 @@ function Picture({ it, notation, leftHanded }: { it: Illustration; notation: Not
     case 'parts':
       return <GuitarParts highlight={it.highlight} />
     case 'strings':
-      return <StringsDiagram notation={notation} highlight={it.highlight} />
+      return <StringsDiagram notation={notation} highlight={it.highlight} leftHanded={leftHanded} />
     case 'chord':
       return <ChordDiagram id={it.chord} notation={notation} leftHanded={leftHanded} />
     case 'fretboard':

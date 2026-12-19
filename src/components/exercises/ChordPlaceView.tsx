@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { chordById, chordName, chordSymbol, fretted } from '../../content/chords'
+import { chordById, fretted } from '../../content/chords'
 import { withNotes } from '../../content/notes'
 import type { ChordExercise } from '../../content/types'
 import type { Pos } from '../../engine/fretboard'
 import { describePos, samePos } from '../../engine/fretboard'
 import type { Notation } from '../../storage/schema'
+import { ChordDiagram } from '../ChordDiagram'
 import { Fretboard } from '../Fretboard'
 import type { Mark } from '../Fretboard'
 import { Feedback, praise, tryAgain } from './Feedback'
@@ -30,6 +31,7 @@ export function ChordPlaceView({
   const [fails, setFails] = useState(0)
   const [state, setState] = useState<'idle' | 'wrong' | 'right'>('idle')
   const [report, setReport] = useState<string[]>([])
+  const [model, setModel] = useState(false)
 
   const toggle = (p: Pos) => {
     if (p.fret === 0) {
@@ -66,9 +68,19 @@ export function ChordPlaceView({
   return (
     <div>
       <h2 className="text-3xl">{t(ex.prompt)}</h2>
-      <p className="mt-2 font-semibold text-mute">
-        {chordName(chord, notation)} ({chordSymbol(chord, notation)}) : touche chaque case où va un doigt. Une case par corde.
-      </p>
+      <p className="mt-2 font-semibold text-mute">Touche chaque case où il faut poser un doigt. Une seule case par corde.</p>
+      {state === 'idle' && (
+        <div className="mt-3">
+          <button type="button" className="btn-soft !min-h-11 px-4 text-base" aria-expanded={model} onClick={() => setModel((m) => !m)}>
+            {model ? 'Cacher le schéma' : 'Voir le schéma de l’accord'}
+          </button>
+          {model && (
+            <div className="mt-3">
+              <ChordDiagram id={chord.id} notation={notation} leftHanded={leftHanded} size="small" />
+            </div>
+          )}
+        </div>
+      )}
       <div className="mt-5">
         <Fretboard
           frets={4}
