@@ -7,6 +7,7 @@ import type { Illustration } from '../../content/types'
 import { duration } from '../../engine/stats'
 import type { Notation } from '../../storage/schema'
 import { PlayIcon } from '../icons'
+import { Mascot } from '../Mascot'
 import { Picture } from '../Picture'
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
@@ -107,9 +108,9 @@ export function PracticeStep({
   ))
 
   return (
-    <section ref={card} className="sticker flex scroll-mt-3 flex-col gap-4 p-5">
+    <section ref={card} data-playing={playing || undefined} className="sticker flex scroll-mt-3 flex-col gap-4 p-5 tight:gap-2 tight:p-3">
       {!playing && <p className="w-fit rounded-full border-[3px] border-ink bg-mint px-3 py-1 font-display text-base font-semibold">{tag}</p>}
-      <h1 ref={headingRef} tabIndex={-1} className={`${playing ? 'text-2xl' : 'text-3xl'} outline-none`}>
+      <h1 ref={headingRef} tabIndex={-1} className={`${playing ? 'text-2xl tight:text-lg' : 'text-3xl'} outline-none`}>
         {t(title)}
       </h1>
       {illustration && <Picture it={illustration} notation={notation} leftHanded={leftHanded} compact={seconds !== undefined} />}
@@ -153,8 +154,12 @@ export function PracticeStep({
       {seconds !== undefined && left !== null ? (
         <div className="sticker sticky bottom-3 z-10 flex flex-col gap-3 bg-sun p-3">
           {left > 0 && (
-            <div className="flex items-center justify-between gap-4">
-              <p role="timer" className="pl-2 font-display text-4xl font-bold tabular-nums">
+            <div className="flex items-center justify-between gap-3">
+              {/* Immobile sans métronome : il suit seulement ce qui joue. */}
+              <span className="beat shrink-0" data-beat={t2.slot < 0 ? undefined : Math.floor(t2.slot / 2)}>
+                <Mascot size={42} decorative />
+              </span>
+              <p role="timer" className="font-display text-4xl font-bold tabular-nums">
                 {clock(left)}
               </p>
               <button ref={pauseButton} type="button" className="btn-soft flex-1" onClick={paused ? play : pause}>

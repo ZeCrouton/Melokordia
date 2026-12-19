@@ -23,8 +23,10 @@ export interface Mark extends Pos {
 const TONE_FILL: Record<MarkTone, string> = { plain: '#7b5cff', ok: '#35d07f', bad: '#ff5a5f', lit: '#ffd23f' }
 
 interface Props {
-  /** Nombre de cases visibles (sans compter la zone des cordes à vide). */
+  /** Dernière case visible. */
   frets: number
+  /** Première case visible. Au-delà de 1, ni les cordes à vide ni le haut du manche ne sont dessinés. */
+  first?: number
   notation: Notation
   leftHanded?: boolean
   marks?: Mark[]
@@ -41,23 +43,25 @@ interface Props {
  * Le manche vu de face, guitare debout : la tete en haut, la corde 6 (la plus grave) a gauche.
  * C'est la même vue que les diagrammes d'accords. Pour un gaucher, tout est reflété.
  */
-export function Fretboard({ frets, notation, leftHanded = false, marks = [], onPick, showNames = false, capo, label }: Props) {
+export function Fretboard({ frets, first = 1, notation, leftHanded = false, marks = [], onPick, showNames = false, capo, label }: Props) {
   const W = LEFT + 6 * COL + 8
-  const nutY = LABELS + OPEN
-  const endY = nutY + frets * ROW
+  const skip = first - 1
+  const rows = frets - skip
+  const nutY = LABELS + (skip ? 10 : OPEN)
+  const endY = nutY + rows * ROW
   const H = endY + 14
   const cx = (s: StringNo) => {
     const i = STRINGS.indexOf(s)
     return LEFT + COL / 2 + (leftHanded ? 5 - i : i) * COL
   }
-  const cy = (f: number) => (f === 0 ? LABELS + OPEN / 2 : nutY + (f - 0.5) * ROW)
-  const inlays = [3, 5, 7, 9, 12].filter((f) => f <= frets)
+  const cy = (f: number) => (f === 0 ? LABELS + OPEN / 2 : nutY + (f - skip - 0.5) * ROW)
+  const inlays = [3, 5, 7, 9, 12].filter((f) => f >= first && f <= frets)
   const mid = LEFT + 3 * COL
 
   return (
-    <div className="mx-auto w-full max-w-[330px]">
+    <div className="mx-auto w-full max-w-[330px] tight:max-w-56">
       <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role={onPick ? 'group' : 'img'} aria-label={label}>
-        <rect x={LEFT} y={nutY} width={6 * COL} height={frets * ROW} fill="#f3d9a4" />
+        <rect x={LEFT} y={nutY} width={6 * COL} height={rows * ROW} fill="#f3d9a4" />
         {inlays.map((f) =>
           f === 12 ? (
             <g key={f} fill="#d9b574">
@@ -68,8 +72,8 @@ export function Fretboard({ frets, notation, leftHanded = false, marks = [], onP
             <circle key={f} cx={mid} cy={cy(f)} r="6" fill="#d9b574" />
           ),
         )}
-        {Array.from({ length: frets + 1 }, (_, f) => (
-          <line key={f} x1={LEFT} x2={LEFT + 6 * COL} y1={nutY + f * ROW} y2={nutY + f * ROW} stroke={INK} strokeWidth={f === 0 ? 7 : 2} />
+        {Array.from({ length: rows + 1 }, (_, f) => (
+          <line key={f} x1={LEFT} x2={LEFT + 6 * COL} y1={nutY + f * ROW} y2={nutY + f * ROW} stroke={INK} strokeWidth={f === 0 && !skip ? 7 : 2} />
         ))}
         {STRINGS.map((s) => (
           <line key={s} x1={cx(s)} x2={cx(s)} y1={LABELS + 4} y2={endY + 6} stroke="#5a4a86" strokeWidth={1 + s * 0.45} strokeLinecap="round" />
@@ -81,9 +85,9 @@ export function Fretboard({ frets, notation, leftHanded = false, marks = [], onP
           </text>
         ))}
         {/* numéros des cases, à gauche */}
-        {Array.from({ length: frets }, (_, i) => (
-          <text key={i} x={LEFT - 8} y={cy(i + 1) + 6} textAnchor="end" fontFamily="'Fredoka Variable', sans-serif" fontWeight="600" fontSize="16" fill="#6a5fa3" aria-hidden="true">
-            {i + 1}
+        {Array.from({ length: rows }, (_, i) => (
+          <text key={i} x={LEFT - 8} y={cy(i + first) + 6} textAnchor="end" fontFamily="'Fredoka Variable', sans-serif" fontWeight="600" fontSize="16" fill="#6a5fa3" aria-hidden="true">
+            {i + first}
           </text>
         ))}
         {capo && <rect x={LEFT + 3} y={cy(capo) - 2} width={6 * COL - 6} height={18} rx={9} fill={INK} />}

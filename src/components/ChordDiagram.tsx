@@ -44,7 +44,7 @@ export function ChordDiagram({
     .join(', ')}.`
 
   return (
-    <figure className={`mx-auto ${size === 'small' ? 'w-full max-w-36' : 'w-56'}`}>
+    <figure className={`mx-auto ${size === 'small' ? 'w-full max-w-36 tight:max-w-24' : 'w-56'}`}>
       <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={desc}>
         <rect x={LEFT - 14} y={TOP} width={COL * 5 + 28} height={ROW * ROWS} rx="4" fill="#fff0cf" stroke={INK} strokeWidth="3" />
         {Array.from({ length: ROWS + 1 }, (_, r) => (
@@ -80,7 +80,7 @@ export function ChordDiagram({
       {!hideName && (
       <figcaption className="mt-1 text-center">
         <span className={`block font-display font-bold leading-tight ${size === 'small' ? 'text-lg' : 'text-2xl'}`}>{chordName(c, notation)}</span>
-        <span className="block text-sm font-semibold text-mute">{chordSymbol(c, notation)}</span>
+        <span className="block text-sm font-semibold text-mute tight:hidden">{chordSymbol(c, notation)}</span>
       </figcaption>
       )}
     </figure>

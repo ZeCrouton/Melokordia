@@ -13,7 +13,7 @@ export function StrumPattern({ pattern, label = 'Rythmique', active }: { pattern
   const W = SLOT * 8 + 8
   const spoken = pattern.map((p, i) => `${COUNTS[i]} ${p === 'D' ? 'bas' : p === 'U' ? 'haut' : p === '-' ? 'pause' : p === 'B1' ? 'première basse' : p === 'B2' ? 'deuxième basse' : 'vide'}`).join(', ')
   return (
-    <svg viewBox={`0 0 ${W} 112`} className="mx-auto block w-full max-w-sm" role="img" aria-label={`${label} : ${spoken}`}>
+    <svg viewBox={`0 0 ${W} 112`} className="mx-auto block w-full max-w-sm tight:max-w-60" role="img" aria-label={`${label} : ${spoken}`}>
       {pattern.map((p, i) => {
         const cx = 4 + SLOT / 2 + i * SLOT
         const onBeat = i % 2 === 0

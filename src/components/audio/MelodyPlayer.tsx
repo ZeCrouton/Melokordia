@@ -10,7 +10,7 @@ import { ListenButton, MutedNotice, TempoControl } from './controls'
 
 const COUNTS = ['1', 'et', '2', 'et', '3', 'et', '4', 'et']
 
-/** `compact` : sans tempo, et les temps ne sont écrits qu'une fois. Une mélodie à écouter et à suivre : la note jouée s'allume sur le manche et dans le tableau des cordes et des cases. */
+/** `compact` : sans tempo, les temps ne sont écrits qu'une fois, et le manche ne montre que les cases jouées. Une mélodie à écouter et à suivre : la note jouée s'allume sur le manche et dans le tableau des cordes et des cases. */
 export function MelodyPlayer({ melody, frets, marks, notation, leftHanded, compact = false }: { melody: Melody; frets: number; marks: (Pos & { finger?: number })[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
   const id = useId()
   const { getBpm } = useBpm()
@@ -22,16 +22,17 @@ export function MelodyPlayer({ melody, frets, marks, notation, leftHanded, compa
   const bars = Array.from({ length: Math.ceil(melody.length / 8) }, (_, b) => melody.slice(b * 8, b * 8 + 8))
 
   return (
-    <div className={`flex flex-col ${compact ? 'gap-2' : 'gap-4'}`}>
+    <div className={`flex flex-col ${compact ? 'gap-2 tight:gap-0.5' : 'gap-4'}`}>
       <Fretboard
         frets={frets}
+        first={compact ? Math.max(1, Math.min(...marks.map((m) => m.fret))) : 1}
         notation={notation}
         leftHanded={leftHanded}
         marks={marks.map((m) => (sounding && samePos(m, sounding) ? { string: m.string, fret: m.fret, label: m.finger ? String(m.finger) : undefined, tone: 'lit' as const } : m))}
         label="Les notes à jouer sur le manche, avec le numéro du doigt"
       />
       {bars.map((bar, b) => (
-        <table key={b} className="w-full table-fixed border-separate border-spacing-x-1 border-spacing-y-0.5 text-center font-display font-semibold">
+        <table key={b} className="w-full table-fixed tight:leading-tight border-separate border-spacing-x-1 border-spacing-y-0.5 text-center font-display font-semibold">
           <caption className={compact ? 'sr-only' : 'mb-1 text-left text-base'}>Mesure {b + 1}</caption>
           <colgroup>
             <col className="w-14" />
@@ -55,7 +56,7 @@ export function MelodyPlayer({ melody, frets, marks, notation, leftHanded, compa
                   {k === 'string' ? 'Corde' : 'Case'}
                 </th>
                 {bar.map((p, i) => (
-                  <td key={i} className={`rounded-lg text-lg ${step === b * 8 + i ? 'bg-sun' : p ? 'bg-lilac' : ''}`}>
+                  <td key={i} className={`rounded-lg text-lg tight:text-base tight:leading-tight ${step === b * 8 + i ? 'bg-sun' : p ? 'bg-lilac' : ''}`}>
                     {p ? p[k] : <span className="text-mute">–</span>}
                   </td>
                 ))}
@@ -69,7 +70,7 @@ export function MelodyPlayer({ melody, frets, marks, notation, leftHanded, compa
         playing={playing}
         onPlay={() => transport.start({ id, bpm: getBpm, metronome: true, melody, bars: bars.length })}
         onStop={() => transport.stop()}
-        className="w-full"
+        className="w-full tight:hidden"
       />
       {!compact && <TempoControl />}
       <MutedNotice />

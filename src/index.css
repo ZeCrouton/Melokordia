@@ -2,6 +2,15 @@
 @import '@fontsource-variable/nunito';
 @import 'tailwindcss';
 
+/* Écran peu haut, pendant le minuteur d'un exercice : on resserre pour garder le schéma entier au-dessus du temps. */
+@custom-variant tight {
+  @media (max-height: 700px) {
+    [data-playing] & {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --font-display: 'Fredoka Variable', 'Nunito Variable', system-ui, sans-serif;
   --font-body: 'Nunito Variable', system-ui, sans-serif;
@@ -179,10 +188,23 @@ h3 {
   animation: wave 1.5s ease-in-out 0.5s 1 both;
 }
 
+/* Mélo bat la mesure : il penche d'un côté puis de l'autre, et saute sur le premier temps */
+.beat {
+  transform-origin: 50% 90%;
+  transition: transform 0.09s ease-out;
+}
+.beat .wave { animation: none; }
+.beat[data-beat='0'] { transform: translateY(-5px) rotate(-12deg); }
+.beat[data-beat='1'],
+.beat[data-beat='3'] { transform: rotate(12deg); }
+.beat[data-beat='2'] { transform: rotate(-12deg); }
+
 @media (prefers-reduced-motion: reduce) {
   .wave { animation: none; }
-  * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+  .beat { transform: none !important; }
+  * { scroll-behavior: auto !important; transition: none !important; }
 }
 
 :root[data-motion='reduced'] .wave { animation: none; }
-:root[data-motion='reduced'] * { transition-duration: 0.01ms !important; }
+:root[data-motion='reduced'] .beat { transform: none !important; }
+:root[data-motion='reduced'] * { transition: none !important; }

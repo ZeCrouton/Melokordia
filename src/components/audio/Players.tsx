@@ -48,10 +48,10 @@ export function GridPlayer({ id, chords, pattern, notation, leftHanded, compact 
         {chords.map((c, i) => (
           <li
             key={i}
-            className={`tile flex flex-col items-center p-1 transition-colors ${playing && t.chord === i ? 'bg-sun' : ''}`}
+            className={`tile flex flex-col items-center p-1 tight:p-0 transition-colors ${playing && t.chord === i ? 'bg-sun' : ''}`}
             aria-current={playing && t.chord === i ? 'step' : undefined}
           >
-            <span className={short ? 'sr-only' : 'text-sm font-bold text-mute'}>Mesure {i + 1}</span>
+            <span className={short ? 'sr-only' : 'text-sm font-bold text-mute tight:sr-only'}>Mesure {i + 1}</span>
             {short ? <span className="text-center font-display text-sm font-semibold leading-tight">{chordName(chordById(c), notation)}</span> : <ChordDiagram id={c} notation={notation} leftHanded={leftHanded} size="small" />}
             {pattern.includes('B1') && <span className="pb-1 text-sm font-bold">Basses : {basses(chordById(c)).map((b) => b.string).join(' puis ')}</span>}
           </li>
@@ -63,7 +63,7 @@ export function GridPlayer({ id, chords, pattern, notation, leftHanded, compact 
         playing={playing}
         onPlay={() => transport.start({ id, bpm: getBpm, metronome: true, pattern, chords, bars: chords.length * 2 })}
         onStop={() => transport.stop()}
-        className="w-full"
+        className="w-full tight:hidden"
       />
       {!compact && <TempoControl />}
       <MutedNotice />
