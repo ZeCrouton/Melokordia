@@ -12,6 +12,7 @@ import { BADGES } from '../../engine/badges'
 import { nextLesson, pathOf } from '../../engine/curriculum'
 import { levelInfo } from '../../engine/level'
 import { dayKey, minutesOn, practiceDays, streak, totalMinutes } from '../../engine/stats'
+import { buildSession, minutesOf } from '../../engine/travail'
 import { useAppState } from '../../state/AppState'
 
 function greeting(date = new Date()) {
@@ -44,6 +45,7 @@ export function Dashboard() {
   const libre = settings.mode === 'libre'
   const onPath = new Set(pathOf(settings.mode).map((l) => l.id))
   const universes = UNIVERSES.filter((u) => u.lessonIds.some((id) => onPath.has(id)))
+  const plan = buildSession(data, dayKey())
   const last = lessonById(profile.lastLessonId ?? undefined)
 
   return (
@@ -141,6 +143,17 @@ export function Dashboard() {
             {today} sur {goal} minutes de pratique
           </p>
         </div>
+        {plan.length > 0 && (
+          <div className="sticker flex flex-col gap-3 bg-mint p-4">
+            <h3 className="text-2xl">Ta séance de travail</h3>
+            <p className="font-semibold">
+              {minutesOf(plan) > 1 ? `Environ ${minutesOf(plan)} minutes` : 'Une minute'}, guitare en main : {plan.map((p) => withNotes(p.drill.title, settings.notation)).join(' ; ')}.
+            </p>
+            <Link to="/seance" className="btn-soft w-full sm:self-start">
+              Voir le programme
+            </Link>
+          </div>
+        )}
         <dl className="grid grid-cols-3 gap-3">
           {libre ? (
             <Stat icon={<StarIcon />} value={`${totalMinutes(sessions)} min`} label="Au total" color="var(--color-sun)" />

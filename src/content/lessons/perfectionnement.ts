@@ -4,9 +4,9 @@ import { choice, chord, fret, info, practice, strum } from './helpers'
 
 const TEMPS: Strum[] = ['D', '-', 'D', '-', 'D', '-', 'D', '-']
 const POP_FOLK: Strum[] = ['D', '-', 'D', 'U', '-', 'U', 'D', 'U']
-const CONTRETEMPS: Strum[] = ['-', 'U', '-', 'U', '-', 'U', '-', 'U']
-const SYNCOPE: Strum[] = ['D', '-', '-', 'U', '-', 'U', 'D', '-']
-const BASSE: Stroke[] = ['B1', '-', 'D', '-', 'B2', '-', 'D', '-']
+export const CONTRETEMPS: Strum[] = ['-', 'U', '-', 'U', '-', 'U', '-', 'U']
+export const SYNCOPE: Strum[] = ['D', '-', '-', 'U', '-', 'U', 'D', '-']
+export const BASSE: Stroke[] = ['B1', '-', 'D', '-', 'B2', '-', 'D', '-']
 
 const PETIT_FA: Illustration = {
   kind: 'fretboard',
@@ -28,11 +28,11 @@ export const PENTATONIQUE: (Pos & { finger: number })[] = [
 const n = (string: StringNo, fret: number): Pos => ({ string, fret })
 const _ = null
 const MONTEE: Melody = [...PENTATONIQUE.map((p) => n(p.string, p.fret)), _, _, _, _]
-const ALLER_RETOUR: Melody = [...PENTATONIQUE, ...PENTATONIQUE.slice(0, -1).reverse()].map((p): Pos | null => n(p.string, p.fret)).concat(_)
-const QUESTION: Melody = [n(3, 5), n(3, 7), n(2, 5), _, n(2, 8), _, n(2, 5), _]
-const REPONSE: Melody = [n(3, 7), n(3, 5), n(4, 7), _, n(4, 5), _, n(4, 7), _]
-const RELANCE: Melody = [n(2, 5), n(2, 8), n(1, 5), _, n(2, 8), _, n(2, 5), _]
-const solo = (melody: Melody): Illustration => ({ kind: 'melodie', melody, frets: 8, marks: PENTATONIQUE })
+export const ALLER_RETOUR: Melody = [...PENTATONIQUE, ...PENTATONIQUE.slice(0, -1).reverse()].map((p): Pos | null => n(p.string, p.fret)).concat(_)
+export const QUESTION: Melody = [n(3, 5), n(3, 7), n(2, 5), _, n(2, 8), _, n(2, 5), _]
+export const REPONSE: Melody = [n(3, 7), n(3, 5), n(4, 7), _, n(4, 5), _, n(4, 7), _]
+export const RELANCE: Melody = [n(2, 5), n(2, 8), n(1, 5), _, n(2, 8), _, n(2, 5), _]
+export const solo = (melody: Melody): Illustration => ({ kind: 'melodie', melody, frets: 8, marks: PENTATONIQUE })
 
 /** Univers 6, suite : les leçons qui prolongent le parcours après les arpèges et les barrés. */
 export const PERFECTIONNEMENT: Lesson[] = [

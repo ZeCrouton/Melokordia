@@ -4,39 +4,66 @@ import { transport } from '../../audio/transport'
 import { ListenButton, MutedNotice, TempoControl } from '../audio/controls'
 import { withNotes } from '../../content/notes'
 import type { Illustration } from '../../content/types'
+import { duration } from '../../engine/stats'
 import type { Notation } from '../../storage/schema'
 import { Picture } from '../Picture'
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+
+/** Garde l'écran allumé pendant `on` : les deux mains sont sur la guitare. Sans effet si le navigateur ne sait pas faire. */
+function useScreenOn(on: boolean) {
+  useEffect(() => {
+    if (!on || !('wakeLock' in navigator)) return
+    const lock = navigator.wakeLock.request('screen').catch(() => null)
+    return () => void lock.then((l) => l?.release())
+  }, [on])
+}
 
 /**
  * « À toi de jouer » : l'application ne peut pas entendre la guitare, c'est donc l'élève qui dit qu'il a essayé.
  * Un minuteur facultatif sert à jouer en boucle pendant un temps donné, sans jamais bloquer ni pénaliser.
+ * En séance de travail (`onJudge`), l'élève dit en plus si l'exercice est acquis.
  */
 export function PracticeStep({
+  tag = 'À toi de jouer',
   title,
   body,
+  goal,
   illustration,
   seconds,
+  click = true,
   notation,
   leftHanded,
   onDone,
+  onJudge,
   headingRef,
 }: {
+  tag?: string
   title: string
   body: string[]
+  /** Ce qu'il faut réussir. */
+  goal?: string
   illustration?: Illustration
   seconds?: number
+  /** Métronome coché d'office. */
+  click?: boolean
   notation: Notation
   leftHanded: boolean
   onDone: () => void
+  /** Reçoit le verdict et les secondes jouées. */
+  onJudge?: (ok: boolean, seconds: number) => void
   headingRef: (el: HTMLElement | null) => void
 }) {
   const t = (s: string) => withNotes(s, notation)
   const [left, setLeft] = useState<number | null>(null)
-  const [withClick, setWithClick] = useState(true)
+  const [paused, setPaused] = useState(false)
+  const [withClick, setWithClick] = useState(click)
   const { getBpm } = useBpm()
   const t2 = useTransport()
   const clickId = `pratique-${title}`
   const clicking = t2.playing === clickId
+  const running = left !== null && left > 0 && !paused
+  useScreenOn(running)
 
   // Le métronome s'arrête avec le minuteur, et quand on quitte l'étape.
   useEffect(() => {
@@ -45,14 +72,25 @@ export function PracticeStep({
   useEffect(() => () => transport.stop(), [])
 
   useEffect(() => {
-    if (left === null || left <= 0) return
+    if (!running) return
     const id = window.setTimeout(() => setLeft((l) => (l === null ? l : l - 1)), 1000)
     return () => window.clearTimeout(id)
-  }, [left])
+  }, [running, left])
+
+  const startClick = () => transport.start({ id: clickId, bpm: getBpm, metronome: true })
+  const play = () => {
+    setPaused(false)
+    if (left === null) setLeft(seconds ?? null)
+    if (withClick) startClick()
+  }
+  const pause = () => {
+    setPaused(true)
+    transport.stop()
+  }
 
   return (
     <section className="sticker flex flex-col gap-4 p-5">
-      <p className="w-fit rounded-full border-[3px] border-ink bg-mint px-3 py-1 font-display text-base font-semibold">À toi de jouer</p>
+      <p className="w-fit rounded-full border-[3px] border-ink bg-mint px-3 py-1 font-display text-base font-semibold">{tag}</p>
       <h1 ref={headingRef} tabIndex={-1} className="text-3xl outline-none">
         {t(title)}
       </h1>
@@ -62,42 +100,69 @@ export function PracticeStep({
           {t(p)}
         </p>
       ))}
+      {goal && (
+        <p className="rounded-2xl border-[3px] border-ink bg-sky p-3 text-lg font-semibold leading-snug">
+          <strong className="block font-display">C’est acquis quand</strong>
+          {t(goal)}
+        </p>
+      )}
       {seconds !== undefined && (
-        <div className="sticker bg-sun p-4 text-center" aria-live="polite">
+        <div className="sticker bg-sun p-4 text-center">
           {left === null ? (
-            <button
-              type="button"
-              className="btn-soft w-full"
-              onClick={() => {
-                setLeft(seconds)
-                if (withClick) transport.start({ id: clickId, bpm: getBpm, metronome: true })
-              }}
-            >
-              Jouer pendant {seconds} s
+            <button type="button" className="btn-soft w-full" onClick={play}>
+              Jouer pendant {duration(seconds)}
             </button>
           ) : left > 0 ? (
-            <p className="font-display text-4xl font-bold">{left} s</p>
-          ) : (
-            <p className="font-display text-2xl font-bold">Temps écoulé.</p>
-          )}
+            <>
+              <p role="timer" className="font-display text-4xl font-bold">
+                {clock(left)}
+              </p>
+              <button type="button" className="btn-soft mt-3 w-full" onClick={paused ? play : pause}>
+                {paused ? 'Reprendre' : 'Pause'}
+              </button>
+            </>
+          ) : null}
+          <p role="status" className="font-display text-2xl font-bold">
+            {left === 0 ? 'Temps écoulé.' : ''}
+          </p>
         </div>
       )}
       {seconds !== undefined && (
         <div className="flex flex-col gap-3">
           <TempoControl />
           <label className="flex items-center gap-3 font-semibold">
-            <input type="checkbox" className="size-6 accent-[var(--color-ink)]" checked={withClick} onChange={(e) => setWithClick(e.target.checked)} />
+            <input type="checkbox" className="size-6 accent-[var(--color-ink)]" checked={withClick} onChange={(e) => {
+              setWithClick(e.target.checked)
+              // Pendant le minuteur, la case agit tout de suite.
+              if (running) {
+                if (e.target.checked) startClick()
+                else transport.stop()
+              }
+            }} />
             Jouer avec le métronome pendant le minuteur
           </label>
-          {left === null && (
-            <ListenButton label="Écouter le métronome" playing={clicking} onPlay={() => transport.start({ id: clickId, bpm: getBpm, metronome: true })} onStop={() => transport.stop()} />
-          )}
+          {left === null && <ListenButton label="Écouter le métronome" playing={clicking} onPlay={startClick} onStop={() => transport.stop()} />}
           <MutedNotice />
         </div>
       )}
-      <button type="button" className="btn-pop mt-2 w-full" onClick={onDone}>
-        {seconds !== undefined && left === null ? 'Passer le minuteur' : 'J’ai essayé, on continue'}
-      </button>
+      {onJudge && seconds !== undefined && left !== null ? (
+        <div className="mt-2 flex flex-col gap-3">
+          <button type="button" className="btn-pop w-full" onClick={() => onJudge(true, seconds - left)}>
+            C’est acquis
+          </button>
+          <button type="button" className="btn-soft w-full" onClick={() => onJudge(false, seconds - left)}>
+            À retravailler
+          </button>
+        </div>
+      ) : onJudge ? (
+        <button type="button" className="btn-soft mt-2 w-full" onClick={onDone}>
+          Passer cet exercice
+        </button>
+      ) : (
+        <button type="button" className="btn-pop mt-2 w-full" onClick={onDone}>
+          {seconds !== undefined && left === null ? 'Passer le minuteur' : 'J’ai essayé, on continue'}
+        </button>
+      )}
     </section>
   )
 }

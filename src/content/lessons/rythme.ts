@@ -1,9 +1,9 @@
 import type { Lesson } from '../types'
 import { choice, info, practice, strum } from './helpers'
 
-const TEMPS: ('D' | 'U' | '-')[] = ['D', '-', 'D', '-', 'D', '-', 'D', '-']
-const BAS_HAUT: ('D' | 'U' | '-')[] = ['D', 'U', 'D', 'U', 'D', 'U', 'D', 'U']
-const POP_FOLK: ('D' | 'U' | '-')[] = ['D', '-', 'D', 'U', '-', 'U', 'D', 'U']
+export const TEMPS: ('D' | 'U' | '-')[] = ['D', '-', 'D', '-', 'D', '-', 'D', '-']
+export const BAS_HAUT: ('D' | 'U' | '-')[] = ['D', 'U', 'D', 'U', 'D', 'U', 'D', 'U']
+export const POP_FOLK: ('D' | 'U' | '-')[] = ['D', '-', 'D', 'U', '-', 'U', 'D', 'U']
 
 /** Univers 4 : le rythme. Les schémas montrent une mesure à 4 temps, découpée en 8 : 1 et 2 et 3 et 4 et. */
 export const RYTHME: Lesson[] = [

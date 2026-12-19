@@ -62,6 +62,13 @@ export function Parcours() {
                   </li>
                 )
               })}
+              {u.lessonIds.every((id) => done.includes(id)) && (
+                <li>
+                  <Link to={`/seance/${u.id}`} className="btn-soft w-full bg-mint">
+                    Consolider ce module
+                  </Link>
+                </li>
+              )}
             </ul>
           )}
         </li>

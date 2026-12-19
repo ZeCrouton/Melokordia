@@ -12,6 +12,7 @@ import { Parcours } from '../features/parcours/Parcours'
 import { Progres } from '../features/progres/Progres'
 import { Reglages } from '../features/reglages/Reglages'
 import { Lecon } from '../features/lecon/Lecon'
+import { Seance } from '../features/seance/Seance'
 import { ChoixMode } from '../features/mode/ChoixMode'
 import { Layout } from './Layout'
 
@@ -32,6 +33,7 @@ function Screens() {
       <Route path="mode" element={<ChoixMode />} />
       <Route path="lecon/:id" element={<Lecon />} />
       <Route path="serie/:famille" element={<Serie />} />
+      <Route path="seance/:univers?" element={<Seance />} />
       <Route element={<Layout />}>
         <Route index element={<Dashboard />} />
         <Route path="parcours" element={<Parcours />} />

@@ -2,15 +2,26 @@ import type { Session } from '../storage/schema'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
+/** Une durée en toutes lettres : « 45 s », « 1 min 30 », « 2 min ». */
+export const duration = (s: number) => (s < 60 ? `${s} s` : s % 60 ? `${Math.floor(s / 60)} min ${s % 60}` : `${s / 60} min`)
+
 /** Jour local au format AAAA-MM-JJ */
 export function dayKey(d: Date = new Date()): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
-function previousDay(key: string): string {
+const dateOf = (key: string, plus = 0) => {
   const [y, m, d] = key.split('-').map(Number)
-  return dayKey(new Date(y, m - 1, d - 1))
+  return new Date(y, m - 1, d + plus)
 }
+
+/** Le jour situé `n` jours plus tard (ou plus tôt si `n` est négatif). */
+export const addDays = (key: string, n: number): string => dayKey(dateOf(key, n))
+
+/** Nombre de jours entre deux dates ; l'arrondi absorbe les changements d'heure. */
+export const daysBetween = (from: string, to: string): number => Math.round((dateOf(to).getTime() - dateOf(from).getTime()) / 86_400_000)
+
+const previousDay = (key: string) => addDays(key, -1)
 
 /** Nombre de jours consécutifs pratiqués, en comptant aujourd'hui ou, à défaut, hier. */
 export function streak(sessions: Session[], today: string = dayKey()): number {

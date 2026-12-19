@@ -4,7 +4,7 @@ import type { ChordId } from '../content/chords'
 import { MODES } from '../content/modes'
 import type { Mode } from '../content/modes'
 
-export const SCHEMA_VERSION = 6
+export const SCHEMA_VERSION = 7
 
 export type Notation = 'fr' | 'en'
 export const GOALS = [5, 10, 15, 20] as const
@@ -48,6 +48,14 @@ export interface LessonStat {
   attempts: number
 }
 
+/** Le suivi d'un exercice de la séance de travail. */
+export interface DrillState {
+  /** Dernier jour où il a été joué, au format AAAA-MM-JJ. */
+  last: string
+  /** Nombre de jours de suite où il était acquis, de 0 (à retravailler) à 3. */
+  level: number
+}
+
 export interface Profile {
   xp: number
   lastLessonId: string | null
@@ -57,6 +65,8 @@ export interface Profile {
   badges: string[]
   /** Pour chaque accord, les jours où il a été placé sans aucune erreur. Deux jours différents = accord maîtrisé. */
   chordDays: Record<string, string[]>
+  /** Exercices déjà joués en séance de travail : décide de leur retour. */
+  travail: Record<string, DrillState>
 }
 
 export interface SaveData {
@@ -72,7 +82,7 @@ export function defaultData(): SaveData {
     app: 'melokordia',
     schemaVersion: SCHEMA_VERSION,
     settings: { notation: 'fr', leftHanded: false, dailyGoalMin: 10, reduceMotion: false, soundVolume: 0.8, soundMuted: false, cordes: 'acier', bpm: 70, mode: null, accords: [...BASE_CHORDS] },
-    profile: { xp: 0, lastLessonId: null, completedLessons: [], lessonStats: {}, badges: [], chordDays: {} },
+    profile: { xp: 0, lastLessonId: null, completedLessons: [], lessonStats: {}, badges: [], chordDays: {}, travail: {} },
     sessions: [],
   }
 }
@@ -84,9 +94,16 @@ const num = (v: unknown, fallback: number) =>
 
 const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [])
 
+const isDay = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)
+
+function sanitizeTravail(raw: unknown): Record<string, DrillState> {
+  if (!isObj(raw)) return {}
+  return Object.fromEntries(Object.entries(raw).flatMap(([id, v]) => (isObj(v) && isDay(v.last) ? [[id, { last: v.last, level: Math.min(3, Math.floor(num(v.level, 0))) }]] : [])))
+}
+
 function sanitizeChordDays(raw: unknown): Record<string, string[]> {
   if (!isObj(raw)) return {}
-  return Object.fromEntries(Object.entries(raw).map(([id, days]) => [id, [...new Set(strings(days).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))]]))
+  return Object.fromEntries(Object.entries(raw).map(([id, days]) => [id, [...new Set(strings(days).filter(isDay))]]))
 }
 
 function sanitizeStats(raw: unknown): Record<string, LessonStat> {
@@ -131,9 +148,10 @@ export function sanitize(raw: unknown): SaveData {
       lessonStats: sanitizeStats(p.lessonStats),
       badges: strings(p.badges),
       chordDays: sanitizeChordDays(p.chordDays),
+      travail: sanitizeTravail(p.travail),
     },
     sessions: sessions.flatMap((x) =>
-      isObj(x) && typeof x.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date)
+      isObj(x) && isDay(x.date)
         ? [{ date: x.date, minutes: num(x.minutes, 0), xp: num(x.xp, 0) }]
         : [],
     ),

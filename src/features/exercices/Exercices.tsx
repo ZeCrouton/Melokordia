@@ -5,12 +5,15 @@ import { PageHead } from '../../components/PageHead'
 import { lessonById } from '../../content/lessons'
 import { withNotes } from '../../content/notes'
 import { FAMILIES, practiceScope } from '../../engine/series'
+import { dayKey } from '../../engine/stats'
+import { buildSession, minutesOf } from '../../engine/travail'
 import { useAppState } from '../../state/AppState'
 import { ChoixAccords } from './ChoixAccords'
 
 export function Exercices() {
   const { data } = useAppState()
   const { lessons } = practiceScope(data)
+  const plan = buildSession(data, dayKey())
   const guided = data.settings.mode === 'debutant'
   return (
     <div className="flex flex-col gap-8">
@@ -23,6 +26,17 @@ export function Exercices() {
         }
       />
       {!guided && <ChoixAccords />}
+      {plan.length > 0 && (
+        <Link to="/seance" className="card-link">
+          <div className="sticker flex items-center gap-4 bg-mint p-4">
+            <div className="min-w-0 flex-1">
+              <h2 className="text-xl">Ta séance de travail</h2>
+              <p className="mt-1 font-semibold">{minutesOf(plan)} min guitare en main : un programme qui mêle ta dernière leçon et tes acquis.</p>
+            </div>
+            <PlayIcon />
+          </div>
+        </Link>
+      )}
       <ul className="flex flex-col gap-4">
         {FAMILIES.map((f) => {
           const open = lessons.includes(f.opensWith)

@@ -25,6 +25,12 @@ Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engi
 - Elle se comprend seule : pas de renvoi à une leçon, une étape ou un schéma qui n'est pas à l'écran.
 - Pas d'XP : le temps compte, ainsi que les accords placés sans erreur au premier passage.
 
+## Séance de travail (`src/content/travail.ts`, `src/engine/travail.ts`)
+- Chaque nouvelle leçon où l'on joue a au moins un exercice de travail (testé). Un nouvel accord reçoit les siens automatiquement.
+- Un exercice se répète guitare en main et n'est pas la copie de la pratique de la leçon : il va plus loin.
+- Son critère de réussite se constate sans aide : un nombre de fois, une durée, un résultat audible. C'est l'élève qui juge.
+- La séance est recommandée, jamais obligatoire, et ne donne pas d'XP.
+
 ## Exactitude
 - Accords : la note la plus grave est la fondamentale, et seules les notes de l'accord sont jouées (testé).
 - Les notes sont écrites avec `{s1}`…`{s6}`, `{c:Em}` et `{n:5}` (0 = Do, 5 = Fa) pour respecter la notation choisie (Do/C).

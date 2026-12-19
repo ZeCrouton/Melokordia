@@ -1,6 +1,7 @@
 import type { ChordId } from '../content/chords'
-import type { SaveData } from '../storage/schema'
+import type { SaveData, Session } from '../storage/schema'
 import { newBadges, type Badge } from './badges'
+import { nextState } from './travail'
 
 /** XP d'un exercice : 5 du premier coup, 3 après une erreur, 1 ensuite. */
 export const exerciseXp = (fails: number) => (fails === 0 ? 5 : fails === 1 ? 3 : 1)
@@ -39,6 +40,17 @@ function awardBadges(next: SaveData, today: string): { data: SaveData; badges: B
 export const applyPracticeResult = (data: SaveData, minutes: number, today: string, chordsOk: ChordId[] = []) =>
   awardBadges(
     { ...data, profile: { ...data.profile, chordDays: withChordDays(data, chordsOk, today) }, sessions: [...data.sessions, { date: today, minutes, xp: 0 }] },
+    today,
+  )
+
+/** Enregistre un exercice de la séance de travail. La séance ne fait qu'une ligne d'historique : elle s'ajoute aux séances d'`before`, avec le temps total joué. */
+export const applyDrillResult = (data: SaveData, before: Session[], drillId: string, ok: boolean, minutes: number, today: string) =>
+  awardBadges(
+    {
+      ...data,
+      profile: { ...data.profile, travail: { ...data.profile.travail, [drillId]: nextState(data.profile.travail[drillId], ok, today) } },
+      sessions: [...before, { date: today, minutes, xp: 0 }],
+    },
     today,
   )
 

@@ -15,6 +15,7 @@ import { isUnlocked, nextLesson } from '../../engine/curriculum'
 import { levelInfo } from '../../engine/level'
 import { applyLessonResult } from '../../engine/progress'
 import { dayKey } from '../../engine/stats'
+import { buildSession, drillsOf, finishedModule, minutesOf } from '../../engine/travail'
 import { useAppState } from '../../state/AppState'
 
 interface Summary {
@@ -24,6 +25,8 @@ interface Summary {
   levelUp: number | null
   nextId: string | null
   badges: { id: string; title: string; how: string }[]
+  /** La séance de travail proposée, s'il y a de quoi travailler. */
+  work: { to: string; minutes: number; module: boolean } | null
 }
 
 function LessonPlayer({ lesson }: { lesson: Lesson }) {
@@ -50,6 +53,8 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
     const before = levelInfo(data.profile.xp).level
     const out = applyLessonResult(data, lesson.id, allFails, minutes, dayKey(), okChords)
     replaceAll(out.data)
+    const module = finishedModule(lesson.id, out.data.profile.completedLessons)
+    const plan = drillsOf(lesson.id).length ? buildSession(out.data, dayKey(), module?.id) : []
     const after = levelInfo(out.data.profile.xp).level
     setSummary({
       xpGained: out.xpGained,
@@ -58,6 +63,7 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
       levelUp: after > before ? after : null,
       nextId: nextLesson(out.data.profile.completedLessons, out.data.settings.mode)?.id ?? null,
       badges: out.badges,
+      work: plan.length ? { to: module ? `/seance/${module.id}` : '/seance', minutes: minutesOf(plan), module: !!module } : null,
     })
   }
 
@@ -97,12 +103,22 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
           <p className="sticker w-full bg-bubble p-3 font-display text-2xl font-semibold">Niveau {summary.levelUp} atteint</p>
         )}
         <div className="flex w-full flex-col gap-4">
+          {summary.work && (
+            <>
+              <p className="text-lg font-semibold leading-snug">
+                {summary.work.module ? 'Tu as terminé ce module. Une séance qui le reprend en entier t’aidera à le garder en main.' : 'Comprendre prend quelques minutes, jouer sans réfléchir demande de répéter. Commence maintenant, pendant que c’est frais.'}
+              </p>
+              <Link to={summary.work.to} replace className="btn-pop w-full">
+                {summary.work.module ? 'Consolider le module' : 'Travailler'} : {summary.work.minutes} min
+              </Link>
+            </>
+          )}
           {summary.nextId && (
-            <Link to={`/lecon/${summary.nextId}`} replace className="btn-pop w-full">
+            <Link to={`/lecon/${summary.nextId}`} replace className={summary.work ? 'btn-soft w-full' : 'btn-pop w-full'}>
               Leçon suivante
             </Link>
           )}
-          <Link to="/parcours" className={summary.nextId ? 'btn-soft w-full' : 'btn-pop w-full'}>
+          <Link to="/parcours" className={summary.nextId || summary.work ? 'btn-soft w-full' : 'btn-pop w-full'}>
             Retour au parcours
           </Link>
         </div>
