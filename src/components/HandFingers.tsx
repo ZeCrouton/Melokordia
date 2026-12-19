@@ -23,7 +23,7 @@ export function HandFingers() {
           <rect key={f.n} x={f.x} y={BASE - f.h} width={f.w} height={f.h + 30} rx={f.w / 2} fill={SKIN} {...s} />
         ))}
         <path d="M46 176 H238 Q246 176 246 196 V250 Q246 298 200 298 H92 Q46 298 46 250 Z" fill={SKIN} {...s} />
-        <rect x="236" y="196" width="42" height="96" rx="21" transform="rotate(-34 252 250)" fill={SKIN} {...s} />
+        <line x1="226" y1="268" x2="292" y2="204" stroke={stroke ? INK : SKIN} strokeWidth={stroke ? 49 : 42} strokeLinecap="round" />
       </>
     )
   }
@@ -46,7 +46,7 @@ export function HandFingers() {
           </text>
         </g>
       ))}
-      <text x="288" y="170" textAnchor="middle" fontFamily="'Fredoka Variable', sans-serif" fontWeight="600" fontSize="16" fill={INK}>
+      <text x="300" y="170" textAnchor="middle" fontFamily="'Fredoka Variable', sans-serif" fontWeight="600" fontSize="16" fill={INK}>
         pouce
       </text>
       <text x="170" y="322" textAnchor="middle" fontFamily="'Nunito Variable', sans-serif" fontWeight="700" fontSize="14" fill={INK}>
