@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { CHORDS } from '../content/chords'
 import { defaultData, parseImport, sanitize } from '../storage/schema'
+import { AudioEngine } from './engine'
 import { pluckSamples } from './karplus'
 import { chordNotes, freqAt, freqOfMidi, midiAt } from './pitch'
 import { Scheduler } from './scheduler'
@@ -56,6 +57,68 @@ describe('corde pincée', () => {
       return s
     }
     expect(corr(period)).toBeGreaterThan(corr(Math.round(period * 1.5)))
+  })
+})
+
+describe('justesse', () => {
+  /** Force d'une fréquence dans le son. */
+  const level = (x: Float32Array, f: number, sr: number) => {
+    let re = 0
+    let im = 0
+    x.forEach((v, i) => {
+      const w = v * Math.sin((Math.PI * i) / x.length) ** 2
+      re += w * Math.cos((2 * Math.PI * f * i) / sr)
+      im += w * Math.sin((2 * Math.PI * f * i) / sr)
+    })
+    return Math.hypot(re, im)
+  }
+  it.each([[6, 0], [3, 2], [1, 0], [1, 12]] as const)('corde %i case %i : juste à 3 centièmes de demi-ton près', (s, fret) => {
+    const f = freqAt(s, fret)
+    const x = pluckSamples(f, 44100, 1.5)
+    const cents = Array.from({ length: 41 }, (_, i) => i - 20)
+    const best = cents.reduce((a, c) => (level(x, f * 2 ** (c / 1200), 44100) > level(x, f * 2 ** (a / 1200), 44100) ? c : a))
+    expect(Math.abs(best)).toBeLessThanOrEqual(3)
+  })
+})
+
+describe('écoute d’un accord', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  /** Faux navigateur : note l'heure et la hauteur de chaque son lancé, et chaque corde étouffée. */
+  function fakeAudio() {
+    const started: number[] = []
+    const damped: number[] = []
+    const param = () => ({ value: 0, setTargetAtTime: (_v: number, at: number) => damped.push(at) })
+    const node = () => ({ connect: (n: unknown) => n, gain: param(), threshold: param(), ratio: param() })
+    class Ctx {
+      currentTime = 0
+      sampleRate = 8000
+      state = 'running'
+      destination = {}
+      createGain = node
+      createDynamicsCompressor = node
+      createBuffer = () => ({ copyToChannel: () => {} })
+      createBufferSource = () => ({ ...node(), start: (at: number) => started.push(at) })
+    }
+    vi.stubGlobal('window', { AudioContext: Ctx })
+    return { started, damped }
+  }
+
+  it('gratte les cordes de l’accord d’un seul coup, et rien d’autre', () => {
+    for (const c of CHORDS) {
+      const { started } = fakeAudio()
+      new AudioEngine().listenChord(c.id)
+      expect(started).toHaveLength(chordNotes(c.id).length)
+      expect(Math.max(...started) - Math.min(...started)).toBeLessThan(0.12)
+    }
+  })
+  it('étouffe l’accord précédent, y compris les cordes que le nouveau ne joue pas', () => {
+    const { damped } = fakeAudio()
+    const engine = new AudioEngine()
+    engine.listenChord('Em')
+    expect(damped).toHaveLength(0)
+    engine.listenChord('D')
+    expect(damped).toHaveLength(6)
   })
 })
 

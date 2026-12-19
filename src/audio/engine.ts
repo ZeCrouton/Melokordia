@@ -14,6 +14,8 @@ export class AudioEngine {
   private ctx: AudioContext | null = null
   private master: GainNode | null = null
   private cache = new Map<number, AudioBuffer>()
+  /** Ce qui sonne sur chaque corde : une corde ne joue qu'une note à la fois. */
+  private ringing = new Map<StringNo, GainNode>()
   private volume = 0.8
   private muted = false
 
@@ -27,7 +29,10 @@ export class AudioEngine {
     if (!this.ctx) {
       const Audio = window.AudioContext || (window as unknown as { webkitAudioContext: Ctor }).webkitAudioContext
       this.ctx = new Audio()
+      // Simple garde-fou contre la saturation : plus fort, il écraserait l'attaque des cordes.
       const comp = this.ctx.createDynamicsCompressor()
+      comp.threshold.value = -8
+      comp.ratio.value = 6
       this.master = this.ctx.createGain()
       this.master.connect(comp).connect(this.ctx.destination)
       this.applyGain()
@@ -75,12 +80,21 @@ export class AudioEngine {
     if (!ctx || !this.master) return
     const buf = this.buffer(freqAt(string, fret))
     if (!buf) return
+    const at = Math.max(when, ctx.currentTime)
+    this.damp(string, at)
     const src = ctx.createBufferSource()
     src.buffer = buf
     const g = ctx.createGain()
-    g.gain.value = 0.32 * velocity
+    g.gain.value = 0.3 * velocity
     src.connect(g).connect(this.master)
-    src.start(Math.max(when, ctx.currentTime))
+    src.start(at)
+    this.ringing.set(string, g)
+  }
+
+  /** Étouffe ce qui sonne encore sur une corde. */
+  private damp(string: StringNo, at: number): void {
+    this.ringing.get(string)?.gain.setTargetAtTime(0, at, 0.012)
+    this.ringing.delete(string)
   }
 
   /**
@@ -90,8 +104,12 @@ export class AudioEngine {
   strum(id: ChordId, dir: 'D' | 'U', when = 0): void {
     const ctx = this.ensure()
     if (!ctx) return
-    const start = Math.max(when, ctx.currentTime)
     const notes = chordNotes(id)
+    // Les sons sont préparés avant de fixer l'heure de départ, sinon le premier accord partirait en retard et tassé.
+    notes.forEach((n) => this.buffer(freqAt(n.string, n.fret)))
+    const start = Math.max(when, ctx.currentTime + 0.01)
+    // Une corde en croix ne doit pas continuer à sonner depuis l'accord précédent.
+    for (const s of [...this.ringing.keys()]) if (!notes.some((n) => n.string === s)) this.damp(s, start)
     if (dir === 'D') {
       notes.forEach((n, i) => this.pluck(n.string, n.fret, start + i * 0.016, 1 - i * 0.04))
     } else {
@@ -102,22 +120,9 @@ export class AudioEngine {
     }
   }
 
-  /** Les notes d'un accord l'une après l'autre, pour entendre chaque corde. */
-  arpeggio(id: ChordId, when = 0, gap = 0.28): void {
-    const ctx = this.ensure()
-    if (!ctx) return
-    const start = Math.max(when, ctx.currentTime)
-    chordNotes(id).forEach((n, i) => this.pluck(n.string, n.fret, start + i * gap))
-  }
-
-  /** Pour apprendre un accord à l'oreille : chaque corde l'une après l'autre, puis l'accord gratté d'un coup. */
+  /** Fait entendre un accord : ses cordes grattées d'un seul coup, et rien d'autre. */
   listenChord(id: ChordId): void {
-    const ctx = this.ensure()
-    if (!ctx) return
-    const start = ctx.currentTime + 0.05
-    const n = chordNotes(id).length
-    this.arpeggio(id, start, 0.22)
-    this.strum(id, 'D', start + n * 0.22 + 0.35)
+    this.strum(id, 'D')
   }
 
   /** Un clic de métronome. Le premier temps de la mesure est plus aigu et plus fort. */
