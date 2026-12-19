@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { LESSONS, lessonIdsOf } from '../content/lessons'
 import { defaultData, sanitize } from '../storage/schema'
-import { BADGES, BASE_CHORDS, isMastered } from './badges'
+import { BASE_CHORDS } from '../content/chords'
+import { BADGES, isMastered } from './badges'
 import { applyLessonResult } from './progress'
 
 const play = (d = defaultData(), id = 'decouvrir-parties', day = '2026-12-01', chords: Parameters<typeof applyLessonResult>[5] = []) =>

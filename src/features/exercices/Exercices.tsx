@@ -1,52 +1,31 @@
 import { Link } from 'react-router-dom'
-import { useBpm, useTransport } from '../../audio/hooks'
-import { transport } from '../../audio/transport'
-import { ListenButton, MutedNotice, TempoControl } from '../../components/audio/controls'
+import { Metronome } from '../../components/audio/Metronome'
 import { LockIcon, PlayIcon } from '../../components/icons'
 import { PageHead } from '../../components/PageHead'
 import { lessonById } from '../../content/lessons'
 import { withNotes } from '../../content/notes'
-import { FAMILIES } from '../../engine/series'
+import { FAMILIES, practiceScope } from '../../engine/series'
 import { useAppState } from '../../state/AppState'
-
-/** Métronome libre : le premier temps de chaque mesure est plus aigu, les quatre points suivent le battement. */
-function Metronome() {
-  const { getBpm } = useBpm()
-  const t = useTransport()
-  const playing = t.playing === 'metronome'
-  const beat = playing && t.slot >= 0 ? Math.floor(t.slot / 2) : -1
-  return (
-    <section className="sticker flex flex-col gap-4 p-5" aria-labelledby="metronome-titre">
-      <h2 id="metronome-titre" className="text-2xl">Métronome</h2>
-      <p className="font-semibold text-mute">Un battement régulier pour t’entraîner. Le premier temps de chaque mesure est plus aigu.</p>
-      <ol className="flex justify-center gap-4" aria-label="Les quatre temps de la mesure">
-        {[0, 1, 2, 3].map((i) => (
-          <li key={i} className={`grid size-14 place-items-center rounded-full border-[3px] border-ink font-display text-2xl font-bold ${beat === i ? (i === 0 ? 'bg-bubble' : 'bg-sun') : 'bg-white'}`}>
-            {i + 1}
-          </li>
-        ))}
-      </ol>
-      <ListenButton
-        label="Lancer le métronome"
-        playing={playing}
-        onPlay={() => transport.start({ id: 'metronome', bpm: getBpm, metronome: true })}
-        onStop={() => transport.stop()}
-        className="w-full"
-      />
-      <TempoControl />
-      <MutedNotice />
-    </section>
-  )
-}
+import { ChoixAccords } from './ChoixAccords'
 
 export function Exercices() {
   const { data } = useAppState()
+  const { lessons } = practiceScope(data)
+  const guided = data.settings.mode === 'debutant'
   return (
     <div className="flex flex-col gap-8">
-      <PageHead title="Exercices" say="Des séries courtes pour revoir ce que tu as appris. Les questions portent seulement sur les leçons que tu as terminées." />
+      <PageHead
+        title="Exercices"
+        say={
+          guided
+            ? 'Des séries courtes pour revoir ce que tu as appris. Les questions portent seulement sur les leçons que tu as terminées.'
+            : 'Des séries courtes, toutes ouvertes. Coche les accords que tu veux travailler, puis lance une série.'
+        }
+      />
+      {!guided && <ChoixAccords />}
       <ul className="flex flex-col gap-4">
         {FAMILIES.map((f) => {
-          const open = data.profile.completedLessons.includes(f.opensWith)
+          const open = lessons.includes(f.opensWith)
           const inner = (
             <>
               <span className="w-3 shrink-0 rounded-full border-[3px] border-ink" style={{ background: f.color }} aria-hidden="true" />

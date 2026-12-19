@@ -18,7 +18,7 @@ Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engi
 - Chaque exercice : une explication d'au moins une phrase construite, un indice, et une raison pour chaque mauvaise réponse.
 
 ## Séries d'entraînement (`src/engine/series.ts`)
-- Une question ne porte que sur ce que les leçons terminées ont enseigné ; toute question générée passe par `series.test.ts`.
+- Une question ne porte que sur ce que les leçons terminées ont enseigné (mode Débutant) ; dans les autres modes, sur les notions du parcours et les accords cochés. Toute question générée passe par `series.test.ts`.
 - Elle se comprend seule : pas de renvoi à une leçon, une étape ou un schéma qui n'est pas à l'écran.
 - Pas d'XP : le temps compte, ainsi que les accords placés sans erreur au premier passage.
 

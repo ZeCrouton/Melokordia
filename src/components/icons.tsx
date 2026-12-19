@@ -32,6 +32,11 @@ export const PathIcon = () => (
     <path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6" />
   </Icon>
 )
+export const NeckIcon = () => (
+  <Icon>
+    <path d="M6 4h12v16H6zM6 9.500h12M6 15h12M10 4v16M14 4v16" />
+  </Icon>
+)
 export const TargetIcon = () => (
   <Icon>
     <circle cx="12" cy="12" r="8" />

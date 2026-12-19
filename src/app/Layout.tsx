@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { ChartIcon, GearIcon, HomeIcon, Logo, PathIcon, TargetIcon } from '../components/icons'
+import { ChartIcon, GearIcon, HomeIcon, Logo, NeckIcon, PathIcon, TargetIcon } from '../components/icons'
 import { useAppState } from '../state/AppState'
 
 const NAV = [
@@ -9,6 +9,9 @@ const NAV = [
   { to: '/progres', icon: <ChartIcon />, long: 'Mes progrès', short: 'Progrès' },
   { to: '/reglages', icon: <GearIcon />, long: 'Réglages', short: 'Réglages' },
 ]
+
+/** En mode Libre, il n'y a pas de parcours : l'exploration du manche prend sa place. */
+const NAV_LIBRE = NAV.map((n) => (n.to === '/parcours' ? { to: '/explorer', icon: <NeckIcon />, long: 'Explorer le manche', short: 'Explorer' } : n))
 
 function Brand() {
   return (
@@ -20,7 +23,8 @@ function Brand() {
 }
 
 export function Layout() {
-  const { status } = useAppState()
+  const { status, data } = useAppState()
+  const nav = data.settings.mode === 'libre' ? NAV_LIBRE : NAV
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[17rem_1fr]">
       <a
@@ -38,7 +42,7 @@ export function Layout() {
           </div>
           <nav aria-label="Navigation principale">
             <ul className="flex flex-col gap-2">
-              {NAV.map((n) => (
+              {nav.map((n) => (
                 <li key={n.to}>
                   <NavLink
                     to={n.to}
@@ -82,7 +86,7 @@ export function Layout() {
         className="sticker fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 p-1.5 md:hidden"
       >
         <ul className="grid grid-cols-5 gap-1">
-          {NAV.map((n) => (
+          {nav.map((n) => (
             <li key={n.to}>
               <NavLink
                 to={n.to}

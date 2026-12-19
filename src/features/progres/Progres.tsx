@@ -1,6 +1,6 @@
 import { PageHead } from '../../components/PageHead'
-import { CHORDS, chordName } from '../../content/chords'
-import { BADGES, BASE_CHORDS, isMastered } from '../../engine/badges'
+import { BASE_CHORDS, CHORDS, chordName } from '../../content/chords'
+import { BADGES, isMastered } from '../../engine/badges'
 import { levelInfo } from '../../engine/level'
 import { practiceDays, streak, totalMinutes } from '../../engine/stats'
 import { useAppState } from '../../state/AppState'

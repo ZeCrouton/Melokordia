@@ -3,11 +3,12 @@ import type { Chord, ChordId } from '../content/chords'
 import { LESSONS } from '../content/lessons'
 import { FINGERS } from '../content/notes'
 import type { Exercise, Strum } from '../content/types'
+import type { SaveData } from '../storage/schema'
 import { describePos, STRINGS } from './fretboard'
 import type { StringNo } from './fretboard'
 import { shuffled } from './shuffle'
 
-/** Les séries d'entraînement libre : chaque question porte seulement sur ce que les leçons terminées ont enseigné. */
+/** Les séries d'entraînement libre : chaque question porte seulement sur ce que l'élève est censé connaître (voir practiceScope). */
 
 export interface Family {
   id: 'visuelle' | 'placement' | 'accords' | 'rythmes' | 'changements'
@@ -35,6 +36,12 @@ const lessonExercises = (completed: string[]): Exercise[] =>
 
 /** Les accords déjà placés dans une leçon terminée. */
 export const knownChords = (completed: string[]): ChordId[] => [...new Set(lessonExercises(completed).flatMap((e) => (e.type === 'chord' ? [e.chord] : [])))]
+
+/** Ce sur quoi portent les exercices : les leçons terminées en Débutant ; toutes les notions et les accords cochés dans les autres modes. */
+export function practiceScope({ settings, profile }: SaveData): { lessons: string[]; chords: ChordId[] } {
+  if (settings.mode === 'perfectionnement' || settings.mode === 'libre') return { lessons: LESSONS.map((l) => l.id), chords: settings.accords }
+  return { lessons: profile.completedLessons, chords: knownChords(profile.completedLessons) }
+}
 
 const fingerName = (n: number) => {
   const name = FINGERS[n - 1].name.toLowerCase()
@@ -138,8 +145,7 @@ const rhythmQuestion = (pattern: Strum[]): Exercise => {
 }
 
 /** Toutes les questions possibles d'une famille pour cet élève. */
-export function seriesPool(id: Family['id'], completed: string[]): Exercise[] {
-  const chords = knownChords(completed)
+export function seriesPool(id: Family['id'], completed: string[], chords = knownChords(completed)): Exercise[] {
   switch (id) {
     case 'visuelle':
       return [...lessonExercises(completed).filter((e) => e.type === 'part'), ...STRINGS.map(openStringQuestion), ...chords.map((c) => diagramQuestion(c, chords))]
@@ -158,7 +164,7 @@ export function seriesPool(id: Family['id'], completed: string[]): Exercise[] {
   }
 }
 
-export const buildSeries = (f: Family, completed: string[]): Exercise[] => shuffled(seriesPool(f.id, completed)).slice(0, f.size)
+export const buildSeries = (f: Family, completed: string[], chords?: ChordId[]): Exercise[] => shuffled(seriesPool(f.id, completed, chords)).slice(0, f.size)
 
 /** Deux accords à enchaîner, différents de la paire précédente quand c'est possible. */
 export function pickPair(known: ChordId[], previous: ChordId[] = []): [ChordId, ChordId] {

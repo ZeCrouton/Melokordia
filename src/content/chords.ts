@@ -26,6 +26,9 @@ export const CHORDS: Chord[] = [
   { id: 'Dm', root: 2, minor: true, frets: [-1, -1, 0, 2, 3, 1], fingers: [0, 0, 0, 2, 3, 1] },
 ]
 
+/** Les six accords enseignés en premier, dans l'ordre de CHORDS. */
+export const BASE_CHORDS: ChordId[] = ['Em', 'Am', 'E', 'D', 'C', 'G']
+
 export const chordById = (id: ChordId): Chord => CHORDS.find((c) => c.id === id) as Chord
 
 const STRING_ORDER: StringNo[] = [6, 5, 4, 3, 2, 1]

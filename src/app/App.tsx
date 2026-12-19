@@ -3,7 +3,7 @@ import { HashRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { UpdateBanner } from '../components/UpdateBanner'
 import { useAudioSettings } from '../audio/hooks'
 import { transport } from '../audio/transport'
-import { AppStateProvider } from '../state/AppState'
+import { AppStateProvider, useAppState } from '../state/AppState'
 import { Dashboard } from '../features/dashboard/Dashboard'
 import { Explorer } from '../features/explorer/Explorer'
 import { Exercices } from '../features/exercices/Exercices'
@@ -12,6 +12,7 @@ import { Parcours } from '../features/parcours/Parcours'
 import { Progres } from '../features/progres/Progres'
 import { Reglages } from '../features/reglages/Reglages'
 import { Lecon } from '../features/lecon/Lecon'
+import { ChoixMode } from '../features/mode/ChoixMode'
 import { Layout } from './Layout'
 
 /** Applique le volume choisi, et coupe tout son quand on change de page. */
@@ -22,25 +23,35 @@ function AudioSync() {
   return null
 }
 
+/** Tant que le mode n'est pas choisi, chaque adresse mène à la question. */
+function Screens() {
+  const { mode } = useAppState().data.settings
+  if (!mode) return <ChoixMode />
+  return (
+    <Routes>
+      <Route path="mode" element={<ChoixMode />} />
+      <Route path="lecon/:id" element={<Lecon />} />
+      <Route path="serie/:famille" element={<Serie />} />
+      <Route element={<Layout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="parcours" element={<Parcours />} />
+        <Route path="exercices" element={<Exercices />} />
+        <Route path="explorer" element={<Explorer />} />
+        <Route path="progres" element={<Progres />} />
+        <Route path="reglages" element={<Reglages />} />
+        <Route path="*" element={<Dashboard />} />
+      </Route>
+    </Routes>
+  )
+}
+
 export default function App() {
   return (
     <AppStateProvider>
       <HashRouter>
         <AudioSync />
         <UpdateBanner />
-        <Routes>
-          <Route path="lecon/:id" element={<Lecon />} />
-          <Route path="serie/:famille" element={<Serie />} />
-          <Route element={<Layout />}>
-            <Route index element={<Dashboard />} />
-            <Route path="parcours" element={<Parcours />} />
-            <Route path="exercices" element={<Exercices />} />
-            <Route path="explorer" element={<Explorer />} />
-            <Route path="progres" element={<Progres />} />
-            <Route path="reglages" element={<Reglages />} />
-            <Route path="*" element={<Dashboard />} />
-          </Route>
-        </Routes>
+        <Screens />
       </HashRouter>
     </AppStateProvider>
   )

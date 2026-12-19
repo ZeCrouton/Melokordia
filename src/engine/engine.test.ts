@@ -68,7 +68,7 @@ describe('parseImport', () => {
   it('relit une sauvegarde complète sans rien perdre (badges, accords, sons, séances)', () => {
     const data = defaultData()
     data.profile = { ...data.profile, xp: 300, completedLessons: ['decouvrir-parties'], badges: ['premiere-lecon'], chordDays: { Em: ['2026-12-01', '2026-12-02'] }, lessonStats: { 'decouvrir-parties': { bestScore: 0.9, attempts: 2 } } }
-    data.settings = { ...data.settings, notation: 'en', soundVolume: 0.4, soundMuted: true, bpm: 95 }
+    data.settings = { ...data.settings, notation: 'en', soundVolume: 0.4, soundMuted: true, bpm: 95, mode: 'perfectionnement', accords: ['Em', 'A'] }
     data.sessions = [{ date: '2026-12-01', minutes: 6, xp: 30 }]
     expect(parseImport(JSON.stringify(data))).toEqual(data)
   })
@@ -93,7 +93,7 @@ describe('parseImport', () => {
         sessions: [{ date: 'hier', minutes: 5 }, { date: '2026-12-18', minutes: 5, xp: 2 }],
       }),
     )
-    expect(out.settings).toEqual(defaultData().settings)
+    expect(out.settings).toEqual({ ...defaultData().settings, mode: 'debutant' })
     expect(out.profile.xp).toBe(0)
     expect(out.profile.completedLessons).toEqual(['a'])
     expect(out.sessions).toEqual([{ date: '2026-12-18', minutes: 5, xp: 2 }])

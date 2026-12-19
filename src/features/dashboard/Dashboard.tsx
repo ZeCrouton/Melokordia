@@ -1,14 +1,17 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { CalendarIcon, FlameIcon, PlayIcon, StarIcon } from '../../components/icons'
+import { Metronome } from '../../components/audio/Metronome'
 import { MascotSays } from '../../components/Mascot'
 import { UniverseCard } from '../../components/UniverseCard'
 import { lessonById } from '../../content/lessons'
 import { FINGERS, withNotes } from '../../content/notes'
+import { modeInfo } from '../../content/modes'
 import { UNIVERSES } from '../../content/universes'
-import { nextLesson } from '../../engine/curriculum'
+import { BADGES } from '../../engine/badges'
+import { nextLesson, pathOf } from '../../engine/curriculum'
 import { levelInfo } from '../../engine/level'
-import { dayKey, minutesOn, practiceDays, streak } from '../../engine/stats'
+import { dayKey, minutesOn, practiceDays, streak, totalMinutes } from '../../engine/stats'
 import { useAppState } from '../../state/AppState'
 
 function greeting(date = new Date()) {
@@ -37,7 +40,10 @@ export function Dashboard() {
   const today = minutesOn(sessions, dayKey())
   const goal = settings.dailyGoalMin
   const goalRatio = Math.min(1, today / goal)
-  const next = nextLesson(profile.completedLessons)
+  const next = nextLesson(profile.completedLessons, settings.mode)
+  const libre = settings.mode === 'libre'
+  const onPath = new Set(pathOf(settings.mode).map((l) => l.id))
+  const universes = UNIVERSES.filter((u) => u.lessonIds.some((id) => onPath.has(id)))
   const last = lessonById(profile.lastLessonId ?? undefined)
 
   return (
@@ -50,41 +56,65 @@ export function Dashboard() {
           <p className="mt-1 text-lg font-semibold leading-snug">Quelques minutes de pratique régulière valent mieux qu’une longue séance.</p>
         </MascotSays>
 
-        <div className="sticker flex items-center gap-4 p-4">
-          <span className="sticker-text grid size-16 shrink-0 place-items-center rounded-full border-[3px] border-ink bg-grape font-display text-4xl font-bold shadow-[0_3px_0_var(--color-ink)]">
-            {lvl.level}
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="font-display text-xl font-semibold">
-              Niveau {lvl.level} : {lvl.title}
-            </p>
-            <div
-              className="mt-2 h-5 overflow-hidden rounded-full border-[3px] border-ink bg-lilac"
-              role="progressbar"
-              aria-label="Progression vers le niveau suivant"
-              aria-valuemin={0}
-              aria-valuemax={lvl.xpForLevel}
-              aria-valuenow={lvl.xpIntoLevel}
-            >
-              <div
-                className="h-full bg-sun"
-                style={{ width: `${Math.max(0, lvl.ratio) * 100}%`, borderRight: lvl.ratio > 0 ? '3px solid var(--color-ink)' : undefined }}
-              />
-            </div>
-            <p className="mt-1 text-sm font-semibold text-mute">
-              {lvl.xpIntoLevel} sur {lvl.xpForLevel} XP pour le niveau suivant
-            </p>
-          </div>
-        </div>
+        <p className="-mt-4 flex flex-wrap items-center gap-x-3 font-semibold">
+          Mode {modeInfo(settings.mode).title}
+          <Link to="/mode" className="inline-flex min-h-11 items-center font-bold underline">
+            Changer de mode
+          </Link>
+        </p>
 
-        <Link to={next ? `/lecon/${next.id}` : '/parcours'} className="btn-pop sm:self-start">
-          <PlayIcon />
-          Continuer mon apprentissage
-        </Link>
-        {next ? (
-          <p className="-mt-2 font-semibold text-mute">Prochaine leçon : {withNotes(next.title, data.settings.notation)}</p>
+        {/* Sans parcours, il n'y a pas d'XP à gagner : le niveau n'aurait pas de sens. */}
+        {!libre && (
+          <div className="sticker flex items-center gap-4 p-4">
+            <span className="sticker-text grid size-16 shrink-0 place-items-center rounded-full border-[3px] border-ink bg-grape font-display text-4xl font-bold shadow-[0_3px_0_var(--color-ink)]">
+              {lvl.level}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-xl font-semibold">
+                Niveau {lvl.level} : {lvl.title}
+              </p>
+              <div
+                className="mt-2 h-5 overflow-hidden rounded-full border-[3px] border-ink bg-lilac"
+                role="progressbar"
+                aria-label="Progression vers le niveau suivant"
+                aria-valuemin={0}
+                aria-valuemax={lvl.xpForLevel}
+                aria-valuenow={lvl.xpIntoLevel}
+              >
+                <div
+                  className="h-full bg-sun"
+                  style={{ width: `${Math.max(0, lvl.ratio) * 100}%`, borderRight: lvl.ratio > 0 ? '3px solid var(--color-ink)' : undefined }}
+                />
+              </div>
+              <p className="mt-1 text-sm font-semibold text-mute">
+                {lvl.xpIntoLevel} sur {lvl.xpForLevel} XP pour le niveau suivant
+              </p>
+            </div>
+          </div>
+        )}
+
+        {libre ? (
+          <>
+            <Link to="/exercices" className="btn-pop sm:self-start">
+              <PlayIcon />
+              Choisir un exercice
+            </Link>
+            <Link to="/parcours" className="btn-soft sm:self-start">
+              Consulter les leçons
+            </Link>
+          </>
         ) : (
-          <p className="-mt-2 font-semibold text-mute">Tu as terminé toutes les leçons disponibles. D’autres arriveront bientôt.</p>
+          <>
+            <Link to={next ? `/lecon/${next.id}` : '/parcours'} className="btn-pop sm:self-start">
+              <PlayIcon />
+              Continuer mon apprentissage
+            </Link>
+            {next ? (
+              <p className="-mt-2 font-semibold text-mute">Prochaine leçon : {withNotes(next.title, data.settings.notation)}</p>
+            ) : (
+              <p className="-mt-2 font-semibold text-mute">Tu as terminé toutes les leçons disponibles. D’autres arriveront bientôt.</p>
+            )}
+          </>
         )}
       </section>
 
@@ -112,7 +142,11 @@ export function Dashboard() {
           </p>
         </div>
         <dl className="grid grid-cols-3 gap-3">
-          <Stat icon={<StarIcon />} value={`${profile.xp} XP`} label="Expérience" color="var(--color-sun)" />
+          {libre ? (
+            <Stat icon={<StarIcon />} value={`${totalMinutes(sessions)} min`} label="Au total" color="var(--color-sun)" />
+          ) : (
+            <Stat icon={<StarIcon />} value={`${profile.xp} XP`} label="Expérience" color="var(--color-sun)" />
+          )}
           <Stat
             icon={<FlameIcon />}
             value={plural(streak(sessions), 'jour', 'jours')}
@@ -128,23 +162,27 @@ export function Dashboard() {
         </dl>
       </section>
 
-      <section aria-labelledby="titre-cordes" className="flex flex-col gap-4">
-        <div>
-          <h2 id="titre-cordes" className="text-3xl">
-            Ton parcours
-          </h2>
-          <p className="mt-1 font-semibold text-mute">Six univers, comme les six cordes. On commence par la plus grave.</p>
-        </div>
-        <ol className="flex flex-col gap-4">
-          {UNIVERSES.map((u) => (
-            <li key={u.id}>
-              <Link to="/parcours" className="card-link">
-                <UniverseCard u={u} settings={settings} completed={profile.completedLessons} />
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </section>
+      {libre ? (
+        <Metronome />
+      ) : (
+        <section aria-labelledby="titre-cordes" className="flex flex-col gap-4">
+          <div>
+            <h2 id="titre-cordes" className="text-3xl">
+              Ton parcours
+            </h2>
+            <p className="mt-1 font-semibold text-mute">{settings.mode === 'perfectionnement' ? 'Des changements d’accords jusqu’aux accords barrés. Les bases restent ouvertes dans « Mon parcours ».' : 'Six univers, comme les six cordes. On commence par la plus grave.'}</p>
+          </div>
+          <ol className="flex flex-col gap-4">
+            {universes.map((u) => (
+              <li key={u.id}>
+                <Link to="/parcours" className="card-link">
+                  <UniverseCard u={u} settings={settings} completed={profile.completedLessons} />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section className="grid gap-4 sm:grid-cols-2" aria-label="Dernière leçon et récompenses">
         <div className="sticker p-4" style={{ background: 'var(--color-bubble)' }}>
@@ -155,7 +193,7 @@ export function Dashboard() {
         </div>
         <div className="sticker p-4" style={{ background: 'var(--color-sky)' }}>
           <h2 className="text-xl">Récompenses</h2>
-          <p className="mt-1 font-semibold">Pas encore de badge. Ils arrivent bientôt, et se gagneront en progressant.</p>
+          <p className="mt-1 font-semibold">{plural(profile.badges.length, 'badge obtenu', 'badges obtenus')} sur {BADGES.length}. La liste est dans « Mes progrès ».</p>
         </div>
       </section>
 

@@ -1,6 +1,10 @@
 import type { Cordes } from '../audio/samples'
+import { BASE_CHORDS, CHORDS } from '../content/chords'
+import type { ChordId } from '../content/chords'
+import { MODES } from '../content/modes'
+import type { Mode } from '../content/modes'
 
-export const SCHEMA_VERSION = 5
+export const SCHEMA_VERSION = 6
 
 export type Notation = 'fr' | 'en'
 export const GOALS = [5, 10, 15, 20] as const
@@ -18,7 +22,14 @@ export interface Settings {
   cordes: Cordes
   /** Tempo du métronome et des rythmiques, en battements par minute. */
   bpm: number
+  /** Parcours choisi à la première ouverture ; null tant que la question n'a pas reçu de réponse. */
+  mode: Mode | null
+  /** Accords des exercices, en Perfectionnement et en Libre. En Débutant, ce sont ceux des leçons terminées. */
+  accords: ChordId[]
 }
+
+/** En dessous, il n'y a pas de changement d'accord à travailler. */
+export const MIN_CHORDS = 2
 
 export const BPM_MIN = 40
 export const BPM_MAX = 160
@@ -60,7 +71,7 @@ export function defaultData(): SaveData {
   return {
     app: 'melokordia',
     schemaVersion: SCHEMA_VERSION,
-    settings: { notation: 'fr', leftHanded: false, dailyGoalMin: 10, reduceMotion: false, soundVolume: 0.8, soundMuted: false, cordes: 'acier', bpm: 70 },
+    settings: { notation: 'fr', leftHanded: false, dailyGoalMin: 10, reduceMotion: false, soundVolume: 0.8, soundMuted: false, cordes: 'acier', bpm: 70, mode: null, accords: [...BASE_CHORDS] },
     profile: { xp: 0, lastLessonId: null, completedLessons: [], lessonStats: {}, badges: [], chordDays: {} },
     sessions: [],
   }
@@ -95,6 +106,8 @@ export function sanitize(raw: unknown): SaveData {
   const s = isObj(raw.settings) ? raw.settings : {}
   const p = isObj(raw.profile) ? raw.profile : {}
   const sessions = Array.isArray(raw.sessions) ? raw.sessions : []
+  const completedLessons = strings(p.completedLessons)
+  const accords = CHORDS.map((c) => c.id).filter((id) => strings(s.accords).includes(id))
   return {
     app: 'melokordia',
     schemaVersion: SCHEMA_VERSION,
@@ -107,13 +120,14 @@ export function sanitize(raw: unknown): SaveData {
       soundMuted: s.soundMuted === true,
       cordes: s.cordes === 'nylon' ? 'nylon' : 'acier',
       bpm: typeof s.bpm === 'number' && s.bpm >= BPM_MIN && s.bpm <= BPM_MAX ? Math.round(s.bpm) : base.settings.bpm,
+      // Qui a déjà suivi des leçons avant l'arrivée des modes reste dans le parcours débutant, sans question.
+      mode: MODES.find((m) => m.id === s.mode)?.id ?? (completedLessons.length ? 'debutant' : null),
+      accords: accords.length >= MIN_CHORDS ? accords : base.settings.accords,
     },
     profile: {
       xp: num(p.xp, 0),
       lastLessonId: typeof p.lastLessonId === 'string' ? p.lastLessonId : null,
-      completedLessons: Array.isArray(p.completedLessons)
-        ? p.completedLessons.filter((x): x is string => typeof x === 'string')
-        : [],
+      completedLessons,
       lessonStats: sanitizeStats(p.lessonStats),
       badges: strings(p.badges),
       chordDays: sanitizeChordDays(p.chordDays),

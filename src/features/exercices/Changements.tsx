@@ -6,7 +6,7 @@ import { ChordDiagram } from '../../components/ChordDiagram'
 import { PlayerBar } from '../../components/player'
 import { withNotes } from '../../content/notes'
 import type { Strum } from '../../content/types'
-import { changeTip, knownChords, pickPair } from '../../engine/series'
+import { changeTip, pickPair, practiceScope } from '../../engine/series'
 import { useAppState } from '../../state/AppState'
 import { BPM_MIN } from '../../storage/schema'
 
@@ -21,7 +21,7 @@ const ONE_STROKE: Strum[] = ['D', '-', '-', '-', '-', '-', '-', '-']
 export function Changements({ onDone }: { onDone: (best: number | null) => void }) {
   const { data } = useAppState()
   const { notation, leftHanded } = data.settings
-  const chords = knownChords(data.profile.completedLessons)
+  const chords = practiceScope(data).chords
   const [pair, setPair] = useState(() => pickPair(chords))
   const [bpm, setBpm] = useState(START_BPM)
   const [best, setBest] = useState<number | null>(null)

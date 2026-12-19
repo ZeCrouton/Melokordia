@@ -7,7 +7,7 @@ import { NewBadges, PlayerBar } from '../../components/player'
 import type { ChordId } from '../../content/chords'
 import type { Badge } from '../../engine/badges'
 import { applyPracticeResult } from '../../engine/progress'
-import { buildSeries, familyById } from '../../engine/series'
+import { buildSeries, familyById, practiceScope } from '../../engine/series'
 import type { Family } from '../../engine/series'
 import { dayKey } from '../../engine/stats'
 import { useAppState } from '../../state/AppState'
@@ -52,7 +52,10 @@ function Finished({ title, text, badges, again, onAgain }: { title: string; text
 function SeriePlayer({ family, onAgain }: { family: Family; onAgain: () => void }) {
   const { data } = useAppState()
   const end = usePracticeEnd()
-  const [first] = useState(() => buildSeries(family, data.profile.completedLessons))
+  const [first] = useState(() => {
+    const { lessons, chords } = practiceScope(data)
+    return buildSeries(family, lessons, chords)
+  })
   const [queue, setQueue] = useState(first)
   const [idx, setIdx] = useState(0)
   const [right, setRight] = useState(0)
@@ -115,7 +118,7 @@ export function Serie() {
   const { data } = useAppState()
   const [round, setRound] = useState(0)
   const family = familyById(famille)
-  if (!family || !data.profile.completedLessons.includes(family.opensWith)) return <Navigate to="/exercices" replace />
+  if (!family || !practiceScope(data).lessons.includes(family.opensWith)) return <Navigate to="/exercices" replace />
   const again = () => setRound((r) => r + 1)
   return (
     <main className="mx-auto min-h-dvh w-full max-w-xl px-5 py-6">

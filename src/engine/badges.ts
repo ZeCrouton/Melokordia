@@ -1,9 +1,8 @@
 import { UNIVERSES } from '../content/universes'
+import { BASE_CHORDS } from '../content/chords'
 import type { ChordId } from '../content/chords'
 import type { SaveData } from '../storage/schema'
 import { streak } from './stats'
-
-export const BASE_CHORDS: ChordId[] = ['Em', 'Am', 'C', 'G', 'D', 'E']
 
 /** Un accord est maîtrisé quand il a été placé sans erreur lors de deux jours différents : une fois, c'est peut-être de la chance ou de la mémoire immédiate. */
 export const isMastered = (d: SaveData, id: ChordId): boolean => (d.profile.chordDays[id]?.length ?? 0) >= 2

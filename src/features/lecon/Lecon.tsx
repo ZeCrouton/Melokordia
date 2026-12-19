@@ -55,7 +55,7 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
       score: out.score,
       firstCompletion: out.firstCompletion,
       levelUp: after > before ? after : null,
-      nextId: nextLesson(out.data.profile.completedLessons)?.id ?? null,
+      nextId: nextLesson(out.data.profile.completedLessons, out.data.settings.mode)?.id ?? null,
       badges: out.badges,
     })
   }
@@ -171,7 +171,7 @@ export function Lecon() {
   const { id } = useParams()
   const { data } = useAppState()
   const lesson = lessonById(id)
-  if (!lesson || !isUnlocked(lesson.id, data.profile.completedLessons)) return <Navigate to="/parcours" replace />
+  if (!lesson || !isUnlocked(lesson.id, data.profile.completedLessons, data.settings.mode)) return <Navigate to="/parcours" replace />
   return (
     <main className="mx-auto min-h-dvh w-full max-w-xl px-5 py-6">
       <LessonPlayer key={lesson.id} lesson={lesson} />

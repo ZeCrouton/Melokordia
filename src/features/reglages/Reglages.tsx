@@ -1,9 +1,11 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { audio } from '../../audio/engine'
 import type { Cordes } from '../../audio/samples'
+import { Link } from 'react-router-dom'
 import { ListenButton } from '../../components/audio/controls'
 import { PageHead } from '../../components/PageHead'
 import { Segmented } from '../../components/Segmented'
+import { modeInfo } from '../../content/modes'
 import { dayKey } from '../../engine/stats'
 import { useAppState } from '../../state/AppState'
 import { GOALS, parseImport, type DailyGoal, type Notation } from '../../storage/schema'
@@ -53,6 +55,12 @@ export function Reglages() {
   return (
     <div className="flex flex-col gap-5">
       <PageHead title="Réglages" say="Adapte l’application à ta pratique. Tout est enregistré automatiquement." />
+
+      <Row title={`Mode ${modeInfo(settings.mode).title}`} hint="Il décide du parcours et des exercices ouverts. En changer n’efface rien.">
+        <Link to="/mode" className={button}>
+          Changer de mode
+        </Link>
+      </Row>
 
       <Row title="Noms des notes" hint="Do, Ré, Mi ou C, D, E : à toi de choisir.">
         <Segmented<Notation>
