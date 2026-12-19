@@ -7,6 +7,7 @@ import { AppStateProvider, useAppState } from '../state/AppState'
 import { Dashboard } from '../features/dashboard/Dashboard'
 import { Explorer } from '../features/explorer/Explorer'
 import { Exercices } from '../features/exercices/Exercices'
+import { Pratique, Theme } from '../features/exercices/Pratique'
 import { Serie } from '../features/exercices/Serie'
 import { Parcours } from '../features/parcours/Parcours'
 import { Progres } from '../features/progres/Progres'
@@ -33,11 +34,13 @@ function Screens() {
       <Route path="mode" element={<ChoixMode />} />
       <Route path="lecon/:id" element={<Lecon />} />
       <Route path="serie/:famille" element={<Serie />} />
+      <Route path="pratique/:univers/:exercice" element={<Pratique />} />
       <Route path="seance/:univers?" element={<Seance />} />
       <Route element={<Layout />}>
         <Route index element={<Dashboard />} />
         <Route path="parcours" element={<Parcours />} />
         <Route path="exercices" element={<Exercices />} />
+        <Route path="exercices/:univers" element={<Theme />} />
         <Route path="explorer" element={<Explorer />} />
         <Route path="progres" element={<Progres />} />
         <Route path="reglages" element={<Reglages />} />

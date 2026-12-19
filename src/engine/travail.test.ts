@@ -11,7 +11,7 @@ import type { DrillState, SaveData } from '../storage/schema'
 import { applyDrillResult } from './progress'
 import { knownChords } from './series'
 import { addDays } from './stats'
-import { buildSession, drillsOf, finishedModule, minutesOf, nextState } from './travail'
+import { buildSession, drillsOf, finishedModule, minutesOf, nextState, themeDrills } from './travail'
 
 const IDS = LESSONS.map((l) => l.id)
 const DAY = '2026-12-19'
@@ -113,6 +113,32 @@ describe('programme de la séance', () => {
         expect(plan.some((p) => p.drill.id.startsWith('change-'))).toBe(true)
         expect(plan.at(-1)!.part).toBe('Jouer')
         expect(minutesOf(plan)).toBeGreaterThanOrEqual(8)
+      }
+  })
+})
+
+describe('exercices au choix, par thème', () => {
+  it('en a au moins quatre par thème, et une dizaine en rythme, une fois tout appris', () => {
+    for (const u of UNIVERSES) expect(themeDrills(student(IDS), u).length, u.id).toBeGreaterThanOrEqual(4)
+    expect(themeDrills(student(IDS), UNIVERSES[3]).length).toBeGreaterThanOrEqual(10)
+  })
+  it('ne propose que ce qui a été vu, et toujours les exercices de la leçon terminée', () => {
+    for (const id of IDS) {
+      const data = student(upTo(id))
+      const known = knownChords(upTo(id))
+      const all = UNIVERSES.map((u) => themeDrills(data, u))
+      for (const d of all.flat()) for (const c of d.chords) expect(known, `${id} : ${d.id}`).toContain(c)
+      for (const list of all) expect(new Set(list.map((d) => d.id)).size).toBe(list.length)
+      const ids = all.flat().map((d) => d.id)
+      for (const d of drillsOf(id)) expect(ids, id).toContain(d.id)
+    }
+  })
+  it('ouvre tous les thèmes dans les autres modes, avec les accords cochés seulement', () => {
+    for (const accords of [['Em', 'Am'], ['C', 'F'], ['G', 'Dm']] as ChordId[][])
+      for (const u of UNIVERSES) {
+        const list = themeDrills(student([], {}, { mode: 'libre', accords }), u)
+        expect(list.length, `${u.id} ${accords}`).toBeGreaterThan(0)
+        for (const d of list) for (const c of d.chords) expect(accords).toContain(c)
       }
   })
 })

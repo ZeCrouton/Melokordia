@@ -1,0 +1,125 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, Navigate, useParams } from 'react-router-dom'
+import { PracticeStep } from '../../components/exercises/PracticeStep'
+import { CheckIcon, PlayIcon } from '../../components/icons'
+import { Mascot } from '../../components/Mascot'
+import { NewBadges } from '../../components/player'
+import { chordById, chordName } from '../../content/chords'
+import { withNotes } from '../../content/notes'
+import { UNIVERSES } from '../../content/universes'
+import type { Badge } from '../../engine/badges'
+import { applyDrillResult } from '../../engine/progress'
+import { dayKey, duration } from '../../engine/stats'
+import { backIn, reasonOf, themeDrills } from '../../engine/travail'
+import { useAppState } from '../../state/AppState'
+
+/** Les exercices à jouer d'un thème, au choix. */
+export function Theme() {
+  const { univers } = useParams()
+  const { data } = useAppState()
+  const { notation } = data.settings
+  const u = UNIVERSES.find((x) => x.id === univers)
+  const drills = u ? themeDrills(data, u) : []
+  if (!u || !drills.length) return <Navigate to="/exercices" replace />
+  return (
+    <div className="flex flex-col gap-6">
+      <Link to="/exercices" className="btn-soft self-start !min-h-11 px-4 text-base">
+        Tous les thèmes
+      </Link>
+      <header>
+        <h1 className="text-4xl">{u.title}</h1>
+        <p className="mt-2 text-lg font-semibold leading-snug">Prends ta guitare et choisis un exercice. Deux ou trois bien répétés valent mieux que toute la liste en une fois.</p>
+      </header>
+      <ul className="flex flex-col gap-4">
+        {drills.map((d) => {
+          const state = data.profile.travail[d.id]
+          return (
+            <li key={d.id}>
+              <Link to={`/pratique/${u.id}/${d.id}`} className="card-link">
+                <div className="sticker flex items-center gap-4 p-4">
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-xl">{withNotes(d.title, notation)}</h2>
+                    {d.id.startsWith('grille-') && d.illustration?.kind === 'grille' && <p className="mt-1 font-semibold">{d.illustration.chords.map((c) => chordName(chordById(c), notation)).join(', ')}</p>}
+                    <p className="mt-1 font-semibold text-mute">
+                      {duration(d.seconds)} · {reasonOf(state, dayKey())}
+                    </p>
+                  </div>
+                  {state && state.level > 0 ? <CheckIcon /> : <PlayIcon />}
+                </div>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
+
+/** Un seul exercice, hors séance : le verdict compte de la même façon pour les révisions. */
+export function Pratique() {
+  const { univers, exercice } = useParams()
+  // Une autre adresse repart de zéro : ni minuteur ni résultat de l'exercice précédent.
+  return <DrillPlayer key={`${univers}/${exercice}`} univers={univers} exercice={exercice} />
+}
+
+function DrillPlayer({ univers, exercice }: { univers?: string; exercice?: string }) {
+  const { data, replaceAll } = useAppState()
+  const { notation, leftHanded } = data.settings
+  const [result, setResult] = useState<{ back: string; badges: Badge[] } | null>(null)
+  const heading = useRef<HTMLElement | null>(null)
+  useEffect(() => heading.current?.focus(), [result])
+  const setHeading = (el: HTMLElement | null) => {
+    heading.current = el
+  }
+  const u = UNIVERSES.find((x) => x.id === univers)
+  const drill = u && themeDrills(data, u).find((d) => d.id === exercice)
+  if (!drill) return <Navigate to="/exercices" replace />
+
+  const judge = (ok: boolean, seconds: number) => {
+    const out = applyDrillResult(data, data.sessions, drill.id, ok, Math.max(1, Math.round(seconds / 60)), dayKey())
+    replaceAll(out.data)
+    setResult({ back: backIn(out.data.profile.travail[drill.id].level), badges: out.badges })
+  }
+  const list = `/exercices/${u.id}`
+  return (
+    <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-6 px-5 py-6">
+      {result ? (
+        <div className="flex flex-col items-center gap-6 text-center">
+          <Mascot size={170} mood="cheer" decorative />
+          <h1 ref={setHeading} tabIndex={-1} className="text-4xl outline-none">
+            Exercice terminé
+          </h1>
+          <p className="text-xl font-semibold">Ta séance de travail pourra te le reproposer {result.back}. Le temps joué compte dans ton objectif du jour.</p>
+          <NewBadges badges={result.badges} />
+          <div className="flex w-full flex-col gap-4">
+            <Link to={list} className="btn-pop w-full">
+              Choisir un autre exercice
+            </Link>
+            <button type="button" className="btn-soft w-full" onClick={() => setResult(null)}>
+              Refaire celui-ci
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
+          <Link to={list} className="btn-soft self-start !min-h-11 px-4 text-base">
+            Retour aux exercices
+          </Link>
+          <PracticeStep
+            tag={u.title}
+            title={drill.title}
+            body={drill.body}
+            goal={drill.goal}
+            illustration={drill.illustration}
+            seconds={drill.seconds}
+            click={drill.click}
+            notation={notation}
+            leftHanded={leftHanded}
+            headingRef={setHeading}
+            onJudge={judge}
+          />
+        </>
+      )}
+    </main>
+  )
+}

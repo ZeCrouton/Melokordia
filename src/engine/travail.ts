@@ -5,6 +5,7 @@ import { POP_FOLK, TEMPS } from '../content/lessons/rythme'
 import { GRILLES, LESSON_DRILLS, MORE_PAIRS, PARTNER } from '../content/travail'
 import type { Drill } from '../content/travail'
 import { UNIVERSES } from '../content/universes'
+import type { Universe } from '../content/universes'
 import type { DrillState, SaveData } from '../storage/schema'
 import { changeTip, knownChords, practiceScope } from './series'
 import { addDays, daysBetween } from './stats'
@@ -21,6 +22,8 @@ export interface PlannedDrill {
 
 /** Jours avant le retour d'un exercice, selon le nombre de séances de suite où il était acquis. */
 const DELAYS = [1, 3, 7, 14]
+/** Le même délai, en toutes lettres. */
+export const backIn = (level: number) => ['demain', 'dans 3 jours', 'dans une semaine', 'dans deux semaines'][Math.min(level, DELAYS.length - 1)]
 export const delayOf = (level: number) => DELAYS[Math.min(level, DELAYS.length - 1)]
 
 /** Un exercice à retravailler repart de zéro. Refait le même jour, un exercice acquis n'avance pas deux fois : c'est l'oubli entre deux jours qu'on teste. */
@@ -64,7 +67,7 @@ const changeDrill = (a: ChordId, b: ChordId): Drill => ({
 
 const gridDrill = (chords: ChordId[], popFolk: boolean): Drill => ({
   id: `grille-${chords.join('-')}`,
-  title: 'Une grille pour finir',
+  title: 'Une grille à jouer',
   body: [
     popFolk
       ? 'Écoute la grille une fois, puis joue-la en boucle avec le motif pop-folk, un accord par mesure. Reviens à un coup par temps si un changement te fait perdre le fil.'
@@ -92,6 +95,31 @@ export function drillsOf(lessonId: string): Drill[] {
 const isChange = (d: Drill) => d.id.startsWith('change-')
 const byId = (drills: Drill[]) => [...new Map(drills.map((d) => [d.id, d])).values()]
 
+/** Les changements d'accords à travailler avec ces accords. */
+function changesOf(chords: ChordId[]): Drill[] {
+  const pairs = [...(Object.entries(PARTNER) as [ChordId, ChordId][]).map(([b, a]): [ChordId, ChordId] => [a, b]), ...MORE_PAIRS].filter((p) => p.every((c) => chords.includes(c)))
+  if (!pairs.length && chords.length > 1) pairs.push([chords[0], chords[1]])
+  return pairs.map(([a, b]) => changeDrill(a, b))
+}
+
+/** Les grilles jouables avec ces accords ; à défaut, les deux premiers en alternance. */
+function gridsOf(chords: ChordId[]): ChordId[][] {
+  const grids = GRILLES.filter((g) => g.every((c) => chords.includes(c)))
+  return grids.length || chords.length < 2 ? grids : [[chords[0], chords[1], chords[0], chords[1]]]
+}
+const knowsPopFolk = (data: SaveData) => data.settings.mode !== 'debutant' || data.profile.completedLessons.includes('rythme-motifs')
+
+/** Tous les exercices d'un thème que l'élève peut jouer maintenant : ceux des leçons terminées en Débutant, tous dans les autres modes, avec les accords connus. */
+export function themeDrills(data: SaveData, u: Universe): Drill[] {
+  const { lessons, chords } = practiceScope(data)
+  const own = u.lessonIds.filter((id) => lessons.includes(id))
+  return byId([
+    ...own.flatMap(drillsOf),
+    ...(u.id === 'accords' && own.length ? [...chords.map(cleanDrill), ...changesOf(chords)] : []),
+    ...(own.includes('enchainer-grille') ? gridsOf(chords).map((g) => gridDrill(g, knowsPopFolk(data))) : []),
+  ]).filter((d) => d.chords.every((c) => chords.includes(c)))
+}
+
 /** Tout ce que l'élève peut réviser, du plus ancien au plus récent. */
 function pool(data: SaveData): Drill[] {
   const { chords } = practiceScope(data)
@@ -102,9 +130,7 @@ function pool(data: SaveData): Drill[] {
   // Les tout premiers gestes quittent les révisions une fois bien acquis : jouer des accords les entretient.
   const basics = new Set(LESSON_DRILLS.filter((d) => /^(decouvrir|mains)-/.test(d.lessonId) && (data.profile.travail[d.id]?.level ?? 0) >= 3).map((d) => d.id))
   const has = (c: ChordId) => chords.includes(c)
-  const pairs = [...(Object.entries(PARTNER) as [ChordId, ChordId][]).map(([b, a]): [ChordId, ChordId] => [a, b]), ...MORE_PAIRS].filter((p) => p.every(has))
-  if (!pairs.length && chords.length > 1) pairs.push([chords[0], chords[1]])
-  return byId([...lessons.flatMap((l) => drillsOf(l.id)), ...chords.map(cleanDrill), ...pairs.map(([a, b]) => changeDrill(a, b))]).filter((d) => d.chords.every(has) && !basics.has(d.id))
+  return byId([...lessons.flatMap((l) => drillsOf(l.id)), ...chords.map(cleanDrill), ...changesOf(chords)]).filter((d) => d.chords.every(has) && !basics.has(d.id))
 }
 
 const dueOn = (s: DrillState) => addDays(s.last, delayOf(s.level))
@@ -117,8 +143,8 @@ function urgency(s: DrillState | undefined, today: string): number {
   return s.level === 0 ? 0 : 1
 }
 
-function reasonOf(s: DrillState | undefined, today: string): string {
-  if (!s) return 'Pas encore travaillé en séance'
+export function reasonOf(s: DrillState | undefined, today: string): string {
+  if (!s) return 'Pas encore travaillé'
   const days = daysBetween(s.last, today)
   const ago = days <= 0 ? 'aujourd’hui' : days === 1 ? 'hier' : `il y a ${days} jours`
   return s.level === 0 ? `À retravailler, vu ${ago}` : `Acquis, vu ${ago}`
@@ -149,9 +175,8 @@ export function buildSession(data: SaveData, today: string, universeId?: string)
   const start = warm ? [warm] : []
 
   const chords = [...new Set([...practiceScope(data).chords, ...focus.flatMap((d) => d.chords)])]
-  const popFolk = data.settings.mode !== 'debutant' || data.profile.completedLessons.includes('rythme-motifs')
-  const grids = GRILLES.filter((g) => g.every((c) => chords.includes(c)))
-  if (!grids.length && chords.length > 1) grids.push([chords[0], chords[1], chords[0], chords[1]])
+  const popFolk = knowsPopFolk(data)
+  const grids = gridsOf(chords)
   const news = focus.flatMap((d) => d.chords)
   const withNews = grids.filter((g) => g.some((c) => news.includes(c)))
   // D'abord une grille à retravailler, sinon celle jouée il y a le plus longtemps ; à égalité, la plus riche.

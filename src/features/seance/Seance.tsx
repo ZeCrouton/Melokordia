@@ -10,11 +10,10 @@ import type { Badge } from '../../engine/badges'
 import { nextLesson } from '../../engine/curriculum'
 import { applyDrillResult } from '../../engine/progress'
 import { dayKey, duration } from '../../engine/stats'
-import { buildSession, delayOf, minutesOf } from '../../engine/travail'
+import { backIn, buildSession, minutesOf } from '../../engine/travail'
 import type { PlannedDrill } from '../../engine/travail'
 import { useAppState } from '../../state/AppState'
 
-const BACK: Record<number, string> = { 1: 'demain', 3: 'dans 3 jours', 7: 'dans une semaine', 14: 'dans deux semaines' }
 
 function SeancePlayer({ plan, title, module }: { plan: PlannedDrill[]; title: string; module: boolean }) {
   const { data, replaceAll } = useAppState()
@@ -25,7 +24,7 @@ function SeancePlayer({ plan, title, module }: { plan: PlannedDrill[]; title: st
   const [before] = useState(data.sessions)
   const [today] = useState(() => dayKey())
   const [played, setPlayed] = useState(0)
-  const [done, setDone] = useState<{ title: string; back: number }[]>([])
+  const [done, setDone] = useState<{ title: string; back: string }[]>([])
   const [badges, setBadges] = useState<Badge[]>([])
   const heading = useRef<HTMLElement | null>(null)
   useEffect(() => {
@@ -89,7 +88,7 @@ function SeancePlayer({ plan, title, module }: { plan: PlannedDrill[]; title: st
               {done.map((d, i) => (
                 <li key={i} className="flex justify-between gap-3 font-semibold">
                   <span>{t(d.title)}</span>
-                  <span className="shrink-0 font-bold">{BACK[d.back]}</span>
+                  <span className="shrink-0 font-bold">{d.back}</span>
                 </li>
               ))}
             </ul>
@@ -117,7 +116,7 @@ function SeancePlayer({ plan, title, module }: { plan: PlannedDrill[]; title: st
     replaceAll(out.data)
     setPlayed(total)
     setBadges([...badges, ...out.badges])
-    setDone([...done, { title: drill.title, back: delayOf(out.data.profile.travail[drill.id].level) }])
+    setDone([...done, { title: drill.title, back: backIn(out.data.profile.travail[drill.id].level) }])
     setIdx(idx + 1)
   }
 

@@ -50,6 +50,15 @@ export const RYTHME: Lesson[] = [
         { kind: 'strum', pattern: TEMPS },
         40,
       ),
+      practice(
+        'Un coup par battement',
+        [
+          'Prends ta guitare. Gratte les cordes à vide, un coup vers le bas sur chaque battement, en comptant à voix haute.',
+          'Si le coup et le clic se confondent, tu es juste. Si tu entends les deux séparément, écoute lequel arrive en premier : c’est ce qui te dit s’il faut ralentir ou avancer.',
+        ],
+        { kind: 'strum', pattern: TEMPS },
+        60,
+      ),
     ],
   },
   {

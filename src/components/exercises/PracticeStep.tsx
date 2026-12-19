@@ -52,7 +52,8 @@ export function PracticeStep({
   click?: boolean
   notation: Notation
   leftHanded: boolean
-  onDone: () => void
+  /** Passer à la suite sans juger. Absent quand l'exercice est joué seul. */
+  onDone?: () => void
   /** Reçoit le verdict et les secondes jouées. */
   onJudge?: (ok: boolean, seconds: number) => void
   headingRef: (el: HTMLElement | null) => void
@@ -185,7 +186,7 @@ export function PracticeStep({
             </button>
           ))}
         </div>
-      ) : onJudge ? (
+      ) : onJudge && !onDone ? null : onJudge ? (
         <button type="button" className="btn-soft mt-2 w-full" onClick={onDone}>
           Passer cet exercice
         </button>

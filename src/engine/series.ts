@@ -25,7 +25,7 @@ export const FAMILIES: Family[] = [
   { id: 'visuelle', title: 'Reconnaissance visuelle', text: 'Retrouver une corde, une partie de la guitare ou le schéma d’un accord.', color: 'var(--color-u1)', opensWith: 'decouvrir-manche', size: 8 },
   { id: 'placement', title: 'Placement des doigts', text: 'Trouver sur le manche la bonne case pour une note, un accord ou un accordage.', color: 'var(--color-u2)', opensWith: 'decouvrir-manche', size: 8 },
   { id: 'accords', title: 'Mémorisation des accords', text: 'Placer un accord de mémoire à partir de son nom, et l’inverse.', color: 'var(--color-u3)', opensWith: 'accords-premiers', size: 8 },
-  { id: 'rythmes', title: 'Rythmes', text: 'Retrouver à l’oreille les coups d’un motif.', color: 'var(--color-u4)', opensWith: 'rythme-motifs', size: 5 },
+  { id: 'rythmes', title: 'Rythmes à l’oreille', text: 'Retrouver à l’oreille les coups d’un motif.', color: 'var(--color-u4)', opensWith: 'rythme-motifs', size: 5 },
   { id: 'changements', title: 'Changements d’accords', text: 'Passer d’un accord à l’autre sur ta guitare, à un tempo qui monte.', color: 'var(--color-u5)', opensWith: 'enchainer-changer', size: 0 },
 ]
 
