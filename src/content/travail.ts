@@ -14,6 +14,8 @@ export interface DrillStage {
   chord?: ChordId
   /** Nombre de mesures de l'étape. */
   bars: number
+  /** Étape d'une grille : on annonce l'accord en cours plutôt qu'un numéro d'étape. */
+  grid?: boolean
 }
 
 export interface Drill {
@@ -45,7 +47,7 @@ export function gridStages(chords: ChordId[], pattern: Stroke[], text: (chord: C
     if (last?.chord === chord) last.bars++
     else runs.push({ chord, bars: 1 })
   }
-  return runs.map(({ chord, bars }) => ({ title: bars > 1 ? `{c:${chord}}, ${bars} mesures` : `{c:${chord}}`, text: text(chord), pattern, chord, bars }))
+  return runs.map(({ chord, bars }) => ({ title: bars > 1 ? `{c:${chord}}, ${bars} mesures` : `{c:${chord}}`, text: text(chord), pattern, chord, bars, grid: true }))
 }
 
 export interface LessonDrill extends Drill {
@@ -179,7 +181,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     stages: [
       { title: 'Tous pareils', text: 'Un coup vers le bas à chaque temps. Cherche le même volume et la même durée à chaque coup.', pattern: TEMPS, bars: 4 },
       { title: 'Quatre coups doux', text: 'Même vitesse, mais en jouant doux. Le poignet reste souple.', pattern: TEMPS, bars: 1 },
-      { title: 'Quatre coups forts', text: 'Même vitesse, en jouant fort. Le schéma est le même : le volume ne se dessine pas.', pattern: TEMPS, bars: 1 },
+      { title: 'Quatre coups forts', text: 'Même vitesse, en jouant fort. Le schéma ne change pas : seule ta force de jeu change.', pattern: TEMPS, bars: 1 },
     ],
     why: ['Changer le volume sans changer la vitesse apprend à garder un geste régulier : le poignet reste souple dans les deux cas.'],
     goal: 'Tes coups tombent avec le métronome pendant une minute, même quand le volume change.',
@@ -253,7 +255,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     body: ['Alterne une mesure de quatre coups vers le bas et une mesure de silence, en comptant tout le temps.'],
     stages: [
       { title: 'Joue quatre coups', text: 'Quatre coups vers le bas, un par temps. Compte 1, 2, 3, 4.', pattern: TEMPS, bars: 1 },
-      { title: 'Silence : compte quand même', text: 'Pose la main à plat sur les cordes pour les faire taire et compte 1, 2, 3, 4 dans ta tête. Repars sur le 1.', pattern: ['-', '-', '-', '-', '-', '-', '-', '-'], bars: 1 },
+      { title: 'Silence : compte quand même', text: 'Pose la main à plat sur les cordes pour les faire taire et compte 1, 2, 3, 4 dans ta tête. Au 1 de la mesure suivante, rejoue quatre coups.', pattern: ['-', '-', '-', '-', '-', '-', '-', '-'], bars: 1 },
     ],
     why: ['On a tendance à repartir trop tôt, parce qu’un silence paraît plus long qu’il n’est.', 'Quand tu tombes juste à chaque fois, décoche le métronome : ton pied devient ton seul repère.'],
     goal: 'Huit reprises de suite exactement sur le 1.',
@@ -313,7 +315,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     body: ['Pose {c:Em} et joue le motif en boucle, jusqu’à ce qu’il tourne tout seul.'],
     stages: [
       { title: 'En comptant à voix haute', text: 'Joue le motif sur {c:Em} en comptant « 1 et 2 et 3 et 4 et » à voix haute.', pattern: POP_FOLK, bars: 4, chord: 'Em' },
-      { title: 'Sans compter', text: 'Arrête de compter, mais pas la main : le motif continue au même endroit.', pattern: POP_FOLK, bars: 4, chord: 'Em' },
+      { title: 'Sans compter', text: 'Arrête de compter à voix haute, mais continue de compter dans ta tête. La main ne change pas.', pattern: POP_FOLK, bars: 4, chord: 'Em' },
       { title: 'En parlant par-dessus', text: 'Parle ou chante par-dessus pendant que la main joue le motif.', pattern: POP_FOLK, bars: 4, chord: 'Em' },
     ],
     why: ['Quand le motif tourne tout seul pendant que tu parles, c’est qu’il est devenu automatique.'],
@@ -328,8 +330,8 @@ export const LESSON_DRILLS: LessonDrill[] = [
     title: 'Monter le motif en deux moitiés',
     body: ['Pose {c:Em}. Tu joues chaque moitié du motif seule, puis les deux réunies.'],
     stages: [
-      { title: 'Première moitié : 1 et 2 et', text: 'Bas sur le 1, bas sur le 2, haut sur le « et » du 2. Ne joue rien sur le 3 et le 4.', pattern: ['D', '-', 'D', 'U', '-', '-', '-', '-'], bars: 4, chord: 'Em' },
-      { title: 'Seconde moitié : 3 et 4 et', text: 'Rien sur le 3 : haut sur le « et » du 3, bas sur le 4, haut sur le « et » du 4.', pattern: ['-', '-', '-', '-', '-', 'U', 'D', 'U'], bars: 4, chord: 'Em' },
+      { title: 'Première moitié : 1 et 2 et', text: 'Bas sur le 1, rien sur le « et », bas sur le 2, haut sur le « et ». Ne joue rien sur le 3 et le 4.', pattern: ['D', '-', 'D', 'U', '-', '-', '-', '-'], bars: 4, chord: 'Em' },
+      { title: 'Seconde moitié : 3 et 4 et', text: 'Ne joue rien sur le 1 et le 2. Puis rien sur le 3, haut sur son « et », bas sur le 4, haut sur son « et ».', pattern: ['-', '-', '-', '-', '-', 'U', 'D', 'U'], bars: 4, chord: 'Em' },
       { title: 'Les deux réunies', text: 'Joue le motif entier, sans coup sur le 3.', pattern: POP_FOLK, bars: 4, chord: 'Em' },
     ],
     why: ['Une difficulté isolée se règle en quelques minutes ; noyée dans le motif entier, elle se répète à chaque mesure.'],
@@ -344,10 +346,10 @@ export const LESSON_DRILLS: LessonDrill[] = [
     title: 'Garder le motif en changeant d’accord',
     body: ['Joue le motif pop-folk en changeant d’accord à chaque mesure : {c:Em}, {c:Am}, {c:Em}, {c:Am}. La main qui gratte ne s’arrête jamais.'],
     stages: [
-      { title: 'Une mesure sur {c:Em}', text: 'Joue le motif sur {c:Em}. Lève les doigts pendant le tout dernier coup, vers le haut, pour poser {c:Am} sur le 1.', pattern: POP_FOLK, bars: 1, chord: 'Em' },
-      { title: 'Une mesure sur {c:Am}', text: 'Joue le motif sur {c:Am}. Au dernier coup, vers le haut, lève les doigts et prépare {c:Em}.', pattern: POP_FOLK, bars: 1, chord: 'Am' },
+      { title: 'Une mesure sur {c:Em}', text: 'Joue le motif sur {c:Em}. Au dernier coup de la mesure, vers le haut, lève les doigts pour être prêt à poser {c:Am} sur le 1.', pattern: POP_FOLK, bars: 1, chord: 'Em' },
+      { title: 'Une mesure sur {c:Am}', text: 'Joue le motif sur {c:Am}. Au dernier coup de la mesure, vers le haut, lève les doigts pour être prêt à poser {c:Em} sur le 1.', pattern: POP_FOLK, bars: 1, chord: 'Am' },
     ],
-    why: ['Si le dernier coup touche des cordes à vide, on l’entend à peine, et tu gagnes le temps de poser l’accord sur le 1.', 'La main qui gratte ne s’arrête jamais, même si l’accord arrive en retard.'],
+    why: ['Si le dernier coup touche des cordes à vide, on l’entend à peine, et tu gagnes le temps de poser l’accord sur le 1.'],
     goal: 'Quatre tours de grille sans que le motif change au moment du passage.',
     seconds: 120,
     click: true,
@@ -375,8 +377,8 @@ export const LESSON_DRILLS: LessonDrill[] = [
     title: 'Accélérer par paliers',
     body: ['Pose {c:Em} et règle un tempo où le motif pop-folk est facile.'],
     stages: [
-      { title: 'Huit mesures propres', text: 'Joue le motif sur {c:Em} au tempo facile. Il faut que les huit mesures soient propres.', pattern: POP_FOLK, bars: 8, chord: 'Em' },
-      { title: 'Cinq battements de plus', text: 'Après huit mesures propres, monte le tempo de 5 battements par minute avec le réglage du tempo. Dès que le geste se crispe ou qu’un coup saute, redescends de 10.', pattern: POP_FOLK, bars: 8, chord: 'Em' },
+      { title: 'Huit mesures propres', text: 'Joue le motif sur {c:Em} à un tempo où il est facile. Vise huit mesures propres.', pattern: POP_FOLK, bars: 8, chord: 'Em' },
+      { title: 'Cinq battements de plus', text: 'Monte le tempo de 5 battements par minute avec le réglage du tempo, puis rejoue huit mesures propres. Si le geste se crispe ou qu’un coup saute, redescends de 10.', pattern: POP_FOLK, bars: 8, chord: 'Em' },
     ],
     why: ['Répéter un motif raté l’apprend tel quel : on accélère seulement ce qui est déjà juste.'],
     goal: 'Huit mesures propres, 5 battements par minute plus vite que la dernière fois.',
@@ -404,8 +406,8 @@ export const LESSON_DRILLS: LessonDrill[] = [
     title: 'Partir avant le temps 1',
     body: ['Quatre coups vers le bas sur {c:Em}, puis quatre sur {c:Am}, et ainsi de suite.'],
     stages: [
-      { title: 'Quatre coups sur {c:Em}', text: 'Lève les doigts juste après le coup du 4, pour que {c:Am} soit posé avant le 1.', pattern: TEMPS, chord: 'Em', bars: 1 },
-      { title: 'Quatre coups sur {c:Am}', text: 'Lève les doigts juste après le coup du 4, pour que {c:Em} soit posé avant le 1.', pattern: TEMPS, chord: 'Am', bars: 1 },
+      { title: 'Quatre coups sur {c:Em}', text: 'Après le coup du 4, lève les doigts et pose {c:Am} : il doit être en place avant le 1 suivant.', pattern: TEMPS, chord: 'Em', bars: 1 },
+      { title: 'Quatre coups sur {c:Am}', text: 'Après le coup du 4, lève les doigts et pose {c:Em} : il doit être en place avant le 1 suivant.', pattern: TEMPS, chord: 'Am', bars: 1 },
     ],
     why: ['Un changement en retard vient presque toujours d’un départ trop tardif, pas de doigts trop lents. Raccourcir un peu le 4 s’entend beaucoup moins qu’un 1 manqué.'],
     goal: 'Huit changements de suite où le coup du 1 sonne net.',
@@ -545,7 +547,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     body: ['Pose {c:Am} et alterne des mesures sur les temps et des mesures sur les « et », sans t’arrêter.'],
     stages: [
       { title: 'Un coup par temps', text: 'Un coup à chaque chiffre : 1, 2, 3, 4.', pattern: TEMPS, chord: 'Am', bars: 4 },
-      { title: 'Seulement sur les « et »', text: 'Ne joue plus que sur les « et », vers le haut. Ton pied marque toujours les temps.', pattern: CONTRETEMPS, chord: 'Am', bars: 4 },
+      { title: 'Seulement sur les « et »', text: 'Joue seulement sur les « et », entre les chiffres, vers le haut. Ton pied marque toujours les temps.', pattern: CONTRETEMPS, chord: 'Am', bars: 4 },
     ],
     why: ['Ton pied marque les temps du début à la fin : c’est lui qui t’empêche de glisser.'],
     goal: 'Tu passes des temps aux contretemps sans perdre le métronome.',
@@ -559,7 +561,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     title: 'Le motif syncopé en boucle',
     body: ['Joue le motif syncopé sur {c:G} seul jusqu’à ce qu’il tourne, puis sur la grille entière.'],
     stages: [
-      { title: 'Le motif sur {c:G} seul', text: 'Joue le motif syncopé sur {c:G} jusqu’à ce qu’il tourne tout seul.', pattern: SYNCOPE, chord: 'G', bars: 4 },
+      { title: 'Le motif sur {c:G} seul', text: 'Bas sur le 1, haut sur le « et » du 2, haut sur le « et » du 3, bas sur le 4. Répète jusqu’à ce qu’il tourne tout seul.', pattern: SYNCOPE, chord: 'G', bars: 4 },
       ...gridStages(['G', 'D', 'Em', 'C'], SYNCOPE, (c) => `Le motif syncopé sur {c:${c}}, sans coup ajouté ni oublié.`),
     ],
     why: ['Si un changement casse le motif, reviens à deux accords : {c:G} et {c:D}. Un motif solide sur deux accords vaut mieux qu’une grille hésitante.'],

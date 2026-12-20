@@ -173,7 +173,7 @@ export function PracticeStep({
       {playing && current && (
         <div className="sticky top-0 z-20 -mx-5 flex flex-col gap-2 border-b-[3px] border-ink bg-paper px-5 py-2 tight:-mx-3 tight:px-3" aria-live="polite">
           <p className="font-display text-lg font-semibold">
-            {counting ? 'Mesure d’attente, écoute le clic' : staged ? `Étape ${stage + 1} sur ${live!.length} : ${t(current.title)}` : t(current.title)}
+            {counting ? 'Mesure d’attente, écoute le clic' : staged ? (current.grid ? `Maintenant : ${t(current.title)}` : `Étape ${stage + 1} sur ${live!.length} : ${t(current.title)}`) : t(current.title)}
           </p>
           <StrumPattern pattern={current.pattern} label={current.title} active={t2.playing === clickId && !counting ? t2.slot : undefined} />
           {current.text && <p className="text-lg font-semibold leading-snug">{t(current.text)}</p>}
