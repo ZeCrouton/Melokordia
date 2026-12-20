@@ -2,13 +2,29 @@ import type { StringNo } from '../engine/fretboard'
 import type { ChordId } from './chords'
 import { ALLER_RETOUR, BASSE, CONTRETEMPS, QUESTION, RELANCE, REPONSE, solo, SYNCOPE } from './lessons/perfectionnement'
 import { BAS_HAUT, POP_FOLK, TEMPS } from './lessons/rythme'
-import type { Illustration } from './types'
+import type { Illustration, Stroke } from './types'
 
 /** Un exercice de la séance de travail : il se répète guitare en main, pendant un temps donné. */
+/** Une étape d'un exercice guidé : sa consigne, et la rythmique exacte qui est montrée et jouée pour elle. */
+export interface DrillStage {
+  title: string
+  /** Une ou deux phrases : ce qu'il faut faire pendant cette étape. */
+  text: string
+  pattern: Stroke[]
+  chord?: ChordId
+  /** Nombre de mesures de l'étape. */
+  bars: number
+}
+
 export interface Drill {
   id: string
   title: string
+  /** Présentation courte de l'exercice. Quand il est découpé en étapes, ce sont elles qui portent les consignes. */
   body: string[]
+  /** Exercice guidé : les étapes s'enchaînent, le schéma et le son suivent l'étape en cours. */
+  stages?: DrillStage[]
+  /** Le raisonnement derrière l'exercice, rangé dans un encart repliable, hors de la phase de jeu. */
+  why?: string[]
   /** Ce qu'il faut réussir pour répondre « C'est acquis » : l'application n'entend pas la guitare. */
   goal: string
   illustration?: Illustration
@@ -200,12 +216,14 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'un-deux-quatre',
     lessonId: 'rythme-pulsation',
     title: 'Un coup, deux coups, quatre coups',
-    body: [
-      'Gratte les cordes à vide, vers le bas. Joue quatre mesures avec un seul coup, sur le 1. Puis quatre mesures avec deux coups, sur le 1 et le 3. Puis quatre mesures avec un coup par temps.',
-      'Compte jusqu’à 4 du début à la fin, même quand tu ne joues pas : la durée d’un silence se mesure comme celle d’un son.',
+    body: ['Gratte les cordes à vide, toujours vers le bas, en faisant varier le nombre de coups par mesure.'],
+    stages: [
+      { title: 'Un coup par mesure', text: 'Un seul coup, sur le 1. Compte jusqu’à 4 et laisse sonner.', pattern: ['D', '-', '-', '-', '-', '-', '-', '-'], bars: 4 },
+      { title: 'Deux coups par mesure', text: 'Un coup sur le 1 et un coup sur le 3. Garde le 2 et le 4 dans ta tête.', pattern: ['D', '-', '-', '-', 'D', '-', '-', '-'], bars: 4 },
+      { title: 'Un coup par temps', text: 'Un coup sur chaque chiffre : 1, 2, 3, 4.', pattern: TEMPS, bars: 4 },
     ],
+    why: ['Compte jusqu’à 4 du début à la fin, même quand tu ne joues pas : la durée d’un silence se mesure comme celle d’un son. C’est ce qui garde le coup du 1 en place d’une étape à l’autre.'],
     goal: 'Tu passes d’une étape à l’autre et le coup du 1 tombe toujours avec le métronome.',
-    illustration: { kind: 'strum', pattern: TEMPS },
     seconds: 120,
     click: true,
     chords: [],
