@@ -23,9 +23,11 @@ const student = (done: string[], travail: Record<string, DrillState> = {}, setti
 const ids = (d: SaveData, day = DAY) => buildSession(d, day).map((p) => p.drill.id)
 const shown = (d: Drill): ChordId[] => {
   const it = d.illustration
-  return it?.kind === 'chords' || it?.kind === 'grille' ? it.chords : it?.kind === 'chord' ? [it.chord] : it?.kind === 'strum' && it.chord ? [it.chord] : []
+  const staged = (d.stages ?? []).flatMap((st) => (st.chord ? [st.chord] : []))
+  const own: ChordId[] = it?.kind === 'chords' || it?.kind === 'grille' ? it.chords : it?.kind === 'chord' ? [it.chord] : it?.kind === 'strum' && it.chord ? [it.chord] : []
+  return [...staged, ...own]
 }
-const cited = (d: Drill) => [...JSON.stringify([d.title, d.body, d.goal]).matchAll(/\{c:(\w+)\}/g)].map((m) => m[1] as ChordId)
+const cited = (d: Drill) => [...JSON.stringify([d.title, d.body, d.goal, d.stages, d.why]).matchAll(/\{c:(\w+)\}/g)].map((m) => m[1] as ChordId)
 
 describe('exercices de travail', () => {
   const all = [...IDS.flatMap(drillsOf), ...buildSession(student(IDS), DAY).map((p) => p.drill)]
