@@ -254,10 +254,10 @@ export const LESSON_DRILLS: LessonDrill[] = [
     title: 'Garder le temps dans le silence',
     body: ['Alterne une mesure de quatre coups vers le bas et une mesure de silence, en comptant tout le temps.'],
     stages: [
-      { title: 'Joue quatre coups', text: 'Quatre coups vers le bas, un par temps. Compte 1, 2, 3, 4.', pattern: TEMPS, bars: 1 },
-      { title: 'Silence : compte quand même', text: 'Pose la main à plat sur les cordes pour les faire taire et compte 1, 2, 3, 4 dans ta tête. Au 1 de la mesure suivante, rejoue quatre coups.', pattern: ['-', '-', '-', '-', '-', '-', '-', '-'], bars: 1 },
+      { title: 'Joue quatre coups', text: 'Quatre coups vers le bas, un par temps. Juste après le 4, pose la main à plat sur les cordes pour couper le son.', pattern: TEMPS, bars: 1 },
+      { title: 'Silence : compte quand même', text: 'Ne joue rien et compte 1, 2, 3, 4 dans ta tête, la main immobile. Au 1 de la mesure suivante, rejoue quatre coups.', pattern: ['-', '-', '-', '-', '-', '-', '-', '-'], bars: 1 },
     ],
-    why: ['On a tendance à repartir trop tôt, parce qu’un silence paraît plus long qu’il n’est.', 'Quand tu tombes juste à chaque fois, décoche le métronome : ton pied devient ton seul repère.'],
+    why: ['Couper le son rend le silence audible : sinon les cordes sonnent encore et tu n’entends pas si tu repars trop tôt. On a tendance à repartir trop tôt, parce qu’un silence paraît plus long qu’il n’est.', 'Quand tu tombes juste à chaque fois, décoche le métronome : ton pied devient ton seul repère.'],
     goal: 'Huit reprises de suite exactement sur le 1.',
     seconds: 90,
     click: true,
