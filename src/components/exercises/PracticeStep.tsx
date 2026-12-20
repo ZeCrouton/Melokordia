@@ -3,6 +3,7 @@ import { useBpm, useTransport } from '../../audio/hooks'
 import { transport } from '../../audio/transport'
 import { ListenButton, MutedNotice, TempoControl } from '../audio/controls'
 import { withNotes } from '../../content/notes'
+import { gridStages } from '../../content/travail'
 import type { DrillStage } from '../../content/travail'
 import type { Illustration } from '../../content/types'
 import { duration } from '../../engine/stats'
@@ -103,8 +104,19 @@ export function PracticeStep({
     return () => window.clearTimeout(id)
   }, [running, left])
 
-  const guided = !!stages?.length
-  const stage = guided ? Math.min(t2.playing === clickId ? t2.stage : stageRef.current, stages!.length - 1) : 0
+  const staged = !!stages?.length
+  // Un schéma de rythme sans étapes est joué tel quel pendant le minuteur : le schéma suit toujours le son.
+  const derived: DrillStage[] | null =
+    staged || seconds === undefined || !illustration
+      ? null
+      : illustration.kind === 'strum'
+        ? [{ title: 'Rythmique', text: '', pattern: illustration.pattern, chord: illustration.chord, bars: 1 }]
+        : illustration.kind === 'grille'
+          ? gridStages(illustration.chords, illustration.pattern, () => '')
+          : null
+  const live = staged ? stages! : derived
+  const guided = !!live
+  const stage = live ? Math.min(t2.playing === clickId ? t2.stage : stageRef.current, live.length - 1) : 0
   useEffect(() => {
     if (t2.playing === clickId) stageRef.current = t2.stage
   }, [t2.playing, t2.stage, clickId])
@@ -117,7 +129,7 @@ export function PracticeStep({
       id: clickId,
       bpm: getBpm,
       metronome: clickOn || !guided,
-      ...(guided ? { stages: stages!.map((s) => ({ pattern: s.pattern, chord: s.chord, bars: s.bars })), firstStage: stageRef.current, guide: () => guideRef.current, countIn: true } : {}),
+      ...(guided ? { stages: live!.map((s) => ({ pattern: s.pattern, chord: s.chord, bars: s.bars })), firstStage: stageRef.current, guide: () => guideRef.current, countIn: true } : {}),
     })
   const play = () => {
     setPaused(false)
@@ -129,7 +141,7 @@ export function PracticeStep({
     transport.stop()
   }
 
-  const current = guided ? stages![stage] : null
+  const current = live ? live[stage] : null
   const counting = guided && t2.playing === clickId && t2.chord === -1
   const instructions = body.map((p) => (
     <p key={p} className="text-lg font-semibold leading-snug">
@@ -143,9 +155,9 @@ export function PracticeStep({
       <h1 ref={headingRef} tabIndex={-1} className={`${playing ? 'text-2xl tight:text-lg' : 'text-3xl'} outline-none`}>
         {t(title)}
       </h1>
-      {illustration && !guided && <Picture it={illustration} notation={notation} leftHanded={leftHanded} compact={seconds !== undefined} />}
+      {illustration && !(guided && (illustration.kind === 'strum' || illustration.kind === 'grille') && (staged || playing)) && <Picture it={illustration} notation={notation} leftHanded={leftHanded} compact={seconds !== undefined} />}
       {!playing && instructions}
-      {!playing && guided && (
+      {!playing && staged && (
         <ol className="flex flex-col gap-4" aria-label="Les étapes de l’exercice">
           {stages!.map((st, i) => (
             <li key={st.title} className="tile flex flex-col gap-2 p-3">
@@ -161,10 +173,10 @@ export function PracticeStep({
       {playing && current && (
         <div className="sticky top-0 z-20 -mx-5 flex flex-col gap-2 border-b-[3px] border-ink bg-paper px-5 py-2 tight:-mx-3 tight:px-3" aria-live="polite">
           <p className="font-display text-lg font-semibold">
-            {counting ? 'Mesure d’attente, écoute le clic' : `Étape ${stage + 1} sur ${stages!.length} : ${t(current.title)}`}
+            {counting ? 'Mesure d’attente, écoute le clic' : staged ? `Étape ${stage + 1} sur ${live!.length} : ${t(current.title)}` : t(current.title)}
           </p>
           <StrumPattern pattern={current.pattern} label={current.title} active={t2.playing === clickId && !counting ? t2.slot : undefined} />
-          <p className="text-lg font-semibold leading-snug">{t(current.text)}</p>
+          {current.text && <p className="text-lg font-semibold leading-snug">{t(current.text)}</p>}
         </div>
       )}
       {!playing && why && (
@@ -221,7 +233,7 @@ export function PracticeStep({
           <summary className="min-h-11 cursor-pointer py-2 font-bold">Revoir les consignes</summary>
           <div className="flex flex-col gap-3">
             {instructions}
-            {guided && (
+            {staged && (
               <ol className="list-decimal pl-6">
                 {stages!.map((st) => (
                   <li key={st.title} className="text-lg leading-snug">

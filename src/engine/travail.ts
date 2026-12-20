@@ -2,8 +2,9 @@ import { chordById } from '../content/chords'
 import type { ChordId } from '../content/chords'
 import { LESSONS } from '../content/lessons'
 import { POP_FOLK, TEMPS } from '../content/lessons/rythme'
-import { GRILLES, LESSON_DRILLS, MORE_PAIRS, PARTNER } from '../content/travail'
+import { GRILLES, gridStages, LESSON_DRILLS, MORE_PAIRS, PARTNER } from '../content/travail'
 import type { Drill } from '../content/travail'
+import type { Stroke } from '../content/types'
 import { UNIVERSES } from '../content/universes'
 import type { Universe } from '../content/universes'
 import type { DrillState, SaveData } from '../storage/schema'
@@ -33,6 +34,9 @@ export function nextState(prev: DrillState | undefined, ok: boolean, today: stri
   return { last: today, level: Math.min((prev?.level ?? 0) + 1, DELAYS.length - 1) }
 }
 
+/** Un seul coup vers le bas, sur le 1 : le reste de la mesure est laissé au changement d'accord. */
+const ONE_STROKE: Stroke[] = ['D', '-', '-', '-', '-', '-', '-', '-']
+
 const cleanDrill = (id: ChordId): Drill => {
   const first = 6 - chordById(id).frets.findIndex((f) => f >= 0)
   return {
@@ -53,11 +57,12 @@ const cleanDrill = (id: ChordId): Drill => {
 const changeDrill = (a: ChordId, b: ChordId): Drill => ({
   id: `change-${a}-${b}`,
   title: `De {c:${a}} à {c:${b}}`,
-  body: [
-    'Gratte un coup, compte jusqu’à 4, change d’accord, et recommence dans l’autre sens. Choisis un tempo où tu arrives toujours à temps.',
-    changeTip([a, b]),
-    'Quand huit changements de suite sont réussis, accélère de 5 battements par minute.',
+  body: ['Gratte un coup, compte jusqu’à 4, change d’accord, et recommence dans l’autre sens. Choisis un tempo où tu arrives toujours à temps.'],
+  stages: [
+    { title: `{c:${a}}`, text: `Un coup sur le 1 et compte jusqu’à 4. Pendant le 4, prépare {c:${b}}.`, pattern: ONE_STROKE, chord: a, bars: 1 },
+    { title: `{c:${b}}`, text: `Un coup sur le 1 et compte jusqu’à 4. Pendant le 4, prépare {c:${a}}.`, pattern: ONE_STROKE, chord: b, bars: 1 },
   ],
+  why: [changeTip([a, b]), 'Quand huit changements de suite sont réussis, accélère de 5 battements par minute.'],
   goal: 'Huit changements de suite à temps, avec un accord net à l’arrivée.',
   illustration: { kind: 'chords', chords: [a, b] },
   seconds: 120,
@@ -68,14 +73,10 @@ const changeDrill = (a: ChordId, b: ChordId): Drill => ({
 const gridDrill = (chords: ChordId[], popFolk: boolean): Drill => ({
   id: `grille-${chords.join('-')}`,
   title: 'Une grille à jouer',
-  body: [
-    popFolk
-      ? 'Écoute la grille une fois, puis joue-la en boucle avec le motif pop-folk, un accord par mesure. Reviens à un coup par temps si un changement te fait perdre le fil.'
-      : 'Écoute la grille une fois, puis joue-la en boucle : pour chaque accord, quatre coups vers le bas en comptant 1, 2, 3, 4.',
-    'Ici, on ne s’arrête pas pour corriger : on joue. Les défauts que tu entends deviennent le travail de la prochaine séance.',
-  ],
+  body: [popFolk ? 'Écoute la grille une fois, puis joue-la en boucle avec le motif pop-folk, un accord par mesure.' : 'Écoute la grille une fois, puis joue-la en boucle, un accord par mesure.'],
+  stages: gridStages(chords, popFolk ? POP_FOLK : TEMPS, (c) => (popFolk ? `Le motif pop-folk sur {c:${c}}.` : `Quatre coups vers le bas sur {c:${c}}, en comptant 1, 2, 3, 4.`)),
+  why: [...(popFolk ? ['Reviens à un coup par temps si un changement te fait perdre le fil.'] : []), 'Ici, on ne s’arrête pas pour corriger : on joue. Les défauts que tu entends deviennent le travail de la prochaine séance.'],
   goal: 'Quatre tours de suite sans t’arrêter.',
-  illustration: { kind: 'grille', chords, pattern: popFolk ? POP_FOLK : TEMPS },
   seconds: 120,
   click: true,
   chords: [...new Set(chords)],
