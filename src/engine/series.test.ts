@@ -4,7 +4,7 @@ import { LESSONS } from '../content/lessons'
 import { withNotes } from '../content/notes'
 import { defaultData } from '../storage/schema'
 import { applyPracticeResult } from './progress'
-import { buildSeries, changeTip, FAMILIES, knownChords, pickPair, seriesPool } from './series'
+import { buildSeries, changeTip, FAMILIES, knownChords, pickPair, seriesPool, silentBeats } from './series'
 
 const ALL = LESSONS.map((l) => l.id)
 const upTo = (id: string) => ALL.slice(0, ALL.indexOf(id) + 1)
@@ -64,6 +64,13 @@ describe('séries : contenu selon les leçons terminées', () => {
     expect(used.size).toBeGreaterThan(1)
     const first = buildSeries(FAMILIES.find((f) => f.id === 'rythmes')!, upTo('rythme-motifs'))
     expect(new Set(first.map((e) => (e.type === 'strum' ? e.chord : ''))).size).toBeGreaterThan(1)
+  })
+  it('gradue les rythmes à l’oreille', () => {
+    for (let i = 0; i < 20; i++) {
+      const levels = buildSeries(FAMILIES.find((f) => f.id === 'rythmes')!, ALL).map((e) => (e.type === 'strum' ? silentBeats(e.pattern) : -1))
+      expect(levels.slice(0, 4)).toEqual([0, 0, 1, 1])
+      expect(levels[4]).toBeGreaterThanOrEqual(2)
+    }
   })
   it('propose une autre paire d’accords quand il y en a une', () => {
     for (let i = 0; i < 30; i++) expect(pickPair(['Em', 'Am', 'C'], ['Em', 'Am'])).toContain('C')

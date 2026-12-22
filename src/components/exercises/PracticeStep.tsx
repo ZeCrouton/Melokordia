@@ -238,7 +238,8 @@ export function PracticeStep({
           Jouer pendant {duration(seconds)}
         </button>
       )}
-      {seconds !== undefined && left !== 0 && (
+      {count && <MutedNotice />}
+      {seconds !== undefined && left !== 0 && !count && (
         <div className="flex flex-col gap-3">
           <TempoControl />
           <label className="flex items-center gap-3 font-semibold">

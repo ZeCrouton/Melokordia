@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { barre, basses, CHORDS } from '../content/chords'
 import { LESSONS } from '../content/lessons'
 import { AU_CLAIR } from '../content/lessons/mains'
+import { withNotes } from '../content/notes'
 import { PENTATONIQUE } from '../content/lessons/perfectionnement'
 import { seriesPool } from './series'
 import { pitchAt, samePos, STRINGS } from './fretboard'
@@ -40,6 +41,17 @@ describe('intérêt des questions', () => {
   it('parle de guitare, pas des codes de l’application', () => {
     const codes = /flèche|\brouge|\bbleue?\b|couleur|case vide|\bB[12]\b/i
     expect(exercises.flatMap(textsOf).filter((s) => codes.test(s))).toEqual([])
+  })
+  it('ne laisse pas deviner la bonne réponse à sa longueur', () => {
+    const lengths = LESSONS.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'exercise' && s.exercise.type === 'choice' ? [s.exercise] : []))).map((e) => {
+      const n = e.options.map((o) => withNotes(o.text, 'fr').length)
+      return { q: e.prompt, right: n[e.answer], wrong: Math.max(...n.filter((_, i) => i !== e.answer)) }
+    })
+    expect(lengths.filter((x) => x.right > x.wrong * 1.25 && x.right - x.wrong > 3).map((x) => x.q)).toEqual([])
+    expect(lengths.filter((x) => x.right > x.wrong).length / lengths.length).toBeLessThan(0.3)
+  })
+  it('donne un indice qui aide à réfléchir, sans renvoyer en arrière', () => {
+    expect(exercises.map((e) => e.hint ?? '').filter((h) => /\brelis|\bétape|premier schéma/i.test(h))).toEqual([])
   })
   it('ne demande jamais de recopier', () => {
     expect(exercises.filter((e) => /reprodui|recopie/i.test(e.prompt)).map((e) => e.prompt)).toEqual([])

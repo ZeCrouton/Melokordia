@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { Badge } from '../engine/badges'
-import { CloseIcon } from './icons'
+import { CloseIcon, StarIcon } from './icons'
 
 /** Haut d'écran d'une leçon ou d'une série : quitter, barre d'avancement, compteur. */
 export function PlayerBar({ to, quit, label, idx, total }: { to: string; quit: string; label: string; idx: number; total: number }) {
@@ -30,7 +30,11 @@ export function PlayerBar({ to, quit, label, idx, total }: { to: string; quit: s
 export function Gains({ xp, level }: { xp: number; level: number | null }) {
   return (
     <>
-      {xp > 0 && <p className="sticker w-full bg-sun p-3 font-display text-2xl font-bold">+{xp} XP</p>}
+      {xp > 0 && (
+        <p className="flex items-center justify-center gap-2 font-display text-3xl font-bold">
+          <StarIcon />+{xp} XP
+        </p>
+      )}
       {level && <p className="sticker w-full bg-bubble p-3 font-display text-2xl font-semibold">Niveau {level} atteint</p>}
     </>
   )

@@ -33,10 +33,10 @@ export const ENCHAINER: Lesson[] = [
       ),
       choice(
         'Tu perds le rythme à chaque passage de {c:Em} à {c:Am}. Que fais-tu ?',
-        'Je ralentis et je garde la main qui gratte en mouvement',
+        'Je ralentis, sans arrêter la main qui gratte',
         [
-          ['J’accélère pour rattraper', 'Plus vite, tu te trompes plus : la vitesse vient après la précision.'],
-          ['J’arrête de compter pendant le changement', 'Sans compter, tu perds encore plus le rythme.'],
+          ['J’accélère pour rattraper le temps perdu', 'Plus vite, tu te trompes plus : la vitesse vient après la précision.'],
+          ['J’arrête de compter, le temps de placer mes doigts', 'Sans compter, tu perds encore plus le rythme.'],
           ['Je déplace un doigt à la fois', 'Un doigt à la fois, tu perds du temps : on change tous les doigts ensemble.'],
         ],
         'Ralentir te laisse le temps de bien placer les doigts, sans arrêter le rythme.',
@@ -91,11 +91,11 @@ export const ENCHAINER: Lesson[] = [
       ]),
       choice(
         'Une grille indique : {c:Em}, {c:Em}, {c:C}, {c:G}. Que joues-tu pendant les deux premières mesures ?',
-        'J’enchaîne deux mesures de {c:Em}, sans changer d’accord',
+        'Deux mesures de {c:Em} à la suite',
         [
-          ['Je joue {c:Em} une mesure, puis je passe à {c:C}', 'Chaque case est une mesure : {c:Em} apparaît deux fois de suite, il dure donc deux mesures.'],
-          ['Je joue {c:Em} puis {c:Am}', '{c:Am} n’est pas dans la grille.'],
-          ['Je joue {c:Em} une seule fois, puis je m’arrête', 'La grille est jouée en continu : chaque case dure une mesure complète.'],
+          ['Une mesure de {c:Em}, puis une de {c:C}', 'Chaque case est une mesure : {c:Em} apparaît deux fois de suite, il dure donc deux mesures.'],
+          ['Une mesure de {c:Em}, puis une de {c:Am}', '{c:Am} n’est pas dans la grille.'],
+          ['Une mesure de {c:Em}, puis une de silence', 'Une grille se joue en continu : l’accord écrit deux fois se joue deux fois.'],
         ],
         'Une case, une mesure de 4 temps. Un accord répété occupe plusieurs mesures de suite.',
         'Compte les cases : une case est une mesure.',
@@ -145,15 +145,15 @@ export const ENCHAINER: Lesson[] = [
         'Pour trouver ta première note en chantant, joue la corde 3 à vide : c’est {s3}, celle qui commence l’air que tu as joué dans « La main qui gratte ». Si elle est trop basse ou trop haute pour ta voix, chante la même note plus haut ou plus bas : elle va avec les mêmes accords.',
       ]),
       choice(
-        'Dans la grille {c:G}, {c:D}, {c:G}, {c:G}, {c:G}, {c:D}, {c:G}, {c:G}, combien de changements d’accord dois-tu faire en un tour ?',
-        'Quatre',
+        'Grille : {c:G}, {c:D}, {c:G}, {c:G}, {c:G}, {c:D}, {c:G}, {c:G}. Tu es à la mesure 4. Quand tes doigts partent-ils vers le prochain {c:D} ?',
+        'À la fin de la mesure 5',
         [
-          ['Huit', 'Huit, c’est le nombre de mesures. Quand un accord se répète, tu ne changes pas.'],
-          ['Deux', 'Il y en a davantage : tu changes à chaque fois que {c:D} apparaît, et à chaque fois qu’il disparaît.'],
-          ['Trois', 'Il y en a un de plus : pense aussi au retour de {c:D} vers {c:G} à la mesure 7.'],
+          ['À la fin de la mesure 4', 'La mesure 5 est encore en {c:G} : tu quitterais l’accord une mesure trop tôt.'],
+          ['Au début de la mesure 6', 'C’est là que {c:D} doit sonner. Si tes doigts partent à ce moment-là, le temps 1 est perdu.'],
+          ['Au milieu de la mesure 5', 'Tu couperais {c:G} alors qu’il reste deux temps à jouer.'],
         ],
-        'Quatre changements : {c:G} vers {c:D} (mesure 2), {c:D} vers {c:G} (mesure 3), {c:G} vers {c:D} (mesure 6), {c:D} vers {c:G} (mesure 7). Les autres mesures répètent le même accord.',
-        'Un changement n’a lieu que lorsque l’accord est différent du précédent.',
+        '{c:D} revient à la mesure 6. Tes doigts partent juste après le dernier coup de la mesure 5, pour être en place sur le temps 1. Lire une mesure en avance est ce qui évite d’être surpris.',
+        'Compte les mesures jusqu’au prochain {c:D}, puis demande-toi à quel moment il doit sonner.',
       ),
       practice(
         'Joue la grille lentement',

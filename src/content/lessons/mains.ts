@@ -52,9 +52,9 @@ export const ACCORDAGE: Lesson[] = [
       ),
       choice(
         'Ton accordeur indique que la corde est trop grave. Que fais-tu ?',
-        'Je tends la corde en tournant la mécanique un tout petit peu',
+        'Je tends un peu la corde',
         [
-          ['Je détends la corde', 'Détendre la corde rendrait la note encore plus grave.'],
+          ['Je détends un peu la corde', 'Détendre la corde rendrait la note encore plus grave.'],
           ['Je gratte plus fort pour monter la note', 'La force du coup ne change pas la note.'],
           ['Je laisse, ça se règle en jouant', 'Une corde fausse reste fausse : tous tes accords sonneront faux.'],
         ],
@@ -155,14 +155,14 @@ export const MAINS: Lesson[] = [
       ),
       choice(
         'Après dix minutes, tu as mal au bas du dos et tu te penches pour voir la main qui appuie. Quelle est la bonne correction ?',
-        'Je redresse le dos et je relève un peu le manche pour garder la main dans mon champ de vision',
+        'Je redresse le dos et je relève le manche',
         [
-          ['Je me penche encore plus', 'En te penchant, tu voûtes le dos : la douleur augmente.'],
+          ['Je me penche un peu plus pour mieux voir', 'En te penchant, tu voûtes le dos : la douleur augmente.'],
           ['Je pose la guitare à plat sur mes genoux', 'À plat, ton poignet se tord et se fatigue vite.'],
-          ['Je serre la guitare contre moi', 'Serrer étouffe la caisse, donc le son, et raidit l’épaule.'],
+          ['Je serre la guitare contre moi pour la caler', 'Serrer étouffe la caisse, donc le son, et raidit l’épaule.'],
         ],
         'Un dos droit et un manche un peu levé évitent de te pencher : le dos est soulagé et ta main reste visible.',
-        'Relis les deux premières étapes.',
+        'Comment rapprocher ta main de tes yeux sans rapprocher tes yeux de ta main ?',
       ),
       practice(
         'Installe-toi',
@@ -260,11 +260,11 @@ export const MAINS: Lesson[] = [
       ]),
       choice(
         'Tu appuies sur la corde 2, case 1, et le son grésille. Que fais-tu ?',
-        'Je rapproche le doigt de la barre côté caisse',
+        'Je rapproche le doigt de la barre',
         [
-          ['J’éloigne le doigt de la barre', 'Plus tu es loin de la barre, plus la corde grésille.'],
+          ['Je recule le doigt vers le milieu de la case', 'Plus tu es loin de la barre, plus la corde grésille.'],
           ['Je gratte moins fort', 'Le grésillement vient de l’appui, pas de la force du coup.'],
-          ['Je pose le doigt sur la barre', 'Sur la barre, le son devient étouffé.'],
+          ['Je pose le doigt juste sur la barre', 'Sur la barre, le son devient étouffé.'],
         ],
         'Un doigt tout près de la barre côté caisse suffit pour un son net.',
         'Regarde où est ton doigt par rapport à la barre du bas.',
@@ -279,7 +279,7 @@ export const MAINS: Lesson[] = [
           ['Le bout des doigts fait mal', 'Normal au début, la peau s’épaissit'],
         ],
         'Grésillement : rapproche le doigt de la barre. Son étouffé : décale-le avant la barre. Corde voisine : appuie avec le bout du doigt. Douleur : ça passe avec la pratique.',
-        'Relis les deux premières étapes.',
+        'Une corde grésille quand elle vibre contre le métal. Elle est étouffée quand elle ne peut plus vibrer. Quelle place du doigt provoque l’un, puis l’autre ?',
       ),
       practice(
         'Teste un appui net',
@@ -326,7 +326,7 @@ export const MAINS: Lesson[] = [
       ),
       choice(
         'Après quelques minutes, ton avant-bras est crispé et le son est dur. Que fais-tu ?',
-        'Je desserre le médiator et je relâche le poignet',
+        'Je desserre le médiator',
         [
           ['Je gratte plus fort', 'Plus fort, tu te crispes encore plus et le son devient plus dur.'],
           ['Je serre mieux le médiator', 'Plus tu serres, plus le son est dur.'],

@@ -29,7 +29,7 @@ export const PROGRESSER: Lesson[] = [
       ),
       choice(
         'Pour que ton arpège sonne comme une cascade, que fais-tu des notes déjà jouées ?',
-        'Je les laisse résonner pendant que je joue les suivantes',
+        'Je les laisse résonner',
         [
           ['Je les étouffe avant la suivante', 'Sans résonance, les notes sonnent sèches et séparées.'],
           ['Je change d’accord entre chaque note', 'Tout l’arpège se joue sur le même accord.'],
@@ -76,14 +76,14 @@ export const PROGRESSER: Lesson[] = [
       ]),
       choice(
         'Dans ton barré, certaines cordes grésillent. Que fais-tu ?',
-        'J’appuie avec le côté de l’index, tout près de la barre',
+        'J’appuie avec le côté de l’index',
         [
           ['Je gratte plus fort', 'Le grésillement vient de l’appui, pas du coup de médiator.'],
-          ['Je relâche l’index', 'Moins d’appui, plus de grésillement.'],
+          ['Je relâche un peu l’index', 'Moins d’appui, plus de grésillement.'],
           ['J’appuie avec le plat de l’index', 'Le plat de l’index est mou : le côté, plus dur, appuie mieux sur les cordes.'],
         ],
         'Le côté de l’index, plus dur, appuie plus efficacement, surtout tout près de la barre.',
-        'Relis l’étape « Difficile, et c’est normal ».',
+        'Une corde grésille quand l’appui est trop mou. Quelle partie de ton index est la plus ferme ?',
       ),
       practice(
         'Teste ton index',

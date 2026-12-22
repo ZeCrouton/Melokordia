@@ -35,8 +35,8 @@ export const ACCORDS: Lesson[] = [
           type: 'choice',
           prompt: 'Sur un schéma, la corde 6 porte une croix. Que fais-tu ?',
           options: [
-            { text: 'Je commence mon geste à la corde 5, sans gratter la 6' },
-            { text: 'Je la gratte à vide', why: 'Gratter à vide est indiqué par un rond, pas par une croix.' },
+            { text: 'Je gratte à partir de la corde 5' },
+            { text: 'Je gratte la corde 6 à vide', why: 'Gratter à vide est indiqué par un rond, pas par une croix.' },
             { text: 'Je l’étouffe avec le pouce en grattant tout', why: 'Possible avec de l’expérience, mais ce n’est pas ce que dit la croix : elle demande simplement de ne pas jouer la corde.' },
           ],
           answer: 0,

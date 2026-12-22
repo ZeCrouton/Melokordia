@@ -90,7 +90,7 @@ export const RYTHME: Lesson[] = [
       ], { kind: 'strum', pattern: TEMPS }),
       choice(
         'Tu joues un coup sur le 2 et un autre sur le « et » qui suit. Dans quel sens grattes-tu le second ?',
-        'Vers le haut, au moment où la main remonte',
+        'Vers le haut, sans arrêter la main',
         [
           ['Vers le bas, comme le premier', 'La main devrait remonter à vide puis redescendre avant le temps 3 : deux fois plus de mouvement dans le même temps.'],
           ['Peu importe, les deux sonnent pareil', 'Le son diffère, et surtout un sens choisi au hasard casse le balancement qui te garde en rythme.'],
@@ -140,9 +140,9 @@ export const RYTHME: Lesson[] = [
       ),
       choice(
         'Dans le motif pop-folk, rien ne sonne sur le 3, et tu repars souvent trop tôt après. Que fais-tu ?',
-        'Je descends la main sur le 3 sans toucher les cordes',
+        'Je descends la main sans toucher les cordes',
         [
-          ['J’arrête la main jusqu’au coup suivant', 'Une main arrêtée doit deviner quand repartir : c’est ce qui te fait partir trop tôt.'],
+          ['J’arrête la main en l’air jusqu’au coup suivant', 'Une main arrêtée doit deviner quand repartir : c’est ce qui te fait partir trop tôt.'],
           ['J’ajoute un coup vers le bas sur le 3', 'Tu retrouves le temps, mais tu joues un autre motif : ce vide fait son caractère.'],
           ['J’accélère pour passer le vide plus vite', 'Le silence dure aussi longtemps qu’un coup joué : le raccourcir décale toute la mesure.'],
         ],

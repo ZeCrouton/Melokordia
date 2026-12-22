@@ -145,7 +145,7 @@ export const PERFECTIONNEMENT: Lesson[] = [
       ),
       choice(
         'Tu joues seulement les contretemps. Après quelques mesures, tes coups tombent sur les temps. Que corriges-tu ?',
-        'Je fais descendre la main sur chaque temps, sans toucher les cordes',
+        'Je fais descendre la main à vide sur chaque temps',
         [
           ['Je bloque la main sur les temps et je ne bouge que sur les « et »', 'Une main à l’arrêt n’a plus de repère : c’est ce qui fait glisser les coups.'],
           ['Je joue les contretemps vers le bas', 'La main descendrait deux fois de suite et devrait remonter plus vite : le balancement serait cassé.'],
@@ -212,13 +212,13 @@ export const PERFECTIONNEMENT: Lesson[] = [
       ),
       choice(
         'Tu accompagnes une chanson avec {c:G}, {c:C} et {c:D}, mais elle est un peu trop grave pour ta voix. Que fais-tu ?',
-        'Je pose le capodastre en case 1 ou 2 et je garde les mêmes formes',
+        'Je pose le capodastre et je garde les mêmes formes',
         [
           ['Je détends les cordes', 'Les notes descendraient : la chanson serait encore plus grave.'],
           ['Je gratte plus près du chevalet', 'Le timbre devient plus brillant, mais les notes ne changent pas.'],
           ['Je pose le capodastre et je cherche de nouveaux doigtés', 'L’intérêt du capodastre est justement de garder les mêmes doigtés.'],
         ],
-        'Le capodastre monte tous les accords ensemble, donc la chanson reste la même, un peu plus aiguë.',
+        'En case 1 ou 2, le capodastre monte tous les accords ensemble : tes doigts ne changent rien, et la chanson reste la même, un peu plus aiguë.',
         'Il faut monter toutes les notes de la même distance.',
       ),
       practice(
@@ -333,11 +333,11 @@ export const PERFECTIONNEMENT: Lesson[] = [
       ),
       choice(
         'Dans ton {c:F} barré, la corde 4 sonne mal. D’où vient probablement le problème ?',
-        'Du petit doigt, qui appuie sur la corde 4',
+        'Du petit doigt',
         [
-          ['De l’index, qui ne serre pas assez', 'Sur la corde 4, le petit doigt appuie plus loin que l’index : la pression de l’index n’y change rien.'],
+          ['De l’index', 'Sur la corde 4, le petit doigt appuie plus loin que l’index : la pression de l’index n’y change rien.'],
           ['Du majeur', 'Le majeur appuie sur la corde 3. Il pourrait seulement gêner la corde 4 en la touchant.'],
-          ['De la corde, forcément désaccordée', 'Une corde désaccordée sonne faux, mais clairement. Une corde qui sonne mal est mal appuyée.'],
+          ['De la corde, désaccordée', 'Une corde désaccordée sonne faux, mais clairement. Une corde qui sonne mal est mal appuyée.'],
         ],
         'Seules les cordes 6, 2 et 1 dépendent de l’index. Sur les autres, cherche le doigt qui appuie le plus près de la caisse.',
         'Quel doigt est posé sur la corde 4 ?',
@@ -419,7 +419,7 @@ export const PERFECTIONNEMENT: Lesson[] = [
       ),
       choice(
         'Ta phrase est jolie, mais elle paraît inachevée. Que changes-tu pour qu’elle sonne comme une fin ?',
-        'Je la termine sur {n:9} et je laisse sonner la note',
+        'Je la termine sur {n:9}',
         [
           ['J’ajoute beaucoup de notes rapides', 'Plus de notes ne donnent pas une fin : c’est la dernière qui compte.'],
           ['Je la termine sur {n:2}', '{n:2} est dans la gamme, mais elle laisse la phrase en suspens.'],

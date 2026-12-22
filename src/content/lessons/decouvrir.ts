@@ -162,11 +162,11 @@ export const DECOUVRIR: Lesson[] = [
         { kind: 'fretboard', frets: 9, marks: [] },
       ),
       fret(
-        'Tu joues la corde 1, case 1. Touche la note située deux demi-tons plus haut, sur la même corde.',
+        'Tu cherches un air à l’oreille. Corde 1, case 3, la note est juste un demi-ton trop aiguë. Où déplaces-tu le doigt, sur la même corde ?',
         5,
-        [{ string: 1, fret: 3 }],
-        'Une case vaut un demi-ton : deux demi-tons plus haut, c’est deux cases plus près de la caisse, donc la case 3.',
-        'La note monte quand la corde qui vibre raccourcit. La corde 1 est la colonne de droite si tu es droitier, celle de gauche si tu es gaucher.',
+        [{ string: 1, fret: 2 }],
+        'Une case vaut un demi-ton, et la note descend quand on se rapproche de la tête : c’est la case 2. Retrouver un air à l’oreille se fait ainsi, en essayant la case d’avant ou celle d’après.',
+        'La note descend quand la partie de corde qui vibre s’allonge. La corde 1 est la colonne de droite si tu es droitier, celle de gauche si tu es gaucher.',
       ),
       choice(
         'Sur la même corde, tu joues la case 2, puis la case 7. Comment sonne la deuxième note ?',
