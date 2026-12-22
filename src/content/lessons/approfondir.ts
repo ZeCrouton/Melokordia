@@ -35,7 +35,7 @@ export const JOUER_AUX_DOIGTS: Lesson = {
     practice(
       'Un doigt par temps, sur {c:Em}',
       [
-        'Pose {c:Em}. Joue pouce, index, majeur, annulaire, un doigt par temps. Sous chaque numéro de corde, une lettre rappelle le doigt.',
+        'Pose {c:Em}. Joue pouce, index, majeur, annulaire, un doigt par temps. B est la basse : sa corde est écrite sous l’accord. Une lettre rappelle le doigt sous chaque note.',
         'Va assez lentement pour préparer chaque doigt sur sa corde avant qu’il joue.',
       ],
       { kind: 'grille', chords: ['Em'], pattern: PIMA, doigts: true },
@@ -58,15 +58,15 @@ export const JOUER_AUX_DOIGTS: Lesson = {
       90,
     ),
     choice(
-      'Dans ton arpège pouce, index, majeur, annulaire, la dernière note est toujours plus faible que les autres. Que travailles-tu ?',
-      'L’annulaire seul, sur la corde 1',
+      'Dans ton arpège aux doigts, la corde 1 s’entend toujours moins que les autres. Que travailles-tu ?',
+      'L’annulaire, d’abord seul',
       [
-        ['Le pouce, pour qu’il joue plus fort', 'Une basse plus forte creuserait encore l’écart avec la dernière note.'],
+        ['Le pouce, pour qu’il joue plus fort', 'Une basse plus forte creuserait encore l’écart avec la corde 1.'],
         ['Le tempo, pour enchaîner plus vite', 'Plus vite, chaque doigt a moins de temps pour se préparer : l’écart resterait, moins facile à entendre.'],
         ['La main qui appuie, pour serrer davantage', 'Une corde mal appuyée grésille ou s’éteint. Ici, la note est claire, seulement trop faible.'],
       ],
-      'La dernière note est celle de l’annulaire, souvent le moins indépendant des trois doigts. Quelques notes seul, puis l’arpège entier : il finit par peser autant que les autres.',
-      'Quelle corde joue la dernière note, et quel doigt s’en charge ?',
+      'La corde 1 revient à l’annulaire, souvent le moins indépendant des trois doigts. Quelques notes seul, puis l’arpège entier : il finit par peser autant que les autres.',
+      'La note est claire, donc bien appuyée. Quel doigt de l’autre main s’occupe de cette corde ?',
     ),
     info(
       'L’aller et retour',
@@ -112,7 +112,7 @@ export function pairQuestion(a: ChordId, b: ChordId): ChoiceExercise {
     illustration: { kind: 'ecoute', chords: [a, b] },
     options: kinds.map(([text, [x, y]]) => ({
       text,
-      why: x !== right[0] && y !== right[1] ? 'Aucun des deux ne correspond. Réécoute-les séparément.' : x !== right[0] ? 'Le second est juste. Réécoute le premier.' : y !== right[1] ? 'Le premier est juste. Réécoute le second.' : undefined,
+      why: x !== right[0] && y !== right[1] ? 'Aucun des deux ne correspond. Réécoute en jugeant d’abord le premier, puis le second.' : x !== right[0] ? 'Le second est juste. Réécoute le premier.' : y !== right[1] ? 'Le premier est juste. Réécoute le second.' : undefined,
     })),
     answer: kinds.findIndex(([, [x, y]]) => x === right[0] && y === right[1]),
     explain: `On entend {c:${a}}, puis {c:${b}}. ${cap(tierce(a))} ; ${tierce(b)}.`,
@@ -156,7 +156,7 @@ export const MAJEUR_MINEUR: Lesson = {
       [
         'On décrit souvent l’accord majeur comme clair, et l’accord mineur comme plus sombre. C’est un repère d’écoute, pas une règle : une chanson en majeur peut être triste.',
         'Compare {c:A} et {c:Am} : sur la corde 2, la note descend d’une case.',
-        'Quand tu cherches une chanson à l’oreille, la basse te donne le nom de l’accord. Entendre s’il est majeur ou mineur te donne le reste.',
+        'Quand tu cherches une chanson à l’oreille, la basse te donne le plus souvent le nom de l’accord. Entendre s’il est majeur ou mineur te donne le reste.',
       ],
       { kind: 'chords', chords: ['A', 'Am'] },
     ),
@@ -293,7 +293,7 @@ export const SI_MINEUR: Lesson = {
     practice(
       'Fais sonner les quatre cordes',
       [
-        'Pose la version réduite et joue les cordes 4, 3, 2 et 1 une par une. Si la corde 3 s’éteint, redresse l’annulaire : il la touche sans doute par le côté.',
+        'Pose la version réduite et joue les cordes 4, 3, 2 et 1 une par une. Si la corde 2 s’éteint, redresse le petit doigt : posé une case plus loin sur la corde 3, il la touche sans doute par le côté.',
         'Enlève la main, repose les quatre doigts ensemble, et recommence.',
       ],
       PETIT_SI_MINEUR,

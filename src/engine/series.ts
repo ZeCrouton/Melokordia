@@ -282,9 +282,17 @@ function stayingFingers(a: ChordId, b: ChordId): number[] {
   return [1, 2, 3, 4].filter((n) => placed(a, n) && placed(a, n) === placed(b, n))
 }
 
-/** Ce que les doigts ont à faire entre deux accords : ceux qui restent posés, s'il y en a. */
+/** Un doigt qui reste sur sa corde et n'avance ou ne recule que d'une case : il peut glisser au lieu de se lever. */
+const slidingFinger = (a: ChordId, b: ChordId) => {
+  const single = (id: ChordId) => fretted(chordById(id)).filter((p) => p.fret !== barre(chordById(id))?.fret)
+  return single(a).find((p) => single(b).some((q) => q.finger === p.finger && q.string === p.string && Math.abs(q.fret - p.fret) === 1))
+}
+
+/** Ce que les doigts ont à faire entre deux accords : ceux qui restent posés, sinon celui qui glisse. */
 export function changeTip([a, b]: [ChordId, ChordId]): string {
   const stay = stayingFingers(a, b)
+  const slide = slidingFinger(a, b)
+  if (!stay.length && slide) return `${capital(fingerName(slide.finger))} reste sur la corde ${slide.string} et glisse d’une case : garde-le au contact sans appuyer, il guide les autres doigts.`
   if (!stay.length) return 'Aucun doigt ne garde sa place : lève-les tous d’un coup et pose-les d’un coup, pour que le changement tienne en un seul mouvement.'
   const names = capital(listed(stay.map(fingerName)))
   return `${names} ${stay.length > 1 ? 'gardent leur' : 'garde sa'} place dans les deux accords : laisse-${stay.length > 1 ? 'les posés' : 'le posé'}, tu auras moins de doigts à déplacer.`

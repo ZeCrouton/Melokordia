@@ -30,6 +30,7 @@ describe('séries : mêmes garde-fous que les leçons', () => {
   it('repère les doigts communs à deux accords', () => {
     expect(changeTip(['Em', 'E'])).toMatch(/^Le majeur et l’annulaire gardent/)
     expect(changeTip(['Em', 'Am'])).toMatch(/^Aucun doigt/)
+    expect(changeTip(['D', 'A7'])).toMatch(/^L’annulaire reste sur la corde 2 et glisse/)
     // L'annulaire reste ; l'index, posé sur une corde puis couché, ne compte pas.
     expect(changeTip(['C', 'F'])).toMatch(/^L’annulaire garde/)
     for (const a of CHORDS) for (const b of CHORDS) expect(changeTip([a.id, b.id])).not.toMatch(/undefined|!/)
