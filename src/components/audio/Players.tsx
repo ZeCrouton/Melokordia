@@ -64,7 +64,7 @@ export function GridPlayer({ id, chords, pattern, notation, leftHanded, compact 
                 <span className="sr-only">{chordName(chordById(c), notation)}</span>
               </span>
             ) : short ? <span className="text-center font-display text-sm font-semibold leading-tight">{chordName(chordById(c), notation)}</span> : <ChordDiagram id={c} notation={notation} leftHanded={leftHanded} size="small" />}
-            {chant && <span className="min-h-4 text-center text-xs font-semibold leading-tight">{chant.paroles[i]}</span>}
+            {chant && <span lang={chant.lang} className="min-h-4 text-center text-xs font-semibold leading-tight">{chant.paroles[i]}</span>}
             {pattern.includes('B1') && (
               <span className="pb-1 text-sm font-bold">{pattern.includes('B2') ? `Basses : ${basses(chordById(c)).map((b) => b.string).join(' puis ')}` : `Basse : corde ${basses(chordById(c))[0].string}`}</span>
             )}
@@ -73,7 +73,7 @@ export function GridPlayer({ id, chords, pattern, notation, leftHanded, compact 
       </ol>
       {chant?.avant && (
         <p className="font-semibold tight:text-sm tight:leading-tight">
-          Le chant part avant la mesure 1 : « {chant.avant} »
+          Le chant part avant la mesure 1 : « <span lang={chant.lang}>{chant.avant}</span> »
         </p>
       )}
       <StrumPattern pattern={pattern} small={!!chant} label={arpeggio ? 'Cordes de l’arpège' : 'Rythmique de la grille'} active={lit ? t.slot : undefined} />

@@ -68,7 +68,7 @@ export function Theme() {
             <h2 id="morceaux-titre" className="text-3xl">
               Morceaux
             </h2>
-            <p className="mt-1 font-semibold text-mute">Des chansons entières, avec les paroles sous les accords et la note pour commencer à chanter.</p>
+            <p className="mt-1 font-semibold text-mute">Des chansons à accompagner, avec les paroles sous les accords et la note pour commencer à chanter.</p>
           </div>
           {list(songs)}
           <h2 className="mt-2 text-3xl">Exercices</h2>

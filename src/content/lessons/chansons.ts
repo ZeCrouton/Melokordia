@@ -23,6 +23,7 @@ export const MARIN: Grille = {
   chords: ['Em', 'Em', 'D', 'D', 'Em', 'Em', 'D', 'Em'],
   pattern: DEUX_COUPS,
   chant: {
+    lang: 'en',
     note: { string: 2, fret: 0 },
     paroles: ['What shall we do with the', 'drunken sailor,', 'What shall we do with the', 'drunken sailor,', 'What shall we do with the', 'drunken sailor,', 'Early in the', 'morning?'],
   },
@@ -33,8 +34,9 @@ export const AMAZING_GRACE: Grille = {
   pattern: TROIS_TEMPS,
   chant: {
     note: { string: 4, fret: 0 },
+    lang: 'en',
     avant: 'A-',
-    paroles: ['mazing', 'grace, how', 'sweet the', 'sound, that', 'saved a', 'wretch like', 'me.', 'I', 'once was', 'lost, but', 'now am', 'found, was', 'blind, but', 'now I', 'see.', ''],
+    paroles: ['mazing', 'grace, how', 'sweet the', 'sound, that', 'saved a', 'wretch like', 'me.', '… I', 'once was', 'lost, but', 'now am', 'found, was', 'blind, but', 'now I', 'see.', '… A-'],
   },
 }
 
@@ -100,21 +102,21 @@ export const CHANSONS: Lesson[] = [
         'Amazing Grace',
         [
           'Ce chant, écrit au XVIIIe siècle et chanté sur un air américain des années 1830, se joue avec trois accords que tu connais : {c:G}, {c:C} et {c:D}. Chaque case est une mesure de trois temps.',
-          'Le chant part avant ta guitare. La syllabe « A- » se chante sur le troisième temps du décompte, et ton premier accord tombe sur « ma ». Beaucoup de chansons commencent ainsi : la voix prend son élan avant le temps fort.',
+          'Le chant part avant ta guitare. La syllabe « A- » se chante sur le troisième temps du décompte, et ton premier accord tombe sur « ma ». Beaucoup de chansons commencent ainsi : la voix prend son élan avant le temps fort. Dans une case, les points de suspension veulent dire que la voix tient encore la note d’avant.',
           'La première note est {s4}, la corde 4 à vide. Si elle est trop basse ou trop haute pour toi, chante la même note plus haut ou plus bas.',
         ],
         AMAZING_GRACE,
       ),
       choice(
-        'Tu chantes « Amazing grace » en t’accompagnant. À quel moment grattes-tu ton premier accord ?',
-        'Sur « ma », la deuxième syllabe',
+        'Sur Amazing Grace, chacun de tes accords arrive un temps avant le mot où il devrait tomber, du début à la fin. Que s’est-il passé ?',
+        'J’ai gratté dès la syllabe « A- »',
         [
-          ['Sur « A », la première syllabe', '« A » se chante sur le temps 3, juste avant la première mesure. Gratter là déplace tous tes temps forts.'],
-          ['Sur « grace », le mot le plus long', '« Grace » ouvre la mesure 2 : il te manquerait une mesure entière.'],
-          ['Avant de commencer à chanter', 'Tu peux jouer une introduction, mais le premier accord de la grille tombe avec le chant.'],
+          ['J’ai compté quatre temps par mesure', 'Le décalage grandirait à chaque mesure, au lieu de rester le même.'],
+          ['J’ai marqué trop fort le temps 1', 'La force change le relief, pas le moment où l’accord sonne.'],
+          ['J’ai choisi un tempo trop lent', 'La voix et la guitare ralentiraient ensemble : elles resteraient calées.'],
         ],
-        '« Ma » porte le temps fort : c’est le 1 de la première mesure. « A » n’est que l’élan qui y mène.',
-        'Dis les mots à voix haute : quelle syllabe appuies-tu naturellement ?',
+        '« A- » n’est que l’élan, sur le temps 3 du décompte. En grattant là, tu fais commencer ta première mesure un temps trop tôt, et tout le reste suit.',
+        'Le décalage est là dès le départ et ne bouge plus. Quel moment du morceau peut le créer ?',
       ),
       practice(
         'Joue la grille à trois temps',
@@ -191,7 +193,7 @@ export const CHANSONS: Lesson[] = [
       practice(
         'L’Hymne à la joie',
         [
-          'La première phrase de l’air de Beethoven, sur deux cordes. Écoute-la une fois en suivant les chiffres des yeux, puis joue-la lentement, vers le bas.',
+          'La première phrase de l’air de Beethoven, sur deux cordes. Écoute-la une fois en suivant les chiffres des yeux, puis joue-la lentement, vers le bas. Une seule note tombe entre deux temps, à la mesure 4 : elle se joue en remontant.',
           'Un doigt par case : l’index pour la case 1, le majeur pour la case 2, l’annulaire pour la case 3. La main n’a pas à se déplacer.',
         ],
         HYMNE_JOIE,

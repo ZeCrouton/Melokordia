@@ -38,7 +38,7 @@ export const RYTHME: Lesson[] = [
         'On le mesure en battements par minute (BPM). Un battement par seconde, c’est 60 BPM. Pour commencer, choisis un tempo lent : un geste lent et exact s’apprend mieux, et la vitesse vient ensuite d’elle-même.',
       ]),
       choice(
-        'Une chanson est à 60 BPM et l’accord change à chaque mesure. Combien de temps dure chaque accord ?',
+        'Une chanson à quatre temps est à 60 BPM et l’accord change à chaque mesure. Combien de temps dure chaque accord ?',
         '4 secondes',
         [
           ['1 seconde', 'C’est la durée d’un seul battement : une mesure en compte quatre.'],

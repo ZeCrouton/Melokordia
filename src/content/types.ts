@@ -15,6 +15,8 @@ export type Melody = (Pos | null)[]
 
 /** Ce qu'il faut pour chanter sur une grille. */
 export interface Chant {
+  /** Langue des paroles, si ce n'est pas le français : un lecteur d'écran les prononce alors correctement. */
+  lang?: 'en'
   /** Les paroles de chaque mesure ; vide quand la voix se tait ou tient sa note. */
   paroles: string[]
   /** Les syllabes chantées avant le premier temps 1. */
