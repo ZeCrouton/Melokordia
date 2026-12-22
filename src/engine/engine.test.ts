@@ -17,7 +17,7 @@ describe('levelInfo', () => {
     expect(levelInfo(200).level).toBe(3)
   })
   it('garde le dernier titre au-delà du dernier niveau', () => {
-    expect(levelInfo(1_000_000).title).toBe('Virtuose')
+    expect(levelInfo(1_000_000).title).toBe('Guitariste assidu')
   })
 })
 

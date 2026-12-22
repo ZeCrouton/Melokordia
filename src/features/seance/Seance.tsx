@@ -3,12 +3,13 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { PracticeStep } from '../../components/exercises/PracticeStep'
 import { PlayIcon } from '../../components/icons'
 import { Mascot } from '../../components/Mascot'
-import { NewBadges, PlayerBar } from '../../components/player'
+import { Gains, NewBadges, PlayerBar } from '../../components/player'
 import { withNotes } from '../../content/notes'
 import { UNIVERSES } from '../../content/universes'
 import type { Badge } from '../../engine/badges'
 import { nextLesson } from '../../engine/curriculum'
 import { applyDrillResult } from '../../engine/progress'
+import { scoresOf } from '../../engine/scores'
 import { dayKey, duration } from '../../engine/stats'
 import { backIn, buildSession, minutesOf } from '../../engine/travail'
 import type { PlannedDrill } from '../../engine/travail'
@@ -26,6 +27,8 @@ function SeancePlayer({ plan, title, module }: { plan: PlannedDrill[]; title: st
   const [played, setPlayed] = useState(0)
   const [done, setDone] = useState<{ title: string; back: string }[]>([])
   const [badges, setBadges] = useState<Badge[]>([])
+  const [xp, setXp] = useState(0)
+  const [level, setLevel] = useState<number | null>(null)
   const heading = useRef<HTMLElement | null>(null)
   useEffect(() => {
     heading.current?.focus()
@@ -59,11 +62,14 @@ function SeancePlayer({ plan, title, module }: { plan: PlannedDrill[]; title: st
               </li>
             ))}
           </ol>
-          <p className="font-semibold text-mute">Après chaque exercice, c’est toi qui juges : l’application n’entend pas ta guitare. Ce qui est à retravailler revient dès demain, ce qui est acquis revient de plus en plus tard.</p>
+          <p className="font-semibold text-mute">Après chaque exercice, c’est toi qui juges : pendant les exercices, l’application n’écoute pas ta guitare. Ce qui est à retravailler revient dès demain, ce qui est acquis revient de plus en plus tard.</p>
           <button type="button" className="btn-pop w-full" onClick={() => setIdx(0)}>
             <PlayIcon />
             Commencer
           </button>
+          <Link to="/accordeur" className="btn-soft w-full">
+            Accorder d’abord ma guitare
+          </Link>
         </section>
       </div>
     )
@@ -94,6 +100,7 @@ function SeancePlayer({ plan, title, module }: { plan: PlannedDrill[]; title: st
             </ul>
           </section>
         )}
+        <Gains xp={xp} level={level} />
         <NewBadges badges={badges} />
         <div className="flex w-full flex-col gap-4">
           {next && (
@@ -110,11 +117,13 @@ function SeancePlayer({ plan, title, module }: { plan: PlannedDrill[]; title: st
   }
 
   const { part, drill } = plan[idx]
-  const answer = (ok: boolean, seconds: number) => {
+  const answer = (ok: boolean, seconds: number, score?: number) => {
     const total = played + seconds
-    const out = applyDrillResult(data, before, drill.id, ok, Math.max(1, Math.round(total / 60)), today)
+    const out = applyDrillResult(data, before, drill, { ok, seconds, minutes: Math.max(1, Math.round(total / 60)), score }, today)
     replaceAll(out.data)
     setPlayed(total)
+    setXp(xp + out.xpGained)
+    if (out.levelUp) setLevel(out.levelUp)
     setBadges([...badges, ...out.badges])
     setDone([...done, { title: drill.title, back: backIn(out.data.profile.travail[drill.id].level) }])
     setIdx(idx + 1)
@@ -134,6 +143,7 @@ function SeancePlayer({ plan, title, module }: { plan: PlannedDrill[]; title: st
         why={drill.why}
         seconds={drill.seconds}
         click={drill.click}
+        count={drill.count && scoresOf(data, drill.count)}
         notation={notation}
         leftHanded={leftHanded}
         headingRef={setHeading}

@@ -3,12 +3,13 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { PracticeStep } from '../../components/exercises/PracticeStep'
 import { CheckIcon, PlayIcon } from '../../components/icons'
 import { Mascot } from '../../components/Mascot'
-import { NewBadges } from '../../components/player'
+import { Gains, NewBadges } from '../../components/player'
 import { chordById, chordName } from '../../content/chords'
 import { withNotes } from '../../content/notes'
 import { UNIVERSES } from '../../content/universes'
 import type { Badge } from '../../engine/badges'
 import { applyDrillResult } from '../../engine/progress'
+import { lastAndBest, scoresOf } from '../../engine/scores'
 import { dayKey, duration } from '../../engine/stats'
 import { backIn, reasonOf, themeDrills } from '../../engine/travail'
 import { useAppState } from '../../state/AppState'
@@ -19,8 +20,10 @@ export function Theme() {
   const { data } = useAppState()
   const { notation } = data.settings
   const u = UNIVERSES.find((x) => x.id === univers)
-  const drills = u ? themeDrills(data, u) : []
-  if (!u || !drills.length) return <Navigate to="/exercices" replace />
+  const all = u ? themeDrills(data, u) : []
+  const drills = all.filter((d) => !d.count)
+  const minutes = all.filter((d) => d.count)
+  if (!u || !all.length) return <Navigate to="/exercices" replace />
   return (
     <div className="flex flex-col gap-6">
       <Link to="/exercices" className="btn-soft self-start !min-h-11 px-4 text-base">
@@ -51,6 +54,28 @@ export function Theme() {
           )
         })}
       </ul>
+      {minutes.length > 0 && (
+        <section aria-labelledby="minute-titre" className="flex flex-col gap-4">
+          <div>
+            <h2 id="minute-titre" className="text-3xl">
+              Une minute de changements
+            </h2>
+            <p className="mt-1 font-semibold text-mute">Compte tes changements nets entre deux accords. Ton score est gardé : tu vois ton progrès d’une séance à l’autre.</p>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {minutes.map((d) => (
+              <li key={d.id}>
+                <Link to={`/pratique/${u.id}/${d.id}`} className="card-link">
+                  <div className="tile flex min-h-16 flex-col justify-center px-4 py-2">
+                    <h3 className="text-lg">{d.chords.map((c) => chordName(chordById(c), notation)).join(' et ')}</h3>
+                    <p className="text-sm font-semibold text-mute">{lastAndBest(scoresOf(data, d.count!)) || 'Pas encore compté'}</p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   )
 }
@@ -65,7 +90,7 @@ export function Pratique() {
 function DrillPlayer({ univers, exercice }: { univers?: string; exercice?: string }) {
   const { data, replaceAll } = useAppState()
   const { notation, leftHanded } = data.settings
-  const [result, setResult] = useState<{ back: string; badges: Badge[] } | null>(null)
+  const [result, setResult] = useState<{ back: string; badges: Badge[]; xp: number; level: number | null } | null>(null)
   const heading = useRef<HTMLElement | null>(null)
   useEffect(() => heading.current?.focus(), [result])
   const setHeading = (el: HTMLElement | null) => {
@@ -75,10 +100,10 @@ function DrillPlayer({ univers, exercice }: { univers?: string; exercice?: strin
   const drill = u && themeDrills(data, u).find((d) => d.id === exercice)
   if (!drill) return <Navigate to="/exercices" replace />
 
-  const judge = (ok: boolean, seconds: number) => {
-    const out = applyDrillResult(data, data.sessions, drill.id, ok, Math.max(1, Math.round(seconds / 60)), dayKey())
+  const judge = (ok: boolean, seconds: number, score?: number) => {
+    const out = applyDrillResult(data, data.sessions, drill, { ok, seconds, minutes: Math.max(1, Math.round(seconds / 60)), score }, dayKey())
     replaceAll(out.data)
-    setResult({ back: backIn(out.data.profile.travail[drill.id].level), badges: out.badges })
+    setResult({ back: backIn(out.data.profile.travail[drill.id].level), badges: out.badges, xp: out.xpGained, level: out.levelUp })
   }
   const list = `/exercices/${u.id}`
   return (
@@ -90,6 +115,7 @@ function DrillPlayer({ univers, exercice }: { univers?: string; exercice?: strin
             Exercice terminé
           </h1>
           <p className="text-xl font-semibold">Ta séance de travail pourra te le reproposer {result.back}. Le temps joué compte dans ton objectif du jour.</p>
+          <Gains xp={result.xp} level={result.level} />
           <NewBadges badges={result.badges} />
           <div className="flex w-full flex-col gap-4">
             <Link to={list} className="btn-pop w-full">
@@ -115,6 +141,7 @@ function DrillPlayer({ univers, exercice }: { univers?: string; exercice?: strin
             why={drill.why}
             seconds={drill.seconds}
             click={drill.click}
+            count={drill.count && scoresOf(data, drill.count)}
             notation={notation}
             leftHanded={leftHanded}
             headingRef={setHeading}

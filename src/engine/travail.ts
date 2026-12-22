@@ -7,6 +7,8 @@ import type { Drill } from '../content/travail'
 import { UNIVERSES } from '../content/universes'
 import type { Universe } from '../content/universes'
 import type { DrillState, SaveData } from '../storage/schema'
+import { GOOD_SCORE, pairKey, scoresOf } from './scores'
+import type { Pair } from './scores'
 import { changeTip, knownChords, practiceScope } from './series'
 import { addDays, daysBetween } from './stats'
 
@@ -65,6 +67,23 @@ const changeDrill = (a: ChordId, b: ChordId): Drill => ({
   chords: [a, b],
 })
 
+/** L'exercice classique « une minute de changements » : le chiffre se compare d'une séance à l'autre. */
+export const minuteDrill = (pair: Pair): Drill => ({
+  id: `minute-${pairKey(pair)}`,
+  title: `Une minute : {c:${pair[0]}} et {c:${pair[1]}}`,
+  body: [
+    `Passe de {c:${pair[0]}} à {c:${pair[1]}}, puis reviens, autant de fois que possible en une minute, avec un seul coup par accord.`,
+    'Compte un changement chaque fois que le nouvel accord sonne net. Un accord étouffé ne compte pas : aller vite avec des accords ratés apprend surtout à les rater.',
+  ],
+  why: [changeTip(pair), 'Compter donne un repère que l’oreille n’a pas : d’un jour à l’autre, on ne sent pas son progrès, mais le chiffre le montre.'],
+  goal: `${GOOD_SCORE} changements nets dans la minute, ou plus que la dernière fois.`,
+  illustration: { kind: 'chords', chords: pair },
+  seconds: 60,
+  click: false,
+  chords: pair,
+  count: pair,
+})
+
 const gridDrill = (chords: ChordId[], popFolk: boolean): Drill => ({
   id: `grille-${chords.join('-')}`,
   title: 'Une grille à jouer',
@@ -77,6 +96,9 @@ const gridDrill = (chords: ChordId[], popFolk: boolean): Drill => ({
   chords: [...new Set(chords)],
 })
 
+/** La leçon où l'on apprend à compter ses changements. */
+const COUNTING = 'enchainer-changer'
+
 /** Les exercices d'une leçon : les siens, puis ceux des accords qu'elle enseigne. */
 export function drillsOf(lessonId: string): Drill[] {
   const i = LESSONS.findIndex((l) => l.id === lessonId)
@@ -85,17 +107,20 @@ export function drillsOf(lessonId: string): Drill[] {
   const fresh = knownChords(ids.slice(i, i + 1)).filter((c) => !before.includes(c))
   const last = fresh.at(-1)
   const partner = last && PARTNER[last]
-  return [...LESSON_DRILLS.filter((d) => d.lessonId === lessonId), ...fresh.map(cleanDrill), ...(partner ? [changeDrill(partner, last)] : [])]
+  return [...LESSON_DRILLS.filter((d) => d.lessonId === lessonId), ...(lessonId === COUNTING ? [minuteDrill(['Em', 'Am'])] : []), ...fresh.map(cleanDrill), ...(partner ? [changeDrill(partner, last)] : [])]
 }
 
 const isChange = (d: Drill) => d.id.startsWith('change-')
 const byId = (drills: Drill[]) => [...new Map(drills.map((d) => [d.id, d])).values()]
 
 /** Les changements d'accords à travailler avec ces accords. */
-function changesOf(chords: ChordId[]): Drill[] {
-  const pairs = [...(Object.entries(PARTNER) as [ChordId, ChordId][]).map(([b, a]): [ChordId, ChordId] => [a, b]), ...MORE_PAIRS].filter((p) => p.every((c) => chords.includes(c)))
+const changesOf = (chords: ChordId[]): Drill[] => pairsOf(chords).map(([a, b]) => changeDrill(a, b))
+
+/** Les paires d'accords qui valent le travail, avec ces accords. */
+export function pairsOf(chords: ChordId[]): Pair[] {
+  const pairs = [...(Object.entries(PARTNER) as [ChordId, ChordId][]).map(([b, a]): Pair => [a, b]), ...MORE_PAIRS].filter((p) => p.every((c) => chords.includes(c)))
   if (!pairs.length && chords.length > 1) pairs.push([chords[0], chords[1]])
-  return pairs.map(([a, b]) => changeDrill(a, b))
+  return pairs
 }
 
 /** Les grilles jouables avec ces accords ; à défaut, les deux premiers en alternance. */
@@ -112,6 +137,7 @@ export function themeDrills(data: SaveData, u: Universe): Drill[] {
   return byId([
     ...own.flatMap(drillsOf),
     ...(u.id === 'accords' && own.length ? [...chords.map(cleanDrill), ...changesOf(chords)] : []),
+    ...(own.includes(COUNTING) ? pairsOf(chords).map(minuteDrill) : []),
     ...(own.includes('enchainer-grille') ? gridsOf(chords).map((g) => gridDrill(g, knowsPopFolk(data))) : []),
   ]).filter((d) => d.chords.every((c) => chords.includes(c)))
 }
@@ -126,7 +152,9 @@ function pool(data: SaveData): Drill[] {
   // Les tout premiers gestes quittent les révisions une fois bien acquis : jouer des accords les entretient.
   const basics = new Set(LESSON_DRILLS.filter((d) => /^(decouvrir|mains)-/.test(d.lessonId) && (data.profile.travail[d.id]?.level ?? 0) >= 3).map((d) => d.id))
   const has = (c: ChordId) => chords.includes(c)
-  return byId([...lessons.flatMap((l) => drillsOf(l.id)), ...chords.map(cleanDrill), ...changesOf(chords)]).filter((d) => d.chords.every(has) && !basics.has(d.id))
+  // Les paires déjà comptées reviennent en révision : c'est leur suite de chiffres qui a du sens.
+  const counted = pairsOf(chords).filter((p) => scoresOf(data, p).length)
+  return byId([...lessons.flatMap((l) => drillsOf(l.id)), ...chords.map(cleanDrill), ...changesOf(chords), ...counted.map(minuteDrill)]).filter((d) => d.chords.every(has) && !basics.has(d.id))
 }
 
 const dueOn = (s: DrillState) => addDays(s.last, delayOf(s.level))

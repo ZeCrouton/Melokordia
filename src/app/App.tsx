@@ -4,6 +4,7 @@ import { Offline } from '../components/Offline'
 import { useAudioSettings } from '../audio/hooks'
 import { transport } from '../audio/transport'
 import { AppStateProvider, useAppState } from '../state/AppState'
+import { AccordeurPage } from '../features/accordeur/AccordeurPage'
 import { Dashboard } from '../features/dashboard/Dashboard'
 import { Explorer } from '../features/explorer/Explorer'
 import { Exercices } from '../features/exercices/Exercices'
@@ -41,6 +42,7 @@ function Screens() {
         <Route path="parcours" element={<Parcours />} />
         <Route path="exercices" element={<Exercices />} />
         <Route path="exercices/:univers" element={<Theme />} />
+        <Route path="accordeur" element={<AccordeurPage />} />
         <Route path="explorer" element={<Explorer />} />
         <Route path="progres" element={<Progres />} />
         <Route path="reglages" element={<Reglages />} />

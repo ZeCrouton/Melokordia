@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { LESSONS, lessonIdsOf } from '../content/lessons'
 import { defaultData, sanitize } from '../storage/schema'
-import { BASE_CHORDS } from '../content/chords'
+import type { ChordId } from '../content/chords'
 import { BADGES, isMastered } from './badges'
-import { applyLessonResult } from './progress'
+import { applyDrillResult, applyLessonResult } from './progress'
 
 const play = (d = defaultData(), id = 'decouvrir-parties', day = '2026-12-01', chords: Parameters<typeof applyLessonResult>[5] = []) =>
   applyLessonResult(d, id, [0, 0], 5, day, chords)
+/** Un exercice joué guitare en main et jugé acquis. */
+const strum = (d: ReturnType<typeof defaultData>, id: string, day: string, chords: ChordId[]) => applyDrillResult(d, d.sessions, { id, chords }, { ok: true, seconds: 90, minutes: 2 }, day)
 
 describe('badges', () => {
   it('ont des identifiants uniques et une condition lisible', () => {
@@ -21,23 +23,39 @@ describe('badges', () => {
   it('n’accorde pas de badge pour de l’activité vide : rien sans leçon', () => {
     expect(BADGES.filter((b) => b.test(defaultData(), '2026-12-01'))).toEqual([])
   })
-  it('ne maîtrise un accord qu’après deux jours différents sans erreur', () => {
-    const a = play(defaultData(), 'accords-premiers', '2026-12-01', ['Em'])
-    expect(a.badges.map((b) => b.id)).toContain('premier-accord')
+  it('ne maîtrise un accord qu’après deux jours différents guitare en main', () => {
+    const a = strum(defaultData(), 'net-Em', '2026-12-01', ['Em'])
+    expect(a.badges.map((b) => b.id)).toEqual(['premier-accord'])
     expect(isMastered(a.data, 'Em')).toBe(false)
-    const sameDay = play(a.data, 'accords-premiers', '2026-12-01', ['Em'])
-    expect(isMastered(sameDay.data, 'Em')).toBe(false)
-    const nextDay = play(a.data, 'accords-premiers', '2026-12-02', ['Em'])
+    expect(isMastered(strum(a.data, 'change-Em-Am', '2026-12-01', ['Em', 'Am']).data, 'Em')).toBe(false)
+    const nextDay = strum(a.data, 'net-Em', '2026-12-02', ['Em'])
     expect(isMastered(nextDay.data, 'Em')).toBe(true)
     expect(nextDay.badges.map((b) => b.id)).toContain('accord-maitrise')
   })
+  it('ne confond pas savoir placer un accord à l’écran et savoir le jouer', () => {
+    let d = defaultData()
+    for (const day of ['2026-12-01', '2026-12-02']) d = play(d, 'accords-premiers', day, ['Em']).data
+    expect(isMastered(d, 'Em')).toBe(false)
+    expect(d.profile.badges).not.toContain('premier-accord')
+  })
   it('donne « Six accords maîtrisés » seulement quand tous les accords de base le sont', () => {
     let d = defaultData()
-    for (const day of ['2026-12-01', '2026-12-02']) d = play(d, 'accords-premiers', day, BASE_CHORDS.slice(0, 5)).data
+    for (const day of ['2026-12-01', '2026-12-02']) d = strum(d, 'x', day, ['Em', 'Am', 'C', 'G', 'D']).data
     expect(d.profile.badges).not.toContain('six-accords')
-    d = play(d, 'accords-memo', '2026-12-03', BASE_CHORDS).data
-    d = play(d, 'accords-memo', '2026-12-04', BASE_CHORDS).data
+    for (const day of ['2026-12-03', '2026-12-04']) d = strum(d, 'x', day, ['E']).data
     expect(d.profile.badges).toContain('six-accords')
+  })
+  it('récompense une grille, un morceau et des changements réellement joués, pas la leçon terminée', () => {
+    let d = defaultData()
+    for (const id of lessonIdsOf('enchainer')) d = play(d, id).data
+    for (const b of ['changement', 'grille', 'morceau']) expect(d.profile.badges).not.toContain(b)
+    d = strum(d, 'grille-Em-Am-Em-Am', '2026-12-01', ['Em', 'Am']).data
+    expect(d.profile.badges).toContain('grille')
+    d = strum(d, 'clair-de-la-lune', '2026-12-01', ['G', 'D']).data
+    expect(d.profile.badges).toContain('morceau')
+    const count = (n: number) => applyDrillResult(d, d.sessions, { id: 'minute-Am-Em', chords: ['Em', 'Am'], count: ['Em', 'Am'] }, { ok: true, seconds: 60, minutes: 1, score: n }, '2026-12-01').data.profile.badges
+    expect(count(19)).not.toContain('changement')
+    expect(count(20)).toContain('changement')
   })
   it('récompense un univers terminé', () => {
     let d = defaultData()

@@ -55,11 +55,13 @@ export const ENCHAINER: Lesson[] = [
       practice(
         'Compte tes changements',
         [
-          'Combien de changements entre {c:Em} et {c:Am} fais-tu en 30 secondes ? Note ton chiffre.',
-          'Il n’y a aucun objectif : tu cherches seulement à faire un peu mieux que ton dernier essai.',
+          'Passe de {c:Em} à {c:Am} pendant une minute, avec un seul coup par accord. Compte un changement chaque fois que le nouvel accord sonne net.',
+          'À la fin, entre ton chiffre : l’application le garde. D’une séance à l’autre, il montre un progrès que l’on ne sent pas d’un jour à l’autre.',
+          'Un accord étouffé ne compte pas. Aller vite avec des accords ratés apprend surtout à les rater.',
         ],
         { kind: 'chords', chords: ['Em', 'Am'] },
-        30,
+        60,
+        ['Em', 'Am'],
       ),
     ],
   },

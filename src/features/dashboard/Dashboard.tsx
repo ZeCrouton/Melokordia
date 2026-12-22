@@ -84,6 +84,9 @@ export function Dashboard() {
             </div>
           </Link>
         )}
+        <Link to="/accordeur" className="btn-soft sm:self-start">
+          Accorder ma guitare
+        </Link>
         <div className="tile p-4">
           <p className="font-display text-lg font-semibold">Objectif du jour</p>
           <div

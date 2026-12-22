@@ -6,12 +6,13 @@ import type { GuitarPart, Illustration, Step, Strum } from '../types'
 
 export const info = (title: string, body: string[], illustration?: Illustration): Step => ({ kind: 'info', title, body, illustration })
 
-export const practice = (title: string, body: string[], illustration?: Illustration, seconds?: number): Step => ({
+export const practice = (title: string, body: string[], illustration?: Illustration, seconds?: number, count?: [ChordId, ChordId]): Step => ({
   kind: 'practice',
   title,
   body,
   illustration,
   seconds,
+  count,
 })
 
 /** `right` est la bonne réponse ; chaque mauvaise réponse vient avec sa raison. L'application mélange l'ordre. */

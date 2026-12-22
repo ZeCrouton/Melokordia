@@ -160,14 +160,30 @@ describe('retour des exercices', () => {
     expect(addDays('2026-03-28', 3)).toBe('2026-03-31')
     expect(addDays('2026-03-01', -1)).toBe('2026-02-28')
   })
-  it('enregistre chaque exercice dans une seule séance, sans XP', () => {
+  it('enregistre chaque exercice dans une seule séance, dont le temps et l’XP s’additionnent', () => {
     const start = student(upTo('accords-sol'))
-    const a = applyDrillResult(start, start.sessions, 'net-G', true, 2, DAY).data
-    const b = applyDrillResult(a, start.sessions, 'change-C-G', false, 4, DAY).data
-    expect(b.sessions).toEqual([{ date: DAY, minutes: 4, xp: 0 }])
+    const a = applyDrillResult(start, start.sessions, { id: 'net-G', chords: ['G'] }, { ok: true, seconds: 90, minutes: 2 }, DAY).data
+    const b = applyDrillResult(a, start.sessions, { id: 'change-C-G', chords: ['C', 'G'] }, { ok: false, seconds: 120, minutes: 4 }, DAY).data
+    expect(b.sessions).toEqual([{ date: DAY, minutes: 4, xp: 7 }])
     expect(b.profile.travail).toEqual({ 'net-G': { last: DAY, level: 1 }, 'change-C-G': { last: DAY, level: 0 } })
-    expect(b.profile.xp).toBe(start.profile.xp)
+    expect(b.profile.xp).toBe(start.profile.xp + 7)
+    // Seul un exercice acquis compte pour la maîtrise d'un accord.
+    expect(b.profile.playedDays).toEqual({ G: [DAY] })
     expect(sanitize(JSON.parse(JSON.stringify(b)))).toEqual(b)
+  })
+  it('donne le même XP quel que soit le verdict, une fois par jour, et rien si l’exercice est à peine lancé', () => {
+    const start = student([])
+    const drill = { id: 'net-G', chords: ['G'] as ChordId[] }
+    const play = (d: typeof start, ok: boolean, seconds: number, day = DAY) => applyDrillResult(d, d.sessions, drill, { ok, seconds, minutes: 1 }, day)
+    expect(play(start, true, 90).xpGained).toBe(play(start, false, 90).xpGained)
+    const once = play(start, true, 90)
+    expect(once.xpGained).toBe(3)
+    expect(play(once.data, true, 90).xpGained).toBe(0)
+    expect(play(once.data, true, 90, addDays(DAY, 1)).xpGained).toBe(3)
+    expect(play(start, true, 5).xpGained).toBe(0)
+    expect(play(start, true, 5).data.profile.playedDays).toEqual({})
+    const near = { ...start, profile: { ...start.profile, xp: 48 } }
+    expect(play(near, true, 90).levelUp).toBe(2)
   })
   it('écarte un suivi abîmé, et accepte une ancienne sauvegarde sans suivi', () => {
     expect(sanitize({ profile: { travail: { a: { last: 'hier', level: 1 }, b: { last: DAY, level: 99 }, c: 4 } } }).profile.travail).toEqual({ b: { last: DAY, level: 3 } })

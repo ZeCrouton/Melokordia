@@ -29,6 +29,8 @@ export type Illustration =
   | { kind: 'melodie'; melody: Melody; frets: number; marks: (Pos & { finger?: number })[] }
   /** Une forme d'accord jouée derrière un capodastre, à comparer avec la même forme sans lui. */
   | { kind: 'capo'; chord: ChordId; fret: number }
+  /** L'accordeur, utilisable sur place. */
+  | { kind: 'accordeur' }
   /** La main gauche avec le numéro de chaque doigt. */
   | { kind: 'hand' }
   /** Une personne assise avec sa guitare. `bon` est la bonne position ; `annotated` ajoute les consignes. */
@@ -122,7 +124,7 @@ export type Step =
   | { kind: 'info'; title: string; body: string[]; illustration?: Illustration }
   | { kind: 'exercise'; exercise: Exercise }
   /** « À toi de jouer » : l'élève le fait sur sa vraie guitare, puis dit qu'il a essayé. Pas de note, pas d'erreur. */
-  | { kind: 'practice'; title: string; body: string[]; illustration?: Illustration; seconds?: number }
+  | { kind: 'practice'; title: string; body: string[]; illustration?: Illustration; seconds?: number; /** L'élève compte ses changements entre ces deux accords, et son chiffre est gardé. */ count?: [ChordId, ChordId] }
 
 export interface Lesson {
   id: string

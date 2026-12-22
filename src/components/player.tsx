@@ -26,6 +26,16 @@ export function PlayerBar({ to, quit, label, idx, total }: { to: string; quit: s
   )
 }
 
+/** L'XP gagné guitare en main, et le niveau atteint s'il vient de changer. Rien ne s'affiche si l'exercice avait déjà compté aujourd'hui. */
+export function Gains({ xp, level }: { xp: number; level: number | null }) {
+  return (
+    <>
+      {xp > 0 && <p className="sticker w-full bg-sun p-3 font-display text-2xl font-bold">+{xp} XP</p>}
+      {level && <p className="sticker w-full bg-bubble p-3 font-display text-2xl font-semibold">Niveau {level} atteint</p>}
+    </>
+  )
+}
+
 /** Les badges qui viennent d'être obtenus. Rien ne s'affiche s'il n'y en a pas. */
 export function NewBadges({ badges }: { badges: Pick<Badge, 'id' | 'title' | 'how'>[] }) {
   if (!badges.length) return null

@@ -27,6 +27,8 @@ export interface Drill {
   stages?: DrillStage[]
   /** Le raisonnement derrière l'exercice, rangé dans un encart repliable, hors de la phase de jeu. */
   why?: string[]
+  /** L'élève compte ses changements entre ces deux accords : son chiffre est gardé et remplace le verdict. */
+  count?: [ChordId, ChordId]
   /** Ce qu'il faut réussir pour répondre « C'est acquis » : l'application n'entend pas la guitare. */
   goal: string
   illustration?: Illustration
@@ -87,7 +89,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     lessonId: 'decouvrir-accordage',
     title: 'Accorder de plus en plus vite',
     body: [
-      'Ouvre ton accordeur. Avant de regarder l’écran, écoute la corde et devine si elle est trop grave ou trop aiguë, puis vérifie.',
+      'Ouvre un accordeur : celui de Melokordia est sur l’accueil. Avant de regarder l’écran, écoute la corde et devine si elle est trop grave ou trop aiguë, puis vérifie.',
       'Accorde les six cordes, puis contrôle la corde 6 une seconde fois : la tension des autres a pu la faire bouger.',
     ],
     goal: 'Les six cordes sont justes avant la fin du minuteur.',
@@ -393,20 +395,6 @@ export const LESSON_DRILLS: LessonDrill[] = [
     seconds: 120,
     click: true,
     chords: ['Em'],
-  },
-  {
-    id: 'une-minute',
-    lessonId: 'enchainer-changer',
-    title: 'Une minute de changements',
-    body: [
-      'Passe de {c:Em} à {c:Am} autant de fois que possible en une minute, avec un seul coup par accord. Compte chaque accord qui sonne net.',
-      'Note ton chiffre quelque part : en le comparant d’une séance à l’autre, tu verras un progrès que l’on ne sent pas d’un jour à l’autre.',
-    ],
-    goal: 'Vingt accords nets dans la minute, ou plus que la dernière fois.',
-    illustration: { kind: 'chords', chords: ['Em', 'Am'] },
-    seconds: 60,
-    click: false,
-    chords: ['Em', 'Am'],
   },
   {
     id: 'anticiper',

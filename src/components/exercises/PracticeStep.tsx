@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { audio } from '../../audio/engine'
 import { useBpm, useTransport } from '../../audio/hooks'
 import { transport } from '../../audio/transport'
 import { ListenButton, MutedNotice, TempoControl } from '../audio/controls'
@@ -9,12 +10,15 @@ import type { DrillStage } from '../../content/travail'
 import { withNotes } from '../../content/notes'
 import type { Illustration } from '../../content/types'
 import type { TransportConfig } from '../../audio/transport'
+import { lastAndBest, scoreIsGood } from '../../engine/scores'
 import { duration } from '../../engine/stats'
-import type { Notation } from '../../storage/schema'
+import type { Notation, Score } from '../../storage/schema'
 import { PlayIcon } from '../icons'
 import { Mascot } from '../Mascot'
 import { ChordDiagram } from '../ChordDiagram'
 import { Picture } from '../Picture'
+import { CountEntry } from './CountEntry'
+import { useScreenOn } from '../useScreenOn'
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
@@ -25,15 +29,6 @@ function trackOf(it?: Illustration, stages?: DrillStage[]): { track: Pick<Transp
   if (it?.kind === 'melodie') return { track: { melody: it.melody }, playable: true }
   if (it?.kind === 'strum') return { track: { pattern: it.pattern, chords: it.chord && [it.chord] }, playable: !!it.chord }
   return { track: {}, playable: false }
-}
-
-/** Garde l'écran allumé pendant `on` : les deux mains sont sur la guitare. Sans effet si le navigateur ne sait pas faire. */
-function useScreenOn(on: boolean) {
-  useEffect(() => {
-    if (!on || !('wakeLock' in navigator)) return
-    const lock = navigator.wakeLock.request('screen').catch(() => null)
-    return () => void lock.then((l) => l?.release())
-  }, [on])
 }
 
 /**
@@ -52,9 +47,10 @@ export function PracticeStep({
   stages,
   why,
   seconds,
-  click = true,
+  click: clickFirst = true,
   notation,
   leftHanded,
+  count,
   onDone,
   onJudge,
   headingRef,
@@ -74,13 +70,17 @@ export function PracticeStep({
   click?: boolean
   notation: Notation
   leftHanded: boolean
+  /** L'élève compte ses changements : les comptages précédents, du plus ancien au plus récent. Son chiffre remplace le verdict. */
+  count?: Score[]
   /** Passer à la suite sans juger. Absent quand l'exercice est joué seul. */
-  onDone?: () => void
-  /** Reçoit le verdict et les secondes jouées. */
-  onJudge?: (ok: boolean, seconds: number) => void
+  onDone?: (score?: number) => void
+  /** Reçoit le verdict, les secondes jouées et, s'il y a lieu, les changements comptés. */
+  onJudge?: (ok: boolean, seconds: number, score?: number) => void
   headingRef: (el: HTMLElement | null) => void
 }) {
   const t = (s: string) => withNotes(s, notation)
+  // Compter ses changements demande d'aller à sa propre vitesse, pas à celle du métronome.
+  const click = clickFirst && !count
   const [left, setLeft] = useState<number | null>(null)
   const [paused, setPaused] = useState(false)
   const [withClick, setWithClick] = useState(click)
@@ -122,6 +122,14 @@ export function PracticeStep({
   useEffect(() => {
     if (left === 0) transport.stop()
   }, [left])
+  // Les yeux sont sur la guitare et rien d'autre ne sonne : deux clics annoncent le départ et la fin.
+  const bell = !!count && (left === 0 || ready)
+  const over = left === 0
+  useEffect(() => {
+    if (!bell) return
+    audio.click(true)
+    audio.click(true, audio.now() + 0.15)
+  }, [bell, over])
   useEffect(() => () => transport.stop(), [])
 
   // Avec du son, le décompte suit le métronome ; sans lui, il avance chaque seconde.
@@ -223,6 +231,7 @@ export function PracticeStep({
           {t(goal)}
         </p>
       )}
+      {!playing && !!count?.length && <p className="font-display text-xl font-semibold">{lastAndBest(count)}</p>}
       {seconds !== undefined && !playing && (
         <button type="button" className="btn-pop w-full" onClick={play}>
           <PlayIcon />
@@ -282,7 +291,21 @@ export function PracticeStep({
           <p role="status" className={left === 0 ? 'text-center font-display text-2xl font-bold' : 'sr-only'}>
             {left === 0 ? 'Temps écoulé' : ''}
           </p>
-          {!active && (onJudge ? (
+          {!active && (count ? (
+            left === 0 ? (
+              <CountEntry
+                previous={count}
+                onSave={(n) => (onJudge ? onJudge(scoreIsGood(count, n), seconds, n) : onDone?.(n))}
+                onSkip={() => (onDone ? onDone() : setLeft(null))}
+              />
+            ) : (
+              onDone && (
+                <button type="button" className="btn-soft w-full" onClick={() => onDone()}>
+                  Continuer sans compter
+                </button>
+              )
+            )
+          ) : onJudge ? (
             <div className="flex gap-3">
               <button type="button" className="btn-soft flex-auto whitespace-nowrap !px-2" onClick={() => onJudge(false, seconds - left)}>
                 À retravailler
@@ -292,17 +315,17 @@ export function PracticeStep({
               </button>
             </div>
           ) : (
-            <button type="button" className="btn-soft w-full" onClick={onDone}>
+            <button type="button" className="btn-soft w-full" onClick={() => onDone?.()}>
               J’ai essayé, on continue
             </button>
           ))}
         </div>
       ) : onJudge && !onDone ? null : onJudge ? (
-        <button type="button" className="btn-soft mt-2 w-full" onClick={onDone}>
+        <button type="button" className="btn-soft mt-2 w-full" onClick={() => onDone?.()}>
           Passer cet exercice
         </button>
       ) : (
-        <button type="button" className={`${seconds === undefined ? 'btn-pop' : 'btn-soft'} mt-2 w-full`} onClick={onDone}>
+        <button type="button" className={`${seconds === undefined ? 'btn-pop' : 'btn-soft'} mt-2 w-full`} onClick={() => onDone?.()}>
           {seconds !== undefined ? 'Passer le minuteur' : 'J’ai essayé, on continue'}
         </button>
       )}

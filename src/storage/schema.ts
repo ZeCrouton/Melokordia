@@ -4,7 +4,7 @@ import type { ChordId } from '../content/chords'
 import { MODES } from '../content/modes'
 import type { Mode } from '../content/modes'
 
-export const SCHEMA_VERSION = 7
+export const SCHEMA_VERSION = 8
 
 export type Notation = 'fr' | 'en'
 export const GOALS = [5, 10, 15, 20] as const
@@ -31,6 +31,11 @@ export interface Settings {
 /** En dessous, il n'y a pas de changement d'accord à travailler. */
 export const MIN_CHORDS = 2
 
+/** Comptage le plus élevé accepté : personne ne change d'accord plus de deux fois par seconde. */
+export const MAX_SCORE = 120
+/** Comptages gardés par paire d'accords. */
+export const KEEP_SCORES = 60
+
 export const BPM_MIN = 40
 export const BPM_MAX = 160
 
@@ -48,6 +53,12 @@ export interface LessonStat {
   attempts: number
 }
 
+/** Un comptage de changements d'accords en une minute. */
+export interface Score {
+  date: string
+  n: number
+}
+
 /** Le suivi d'un exercice de la séance de travail. */
 export interface DrillState {
   /** Dernier jour où il a été joué, au format AAAA-MM-JJ. */
@@ -63,8 +74,12 @@ export interface Profile {
   lessonStats: Record<string, LessonStat>
   /** Identifiants des badges obtenus. */
   badges: string[]
-  /** Pour chaque accord, les jours où il a été placé sans aucune erreur. Deux jours différents = accord maîtrisé. */
+  /** Pour chaque accord, les jours où il a été placé sans aucune erreur dans l'application. */
   chordDays: Record<string, string[]>
+  /** Pour chaque accord, les jours où un exercice qui le contient a été jugé acquis, guitare en main. Deux jours différents = accord maîtrisé. */
+  playedDays: Record<string, string[]>
+  /** Changements comptés en une minute, du plus ancien au plus récent, pour chaque paire d'accords (« Em-Am »). */
+  scores: Record<string, Score[]>
   /** Exercices déjà joués en séance de travail : décide de leur retour. */
   travail: Record<string, DrillState>
 }
@@ -82,7 +97,7 @@ export function defaultData(): SaveData {
     app: 'melokordia',
     schemaVersion: SCHEMA_VERSION,
     settings: { notation: 'fr', leftHanded: false, dailyGoalMin: 10, reduceMotion: false, soundVolume: 0.8, soundMuted: false, cordes: 'acier', bpm: 70, mode: null, accords: [...BASE_CHORDS] },
-    profile: { xp: 0, lastLessonId: null, completedLessons: [], lessonStats: {}, badges: [], chordDays: {}, travail: {} },
+    profile: { xp: 0, lastLessonId: null, completedLessons: [], lessonStats: {}, badges: [], chordDays: {}, playedDays: {}, scores: {}, travail: {} },
     sessions: [],
   }
 }
@@ -104,6 +119,13 @@ function sanitizeTravail(raw: unknown): Record<string, DrillState> {
 function sanitizeChordDays(raw: unknown): Record<string, string[]> {
   if (!isObj(raw)) return {}
   return Object.fromEntries(Object.entries(raw).map(([id, days]) => [id, [...new Set(strings(days).filter(isDay))]]))
+}
+
+function sanitizeScores(raw: unknown): Record<string, Score[]> {
+  if (!isObj(raw)) return {}
+  return Object.fromEntries(
+    Object.entries(raw).map(([pair, list]) => [pair, (Array.isArray(list) ? list : []).flatMap((x) => (isObj(x) && isDay(x.date) ? [{ date: x.date, n: Math.min(MAX_SCORE, Math.floor(num(x.n, 0))) }] : [])).slice(-KEEP_SCORES)]),
+  )
 }
 
 function sanitizeStats(raw: unknown): Record<string, LessonStat> {
@@ -148,6 +170,8 @@ export function sanitize(raw: unknown): SaveData {
       lessonStats: sanitizeStats(p.lessonStats),
       badges: strings(p.badges),
       chordDays: sanitizeChordDays(p.chordDays),
+      playedDays: sanitizeChordDays(p.playedDays),
+      scores: sanitizeScores(p.scores),
       travail: sanitizeTravail(p.travail),
     },
     sessions: sessions.flatMap((x) =>

@@ -14,9 +14,13 @@ import { lessonById } from '../../content/lessons'
 import { isUnlocked, nextLesson } from '../../engine/curriculum'
 import { levelInfo } from '../../engine/level'
 import { applyLessonResult } from '../../engine/progress'
+import { scoresOf } from '../../engine/scores'
+import type { Pair } from '../../engine/scores'
 import { dayKey } from '../../engine/stats'
 import { buildSession, drillsOf, finishedModule, minutesOf } from '../../engine/travail'
 import { useAppState } from '../../state/AppState'
+
+type Counted = { pair: Pair; n: number }[]
 
 interface Summary {
   xpGained: number
@@ -36,6 +40,7 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
   const [idx, setIdx] = useState(0)
   const [fails, setFails] = useState<number[]>([])
   const [chordsOk, setChordsOk] = useState<ChordId[]>([])
+  const [counted, setCounted] = useState<Counted>([])
   const [summary, setSummary] = useState<Summary | null>(null)
   const startedAt = useRef(Date.now())
   const heading = useRef<HTMLElement | null>(null)
@@ -48,10 +53,10 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
     heading.current?.focus()
   }, [idx, summary])
 
-  const finish = (allFails: number[], okChords: ChordId[]) => {
+  const finish = (allFails: number[], okChords: ChordId[], scores: Counted) => {
     const minutes = Math.min(20, Math.max(1, Math.round((Date.now() - startedAt.current) / 60000)))
     const before = levelInfo(data.profile.xp).level
-    const out = applyLessonResult(data, lesson.id, allFails, minutes, dayKey(), okChords)
+    const out = applyLessonResult(data, lesson.id, allFails, minutes, dayKey(), okChords, scores)
     replaceAll(out.data)
     const module = finishedModule(lesson.id, out.data.profile.completedLessons)
     const plan = drillsOf(lesson.id).length ? buildSession(out.data, dayKey(), module?.id) : []
@@ -67,9 +72,9 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
     })
   }
 
-  const advance = (newFails: number[], okChords: ChordId[] = chordsOk) => {
+  const advance = (newFails: number[], okChords: ChordId[] = chordsOk, scores: Counted = counted) => {
     transport.stop()
-    if (idx + 1 >= total) finish(newFails, okChords)
+    if (idx + 1 >= total) finish(newFails, okChords, scores)
     else setIdx(idx + 1)
   }
 
@@ -142,7 +147,13 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
           headingRef={(el) => {
             heading.current = el
           }}
-          onDone={() => advance(fails)}
+          count={step.count && scoresOf(data, step.count)}
+          onDone={(n) => {
+            // Le chiffre est enregistré avec la leçon, en une seule écriture.
+            const scores = step.count && n !== undefined ? [...counted, { pair: step.count, n }] : counted
+            setCounted(scores)
+            advance(fails, chordsOk, scores)
+          }}
         />
       ) : step.kind === 'info' ? (
         <section className="sticker flex flex-col gap-4 p-5">

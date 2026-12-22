@@ -2,12 +2,16 @@ import { UNIVERSES } from '../content/universes'
 import { CHORDS } from '../content/chords'
 import type { ChordId } from '../content/chords'
 import type { SaveData } from '../storage/schema'
+import { bestOf, GOOD_SCORE } from './scores'
 import { streak } from './stats'
 
 const SIX_CHORDS: ChordId[] = ['Em', 'Am', 'C', 'G', 'D', 'E']
 
-/** Un accord est maîtrisé quand il a été placé sans erreur lors de deux jours différents : une fois, c'est peut-être de la chance ou de la mémoire immédiate. */
-export const isMastered = (d: SaveData, id: ChordId): boolean => (d.profile.chordDays[id]?.length ?? 0) >= 2
+/** Un accord est maîtrisé quand un exercice qui le contient a été acquis, guitare en main, lors de deux jours différents : une fois, c'est peut-être de la chance ou de la mémoire immédiate. */
+export const isMastered = (d: SaveData, id: ChordId): boolean => (d.profile.playedDays[id]?.length ?? 0) >= 2
+
+/** Un exercice jugé acquis au moins une fois et pas retombé à zéro depuis. */
+const acquired = (d: SaveData, match: (id: string) => boolean) => Object.entries(d.profile.travail).some(([id, s]) => s.level > 0 && match(id))
 
 const done = (d: SaveData, id: string) => d.profile.completedLessons.includes(id)
 
@@ -21,12 +25,12 @@ export interface Badge {
 
 export const BADGES: Badge[] = [
   { id: 'premiere-lecon', title: 'Premier pas', how: 'Terminer une première leçon.', test: (d) => d.profile.completedLessons.length >= 1 },
-  { id: 'premier-accord', title: 'Premier accord', how: 'Placer un accord sans aucune erreur.', test: (d) => Object.values(d.profile.chordDays).some((days) => days.length >= 1) },
-  { id: 'accord-maitrise', title: 'Accord maîtrisé', how: 'Placer le même accord sans erreur lors de deux jours différents.', test: (d) => CHORDS.some((c) => isMastered(d, c.id)) },
+  { id: 'premier-accord', title: 'Premier accord', how: 'Faire sonner un accord sur ta guitare et juger l’exercice acquis.', test: (d) => Object.values(d.profile.playedDays).some((days) => days.length >= 1) },
+  { id: 'accord-maitrise', title: 'Accord maîtrisé', how: 'Réussir un exercice avec le même accord, guitare en main, lors de deux jours différents.', test: (d) => CHORDS.some((c) => isMastered(d, c.id)) },
   { id: 'six-accords', title: 'Six accords maîtrisés', how: 'Maîtriser ces six accords : mi mineur, la mineur, do, sol, ré et mi.', test: (d) => SIX_CHORDS.every((c) => isMastered(d, c)) },
-  { id: 'changement', title: 'Changer d’accord', how: 'Terminer la leçon « Changer d’accord ».', test: (d) => done(d, 'enchainer-changer') },
-  { id: 'grille', title: 'Première grille', how: 'Terminer la leçon « Suivre une grille d’accords ».', test: (d) => done(d, 'enchainer-grille') },
-  { id: 'morceau', title: 'Premier morceau', how: 'Terminer la leçon « Ton premier morceau : Au clair de la lune ».', test: (d) => done(d, 'enchainer-morceau') },
+  { id: 'changement', title: 'Changer d’accord', how: `Compter ${GOOD_SCORE} changements nets en une minute.`, test: (d) => Object.values(d.profile.scores).some((s) => bestOf(s) >= GOOD_SCORE) },
+  { id: 'grille', title: 'Première grille', how: 'Jouer une grille d’accords en boucle et juger l’exercice acquis.', test: (d) => acquired(d, (id) => id.startsWith('grille-')) },
+  { id: 'morceau', title: 'Premier morceau', how: 'Jouer et chanter « Au clair de la lune », puis juger l’exercice acquis.', test: (d) => acquired(d, (id) => id === 'clair-de-la-lune') },
   ...UNIVERSES.map((u) => ({
     id: `univers-${u.id}`,
     title: `Univers terminé : ${u.title}`,

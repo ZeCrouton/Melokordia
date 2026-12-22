@@ -35,7 +35,7 @@ Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engi
 - Chaque leçon d'accords se termine par une grille à jouer qui contient le nouvel accord et seulement des accords déjà vus (testé) : apprendre un accord sert à faire de la musique tout de suite.
 - Un exercice dont la consigne change en route est découpé en étapes (`stages`) : le schéma et le son suivent l'étape en cours, et le raisonnement va dans `why`. S'il ne fait que répéter une grille, une illustration `grille` suffit.
 - Un geste d'écart ou de barré s'apprend en case 5, où la corde est plus souple, puis descend vers la tête.
-- La séance est recommandée, jamais obligatoire, et ne donne pas d'XP.
+- La séance est recommandée, jamais obligatoire. Elle donne de l'XP selon le temps joué (un point par demi-minute, une fois par jour et par exercice) : le même pour « acquis » et « à retravailler », sinon l'élève n'a plus intérêt à se juger honnêtement.
 
 ## Exactitude
 - Accords : la note la plus grave est la fondamentale, et seules les notes de l'accord sont jouées (testé).
@@ -49,3 +49,8 @@ Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engi
 - Un minuteur seulement pour jouer en boucle (rythmes, changements d'accord, grille).
 - Les schémas montrent toujours le manche debout, tête en haut, corde 6 à gauche, corde 1 à droite.
 - Français simple : tout terme technique (demi-ton, tonalité, BPM, contretemps…) est expliqué la première fois qu'il apparaît.
+
+## Progression
+- Un badge ou une maîtrise récompense ce qui a été joué guitare en main, jamais une bonne réponse à l'écran ni une leçon seulement parcourue.
+- Accord maîtrisé : un exercice qui le contient, jugé acquis, lors de deux jours différents.
+- Un chiffre que l'élève compte (changements en une minute) est gardé et comparé à ses essais précédents, jamais à ceux des autres.

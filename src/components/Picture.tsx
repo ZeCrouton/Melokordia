@@ -1,5 +1,6 @@
 import type { Illustration, Stroke } from '../content/types'
 import type { Notation } from '../storage/schema'
+import { Accordeur } from './Accordeur'
 import { ChordDiagram } from './ChordDiagram'
 import { Fretboard } from './Fretboard'
 import { GuitarParts } from './GuitarParts'
@@ -83,6 +84,8 @@ export function Picture({ it, notation, leftHanded, compact, follow }: { follow?
       return <MelodyPlayer melody={it.melody} frets={it.frets} marks={it.marks} notation={notation} leftHanded={leftHanded} compact={compact} follow={follow} />
     case 'capo':
       return <CapoPicture chord={it.chord} fret={it.fret} notation={notation} leftHanded={leftHanded} />
+    case 'accordeur':
+      return <Accordeur notation={notation} leftHanded={leftHanded} />
     case 'hand':
       return <HandFingers leftHanded={leftHanded} />
     case 'posture':

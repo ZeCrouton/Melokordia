@@ -1,4 +1,4 @@
-const TITLES = ['Première note', 'Apprenti', 'Gratteur', 'Accompagnateur', 'Guitariste', 'Virtuose']
+const TITLES = ['Première note', 'Apprenti', 'Gratteur', 'Accompagnateur', 'Guitariste', 'Guitariste assidu']
 
 /** Le niveau n commence à 50 × (n-1)² XP : 0, 50, 200, 450, 800… */
 export function levelInfo(xp: number) {

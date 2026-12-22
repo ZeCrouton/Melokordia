@@ -103,6 +103,9 @@ export function Exercices() {
         <ul className="flex flex-col gap-4">{FAMILIES.filter((f) => f.size > 0).map(series)}</ul>
       </section>
       <Metronome />
+      <Link to="/accordeur" className="btn-soft w-full">
+        Accorder ma guitare
+      </Link>
       <Link to="/explorer" className="btn-soft w-full">
         Explorer le manche et les accords
       </Link>

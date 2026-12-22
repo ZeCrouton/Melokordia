@@ -76,9 +76,8 @@ describe('enregistrement d’une série', () => {
     const before = defaultData()
     const first = applyPracticeResult(before, 4, '2026-12-19', ['Em', 'Em']).data
     expect(first.sessions).toEqual([{ date: '2026-12-19', minutes: 4, xp: 0 }])
-    expect(first.profile).toEqual({ ...before.profile, chordDays: { Em: ['2026-12-19'] }, badges: ['premier-accord'] })
+    expect(first.profile).toEqual({ ...before.profile, chordDays: { Em: ['2026-12-19'] }, badges: [] })
     const second = applyPracticeResult(first, 2, '2026-12-20', ['Em'])
-    expect(second.badges.map((b) => b.id)).toEqual(['accord-maitrise'])
-    expect(second.data.profile.badges).toEqual(['premier-accord', 'accord-maitrise'])
+    expect(second.data.profile.chordDays).toEqual({ Em: ['2026-12-19', '2026-12-20'] })
   })
 })

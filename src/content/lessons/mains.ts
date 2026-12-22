@@ -61,9 +61,10 @@ export const ACCORDAGE: Lesson[] = [
         'Trop grave : il faut tendre la corde, doucement, en regardant l’accordeur.',
         'Plus la corde est tendue, plus la note est aiguë.',
       ),
-      info('Le plus simple : un accordeur gratuit', [
-        'Installe une application d’accordeur gratuite sur ton téléphone. Gratte une corde à vide : l’application te dit si la note est trop grave, trop aiguë ou juste.',
-        'Si tu ne sais pas dans quel sens tourner la mécanique, tourne un tout petit peu et regarde l’application : si la note monte, c’est que tu tends la corde. Sinon, tourne dans l’autre sens.',
+      info('Le plus simple : un accordeur', [
+        'Un accordeur écoute une corde et te dit si sa note est trop grave, trop aiguë ou juste. Celui de Melokordia utilise le micro de ton appareil : tu vas t’en servir à la fin de cette leçon, puis le retrouver sur l’accueil.',
+        'Si tu ne sais pas dans quel sens tourner la mécanique, tourne un tout petit peu et rejoue la corde : si la note monte, c’est que tu la tends. Sinon, tourne dans l’autre sens.',
+        'Dans une pièce bruyante, le micro entend tout. Un accordeur à pince, fixé sur la tête de la guitare, capte les vibrations du bois et n’est pas gêné par le bruit.',
       ]),
       info(
         'L’astuce de la case 5',
@@ -90,19 +91,20 @@ export const ACCORDAGE: Lesson[] = [
         7,
         [{ string: 5, fret: 5 }],
         'La case 5 de la corde 5 joue la même note que la corde 4 à vide.',
-        'Comme sur le premier schéma : toujours la case 5.',
+        'Entre ces deux cordes, l’écart est de 5 demi-tons, et chaque case en vaut un.',
       ),
       fret(
         'Pour accorder la corde 2, appuie sur la corde 3 à la bonne case.',
         7,
         [{ string: 3, fret: 4 }],
         'C’est l’exception : sur la corde 3, on appuie à la case 4 pour accorder la corde 2.',
-        'Relis l’étape « Une seule exception ».',
+        'C’est la seule paire de cordes voisines séparée de 4 demi-tons au lieu de 5.',
       ),
       practice('Accorde ta guitare', [
-        'Ouvre ton accordeur. Pour chaque corde, de la 6 à la 1 : gratte-la à vide, regarde l’application, tourne doucement la mécanique jusqu’à ce que la note soit juste.',
+        'Pour chaque corde, de la 6 à la 1 : gratte-la seule, à vide, lis le conseil, puis tourne doucement la mécanique jusqu’à ce que la note soit juste.',
         'Quand tu as fini la corde 1, reprends la corde 6 : en accordant les autres, elle a pu bouger un peu.',
-      ]),
+        'Tu peux aussi le faire à l’oreille : écoute la note de référence, joue ta corde, et rapproche les deux.',
+      ], { kind: 'accordeur' }),
     ],
   },
 ]
