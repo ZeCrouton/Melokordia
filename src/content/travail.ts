@@ -3,6 +3,7 @@ import type { ChordId } from './chords'
 import { ALLER_RETOUR, BASSE, CONTRETEMPS, QUESTION, RELANCE, REPONSE, solo, SYNCOPE } from './lessons/perfectionnement'
 import { AU_CLAIR } from './lessons/mains'
 import { AMAZING_GRACE, AU_CLAIR_ENTIER, AU_CLAIR_GRILLE, HYMNE_JOIE_FIN, MARIN, MARIN_AIR } from './lessons/chansons'
+import { PIMAMI } from './lessons/approfondir'
 import { BAS_HAUT, POP_FOLK, TEMPS, TROIS_TEMPS } from './lessons/rythme'
 import type { Illustration, Stroke } from './types'
 
@@ -572,6 +573,50 @@ export const LESSON_DRILLS: LessonDrill[] = [
     chords: ['Em', 'Am'],
   },
   {
+    id: 'doigts-annulaire',
+    lessonId: 'progresser-doigts',
+    title: 'Majeur et annulaire en alternance',
+    body: [
+      'Pose {c:Em}. Le majeur joue la corde 2, l’annulaire la corde 1, un doigt par temps. Laisse le pouce posé sur la corde 6, sans la jouer : il stabilise la main.',
+      'Compare les deux notes à l’oreille : elles doivent avoir le même poids. C’est l’annulaire qui a besoin d’attention, car il bouge difficilement sans entraîner ses voisins.',
+    ],
+    goal: 'Huit mesures de suite où l’annulaire s’entend autant que le majeur.',
+    illustration: { kind: 'grille', chords: ['Em'], pattern: ['2', '-', '1', '-', '2', '-', '1', '-'], doigts: true },
+    seconds: 60,
+    click: true,
+    chords: ['Em'],
+  },
+  {
+    id: 'doigts-croches',
+    lessonId: 'progresser-doigts',
+    title: 'L’arpège à huit notes',
+    body: [
+      'Deux notes par battement : p, i, m, i, a, i, m, i. L’index revient une note sur deux, sur la corde 3 ; les autres doigts tournent autour de lui.',
+      'Commence sur un seul accord, sans métronome, jusqu’à ce que l’ordre des doigts vienne sans y penser. Lance ensuite la grille.',
+    ],
+    why: ['Cet arpège tient une mesure entière à quatre temps : il convient à la plupart des chansons lentes que tu accompagnes d’habitude au médiator.'],
+    goal: 'Trois tours de grille avec des notes régulières et la basse sur chaque 1.',
+    illustration: { kind: 'grille', chords: ['C', 'Am', 'Em', 'G'], pattern: ['B1', '3', '2', '3', '1', '3', '2', '3'], doigts: true },
+    seconds: 120,
+    click: true,
+    chords: ['C', 'Am', 'Em', 'G'],
+  },
+  {
+    id: 'doigts-amazing',
+    lessonId: 'progresser-doigts',
+    title: 'Amazing Grace, aux doigts',
+    body: [
+      'La même chanson, avec l’aller et retour p, i, m, a, m, i à la place des coups. Joue d’abord la grille sans chanter.',
+      'Chante ensuite par-dessus. Pendant le décompte, « A- » tombe sur le 3, et le pouce entre avec « ma ».',
+    ],
+    why: ['Le pouce marque chaque 1 : si tu perds le fil, tais les autres doigts et garde seulement la basse jusqu’à la mesure suivante.'],
+    goal: 'Les seize mesures jusqu’au bout, sans perdre la basse.',
+    illustration: { ...AMAZING_GRACE, pattern: PIMAMI, doigts: true },
+    seconds: 150,
+    click: true,
+    chords: ['G', 'C', 'D'],
+  },
+  {
     id: 'barre-progressif',
     lessonId: 'progresser-barres',
     title: 'Le barré, de la case 5 à la case 1',
@@ -598,6 +643,35 @@ export const LESSON_DRILLS: LessonDrill[] = [
     seconds: 90,
     click: true,
     chords: [],
+  },
+  {
+    id: 'tierce-chantee',
+    lessonId: 'progresser-majeur-mineur',
+    title: 'Chanter la note qui change',
+    body: [
+      'Joue {c:D}, puis la corde 1 seule, et chante cette note : c’est la tierce. Fais de même avec {c:Dm} : elle descend d’une case, et ta voix avec elle.',
+      'Lance ensuite le minuteur et chante la tierce de chaque accord pendant qu’il sonne, sans jouer la corde 1 seule avant.',
+    ],
+    why: ['On retient mieux un écart que l’on a chanté qu’un écart seulement entendu. Si la note est trop aiguë, chante-la plus bas : même note, autre hauteur de voix.'],
+    goal: 'Quatre mesures de suite où ta voix trouve la tierce sans aide.',
+    illustration: { kind: 'grille', chords: ['D', 'Dm', 'D', 'Dm'], pattern: ['D', '-', '-', '-', '-', '-', '-', '-'] },
+    seconds: 90,
+    click: true,
+    chords: ['D', 'Dm'],
+  },
+  {
+    id: 'suite-mineure',
+    lessonId: 'progresser-majeur-mineur',
+    title: 'La même suite, majeure puis mineure',
+    body: [
+      'Joue {c:A}, {c:D}, {c:E}, {c:A}, puis {c:Am}, {c:Dm}, {c:E}, {c:Am}. Les basses ne changent pas : seul le caractère des accords bascule à la cinquième mesure.',
+      '{c:E} reste majeur dans les deux moitiés : c’est lui qui ramène vers le premier accord, et sa tierce rend ce retour plus net.',
+    ],
+    goal: 'Trois tours sans arrêt, en entendant la bascule avant de regarder la grille.',
+    illustration: { kind: 'grille', chords: ['A', 'D', 'E', 'A', 'Am', 'Dm', 'E', 'Am'], pattern: TEMPS },
+    seconds: 120,
+    click: true,
+    chords: ['A', 'D', 'E', 'Am', 'Dm'],
   },
   {
     id: 'suite-sol',
@@ -627,6 +701,35 @@ export const LESSON_DRILLS: LessonDrill[] = [
     seconds: 120,
     click: true,
     chords: ['A', 'D', 'E', 'G', 'C'],
+  },
+  {
+    id: 'septieme-comparer',
+    lessonId: 'progresser-septiemes',
+    title: 'Avec et sans septième',
+    body: [
+      'Joue {c:D}, {c:G}, {c:A}, {c:D}, puis la même suite avec {c:A7} à la place de {c:A}. Écoute la différence à l’arrivée sur le dernier {c:D}.',
+      'Pour revenir de {c:A7} à {c:D}, laisse l’annulaire sur la corde 2 : il glisse d’une case.',
+    ],
+    goal: 'Trois tours à temps, avec une corde 3 qui sonne nettement dans {c:A7}.',
+    illustration: { kind: 'grille', chords: ['D', 'G', 'A', 'D', 'D', 'G', 'A7', 'D'], pattern: TEMPS },
+    seconds: 120,
+    click: true,
+    chords: ['D', 'G', 'A', 'A7'],
+  },
+  {
+    id: 'blues-la',
+    lessonId: 'progresser-septiemes',
+    title: 'Un blues en douze mesures',
+    body: [
+      'Le blues tient souvent en trois lignes de quatre mesures : quatre fois {c:A7} ; deux fois {c:D7}, puis deux fois {c:A7} ; enfin {c:E}, {c:D7}, {c:A7} et {c:E}.',
+      'Quatre coups vers le bas par mesure. Suis la ligne où tu es plutôt que de compter jusqu’à douze.',
+    ],
+    why: ['Ici, les septièmes n’attendent pas forcément un autre accord : elles sont partout, et c’est leur tension qui donne au blues son caractère.', 'Le dernier {c:E} ramène au début. Pour finir, remplace-le par {c:A7}.'],
+    goal: 'Deux fois les douze mesures sans t’arrêter ni perdre ta place.',
+    illustration: { kind: 'grille', chords: ['A7', 'A7', 'A7', 'A7', 'D7', 'D7', 'A7', 'A7', 'E', 'D7', 'A7', 'E'], pattern: TEMPS },
+    seconds: 120,
+    click: true,
+    chords: ['A7', 'D7', 'E'],
   },
   {
     id: 'contretemps',
@@ -712,6 +815,34 @@ export const LESSON_DRILLS: LessonDrill[] = [
     chords: ['G', 'C', 'D'],
   },
   {
+    id: 'si-mineur-relache',
+    lessonId: 'progresser-si-mineur',
+    title: 'Poser et relâcher {c:Bm}',
+    body: [
+      'Pose {c:Bm}, gratte un coup sur le 1 à partir de la corde 5, puis relâche la pression jusqu’à la fin de la mesure, sans quitter les cordes.',
+      'À la mesure suivante, il suffit d’appuyer de nouveau : la main retient la forme sans se fatiguer à la tenir.',
+    ],
+    goal: 'Huit mesures de suite avec un son net sur le 1 et une corde 6 muette.',
+    illustration: { kind: 'chord', chord: 'Bm' },
+    seconds: 90,
+    click: true,
+    chords: ['Bm'],
+  },
+  {
+    id: 'si-mineur-trois',
+    lessonId: 'progresser-si-mineur',
+    title: 'L’accord 3 en {c:G}',
+    body: [
+      'En {c:G}, {c:Bm} est l’accord 3. Joue la suite 1, 3, 4, 5 : {c:G}, {c:Bm}, {c:C}, {c:D}.',
+      'La basse monte jusqu’à {c:D}, puis le 5 ramène au début. Prépare {c:Bm} dès le quatrième temps de {c:G} : c’est le changement le plus long.',
+    ],
+    goal: 'Quatre tours sans que le changement vers {c:Bm} ralentisse la main qui gratte.',
+    illustration: { kind: 'grille', chords: ['G', 'Bm', 'C', 'D'], pattern: TEMPS },
+    seconds: 120,
+    click: true,
+    chords: ['G', 'Bm', 'C', 'D'],
+  },
+  {
     id: 'pentatonique',
     lessonId: 'progresser-pentatonique',
     title: 'La gamme, aller et retour',
@@ -743,9 +874,9 @@ export const LESSON_DRILLS: LessonDrill[] = [
 ]
 
 /** L'accord avec lequel travailler chaque accord en premier : un enchaînement fréquent, ou qui garde des doigts en place. */
-export const PARTNER: Partial<Record<ChordId, ChordId>> = { Am: 'Em', C: 'Am', G: 'C', D: 'G', E: 'Am', A: 'D', Dm: 'Am', F: 'C' }
+export const PARTNER: Partial<Record<ChordId, ChordId>> = { Am: 'Em', C: 'Am', G: 'C', D: 'G', E: 'Am', A: 'D', Dm: 'Am', F: 'C', A7: 'D', D7: 'G', Bm: 'D' }
 /** D'autres changements fréquents, pour les révisions. */
-export const MORE_PAIRS: [ChordId, ChordId][] = [['G', 'Em'], ['A', 'E'], ['D', 'Em']]
+export const MORE_PAIRS: [ChordId, ChordId][] = [['G', 'Em'], ['A', 'E'], ['D', 'Em'], ['C', 'D7'], ['A', 'Bm']]
 
 /** De petites grilles à jouer en fin de séance, de la plus simple à la plus riche. */
 export const GRILLES: ChordId[][] = [
@@ -761,4 +892,8 @@ export const GRILLES: ChordId[][] = [
   ['C', 'Am', 'Dm', 'G'],
   ['C', 'F', 'G', 'C'],
   ['Am', 'F', 'C', 'G'],
+  ['G', 'C', 'D7', 'G'],
+  ['D', 'G', 'A7', 'D'],
+  ['D', 'A', 'Bm', 'G'],
+  ['Bm', 'G', 'D', 'A'],
 ]

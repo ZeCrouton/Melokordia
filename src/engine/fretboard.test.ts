@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CHORDS, chordName, chordSymbol, fretted } from '../content/chords'
+import { chordById, CHORDS, chordName, chordSymbol, fretted, tones } from '../content/chords'
 import { STRINGS, noteName, pitchAt, positionsOf } from './fretboard'
 
 describe('manche', () => {
@@ -20,13 +20,11 @@ describe('manche', () => {
 })
 
 describe('accords', () => {
-  it.each(CHORDS)('$id contient sa fondamentale, sa tierce et sa quinte, et rien d’autre', (c) => {
-    const third = (c.root + (c.minor ? 3 : 4)) % 12
-    const fifth = (c.root + 7) % 12
+  it.each(CHORDS)('$id contient toutes ses notes, et rien d’autre', (c) => {
     const sounded = c.frets
       .map((f, i) => (f < 0 ? null : pitchAt(STRINGS[i], f)))
       .filter((p): p is number => p !== null)
-    expect(new Set(sounded)).toEqual(new Set([c.root, third, fifth]))
+    expect(new Set(sounded)).toEqual(new Set(tones(c)))
     // la plus grave des cordes jouées est la fondamentale
     expect(sounded[0]).toBe(c.root)
   })
@@ -39,5 +37,6 @@ describe('accords', () => {
     expect(chordSymbol(em, 'fr')).toBe('Mim')
     expect(chordSymbol(em, 'en')).toBe('Em')
     expect(chordName(em, 'fr')).toBe('Mi mineur')
+    expect([chordName(chordById('A7'), 'fr'), chordName(chordById('D7'), 'en'), chordName(chordById('Bm'), 'fr')]).toEqual(['La7', 'D7', 'Si mineur'])
   })
 })

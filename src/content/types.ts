@@ -27,7 +27,7 @@ export interface Chant {
 
 export type Illustration =
   | { kind: 'parts'; highlight?: GuitarPart[] }
-  | { kind: 'strings'; highlight?: 1 | 2 | 3 | 4 | 5 | 6 }
+  | { kind: 'strings'; highlight?: 1 | 2 | 3 | 4 | 5 | 6; /** Le doigt qui joue chaque corde, sans médiator : p, i, m, a. */ doigts?: true }
   | { kind: 'chord'; chord: ChordId; hideName?: boolean }
   /** `first` : première case montrée, pour un schéma plus loin sur le manche. */
   | { kind: 'fretboard'; first?: number; frets: number; marks: (Pos & { label?: string; finger?: number })[]; names?: boolean }
@@ -36,7 +36,9 @@ export type Illustration =
   /** Une mesure découpée en demi-temps : 8 cases à quatre temps, 6 à trois temps. */
   | { kind: 'strum'; pattern: Stroke[]; chord?: ChordId }
   /** Une grille : un accord par mesure, avec une rythmique, qu'on peut écouter. */
-  | { kind: 'grille'; chords: ChordId[]; pattern: Stroke[]; /** L'élève joue avec un capodastre : l'application, qui joue sans, ne l'accompagne pas. */ seul?: true; chant?: Chant }
+  | { kind: 'grille'; chords: ChordId[]; pattern: Stroke[]; /** L'élève joue avec un capodastre : l'application, qui joue sans, ne l'accompagne pas. */ seul?: true; chant?: Chant; /** Arpège joué aux doigts : chaque corde porte la lettre du doigt qui la joue. */ doigts?: true }
+  /** Des accords à reconnaître à l'oreille, sans leur nom. */
+  | { kind: 'ecoute'; chords: ChordId[] }
   /** Une mélodie à écouter. `marks` : toutes les notes de la position, avec leur doigt. */
   | { kind: 'melodie'; melody: Melody; frets: number; marks: (Pos & { finger?: number })[]; /** Écrite en tablature, sans le manche : c'est elle que l'élève apprend à lire. */ tab?: true }
   /** Une tablature courte, une colonne par moment : plusieurs notes dans une colonne se jouent ensemble. */

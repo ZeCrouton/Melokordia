@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BASE_CHORDS, CHORDS } from '../content/chords'
+import { BASE_CHORDS, chordById, CHORDS } from '../content/chords'
 import { LESSONS } from '../content/lessons'
 import { withNotes } from '../content/notes'
 import { defaultData } from '../storage/schema'
@@ -70,6 +70,22 @@ describe('séries : contenu selon les leçons terminées', () => {
       const levels = buildSeries(FAMILIES.find((f) => f.id === 'rythmes')!, ALL).map((e) => (e.type === 'strum' ? silentBeats(e.pattern) : -1))
       expect(levels.slice(0, 4)).toEqual([0, 0, 1, 1])
       expect(levels[4]).toBeGreaterThanOrEqual(2)
+    }
+  })
+  it('fait entendre chaque réponse possible, sans donner le nom des accords', () => {
+    const f = FAMILIES.find((x) => x.id === 'oreille')!
+    for (let i = 0; i < 20; i++) {
+      // Même avec deux accords cochés, tous deux majeurs.
+      const asked = buildSeries(f, ALL, ['G', 'C']).flatMap((e) => (e.type === 'choice' ? [e] : []))
+      expect(asked.slice(2, 6).map((e) => e.answer).sort()).toEqual([0, 1, 2, 3])
+      for (const e of asked) {
+        const heard = e.illustration?.kind === 'ecoute' ? e.illustration.chords.map((c) => chordById(c).minor) : []
+        const right = e.options[e.answer].text
+        if (heard.length === 2) expect(right).toBe(heard[0] === heard[1] ? `Deux accords ${heard[0] ? 'mineurs' : 'majeurs'}` : heard[0] ? 'Un mineur, puis un majeur' : 'Un majeur, puis un mineur')
+        else expect([heard.length, heard.filter(Boolean).length, heard.indexOf(true)]).toEqual([4, 1, e.answer])
+        // Le nom des accords n'apparaît pas avant la réponse.
+        expect(JSON.stringify([e.prompt, e.options, e.hint])).not.toMatch(/\{c:/)
+      }
     }
   })
   it('propose une autre paire d’accords quand il y en a une', () => {

@@ -18,6 +18,10 @@ export const FINGERS = [
   { n: 4, name: 'Auriculaire', color: 'var(--color-finger-4)' },
 ] as const
 
+/** Sans médiator, chaque doigt a sa corde : le pouce (p) les basses, l'index (i), le majeur (m) et l'annulaire (a) les cordes 3, 2 et 1. */
+export const plucking = (string: number): { letter: string; name: string } =>
+  string === 3 ? { letter: 'i', name: 'index' } : string === 2 ? { letter: 'm', name: 'majeur' } : string === 1 ? { letter: 'a', name: 'annulaire' } : { letter: 'p', name: 'pouce' }
+
 /** Remplace {c:Em} par le nom de l'accord, {n:5} par celui de la note, et {s1} à {s6} par le nom de la note à vide de la corde, selon le réglage de notation. Un signe de ponctuation ne passe jamais seul à la ligne. */
 export function withNotes(text: string, notation: Notation): string {
   return text

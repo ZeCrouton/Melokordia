@@ -13,6 +13,7 @@ import { useId } from 'react'
 import { audio } from '../audio/engine'
 import { chordById, fretted } from '../content/chords'
 import type { ChordId } from '../content/chords'
+import { EcoutePlayer } from './audio/EcoutePlayer'
 import { MelodyPlayer } from './audio/MelodyPlayer'
 import { GridPlayer, StrumPlayer } from './audio/Players'
 import { ListenButton, MutedNotice } from './audio/controls'
@@ -33,8 +34,8 @@ function StrumPicture({ pattern, chord, compact, follow }: { pattern: Stroke[]; 
   return <StrumPlayer id={useId()} pattern={pattern} chord={chord} showTempo={!compact} follow={follow} />
 }
 
-function GridPicture({ chords, pattern, notation, leftHanded, compact, follow, chant }: { chant?: Chant; follow?: string; chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
-  return <GridPlayer id={useId()} chords={chords} pattern={pattern} notation={notation} leftHanded={leftHanded} compact={compact} follow={follow} chant={chant} />
+function GridPicture({ chords, pattern, notation, leftHanded, compact, follow, chant, doigts }: { doigts?: boolean; chant?: Chant; follow?: string; chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
+  return <GridPlayer id={useId()} chords={chords} pattern={pattern} notation={notation} leftHanded={leftHanded} compact={compact} follow={follow} chant={chant} doigts={doigts} />
 }
 
 /** La même forme d'accord, sans puis avec capodastre. */
@@ -56,7 +57,7 @@ export function Picture({ it, notation, leftHanded, compact, follow }: { follow?
     case 'parts':
       return <GuitarParts highlight={it.highlight} />
     case 'strings':
-      return <StringsDiagram notation={notation} highlight={it.highlight} leftHanded={leftHanded} />
+      return <StringsDiagram notation={notation} highlight={it.highlight} leftHanded={leftHanded} doigts={it.doigts} />
     case 'chord':
       return (
         <div className="flex flex-col gap-2">
@@ -80,7 +81,9 @@ export function Picture({ it, notation, leftHanded, compact, follow }: { follow?
     case 'strum':
       return <StrumPicture pattern={it.pattern} chord={it.chord} compact={compact} follow={follow} />
     case 'grille':
-      return <GridPicture chords={it.chords} pattern={it.pattern} notation={notation} leftHanded={leftHanded} compact={compact} follow={follow} chant={it.chant} />
+      return <GridPicture chords={it.chords} pattern={it.pattern} notation={notation} leftHanded={leftHanded} compact={compact} follow={follow} chant={it.chant} doigts={it.doigts} />
+    case 'ecoute':
+      return <EcoutePlayer chords={it.chords} />
     case 'tab':
       return <Tablature columns={it.columns} />
     case 'melodie':

@@ -1,5 +1,6 @@
 import type { Pos, StringNo } from '../../engine/fretboard'
 import type { Illustration, Lesson, Melody, Strum, Stroke } from '../types'
+import { SEPTIEMES, SI_MINEUR } from './approfondir'
 import { choice, chord, fret, info, practice, strum } from './helpers'
 
 const TEMPS: Strum[] = ['D', '-', 'D', '-', 'D', '-', 'D', '-']
@@ -106,6 +107,7 @@ export const PERFECTIONNEMENT: Lesson[] = [
       ),
     ],
   },
+  SEPTIEMES,
   {
     id: 'progresser-contretemps',
     universeId: 'progresser',
@@ -374,6 +376,7 @@ export const PERFECTIONNEMENT: Lesson[] = [
       ),
     ],
   },
+  SI_MINEUR,
   {
     id: 'progresser-pentatonique',
     universeId: 'progresser',

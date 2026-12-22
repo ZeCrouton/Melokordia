@@ -72,7 +72,7 @@ export function ChordPlaceView({
   return (
     <div>
       <h2 className="text-3xl">{t(ex.prompt)}</h2>
-      <p className="mt-2 font-semibold text-mute">Touche chaque case où il faut poser un doigt. Une seule case par corde.{barre(chord) && ' Pour l’index couché, touche chaque corde où aucun autre doigt n’appuie.'}</p>
+      <p className="mt-2 font-semibold text-mute">Touche chaque case où il faut poser un doigt. Une seule case par corde.{barre(chord) && ' Pour l’index couché, touche chaque corde jouée où aucun autre doigt n’appuie.'}</p>
       {/* Le schéma n'est proposé qu'après une erreur : le recopier n'apprend rien. */}
       {state === 'idle' && fails > 0 && (
         <div className="mt-3">

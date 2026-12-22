@@ -25,6 +25,7 @@ Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engi
 ## Séries d'entraînement (`src/engine/series.ts`)
 - Une question ne porte que sur ce que les leçons terminées ont enseigné (mode Débutant) ; dans les autres modes, sur les notions du parcours et les accords cochés. Toute question générée passe par `series.test.ts`.
 - Elle se comprend seule : pas de renvoi à une leçon, une étape ou un schéma qui n'est pas à l'écran.
+- À l'oreille, le nom des accords n'est montré qu'après la réponse, y compris pour un lecteur d'écran (testé). Chaque réponse possible revient aussi souvent que les autres, sinon on finit par deviner. Les accords écoutés sont toujours ceux de base, même décochés : on ne les joue pas.
 - Pas d'XP : le temps compte, ainsi que les accords placés sans erreur au premier passage.
 
 ## Séance de travail (`src/content/travail.ts`, `src/engine/travail.ts`)
@@ -36,6 +37,7 @@ Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engi
 - Un exercice qui enchaîne des accords ou des cordes précises montre sa grille (`grille`), pas seulement son rythme : c'est elle qui s'allume pendant le jeu et que l'application peut accompagner. Avec un capodastre, ajouter `seul`, sinon l'accompagnement sonne plus grave que l'élève.
 - Chaque leçon d'accords se termine par une grille à jouer qui contient le nouvel accord et seulement des accords déjà vus (testé) : apprendre un accord sert à faire de la musique tout de suite.
 - Un exercice dont la consigne change en route est découpé en étapes (`stages`) : le schéma et le son suivent l'étape en cours, et le raisonnement va dans `why`. S'il ne fait que répéter une grille, une illustration `grille` suffit.
+- Aux doigts, la main qui gratte se note p, i, m, a (`doigts` sur une grille) : pouce sur la basse, index, majeur et annulaire sur les cordes 3, 2 et 1. Les chiffres 1 à 4 restent réservés à la main qui appuie. Écrire « accord majeur » dès que « majeur » pourrait être pris pour le doigt.
 - Un geste d'écart ou de barré s'apprend en case 5, où la corde est plus souple, puis descend vers la tête.
 - La séance est recommandée, jamais obligatoire. Elle donne de l'XP selon le temps joué (un point par demi-minute, une fois par jour et par exercice) : le même pour « acquis » et « à retravailler », sinon l'élève n'a plus intérêt à se juger honnêtement.
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { barre, basses, CHORDS } from '../content/chords'
+import { barre, basses, CHORDS, tones } from '../content/chords'
 import { LESSONS } from '../content/lessons'
 import { AU_CLAIR } from '../content/lessons/mains'
 import { CLAIRE_FONTAINE, HYMNE_JOIE, HYMNE_JOIE_FIN, MARIN_AIR } from '../content/lessons/chansons'
@@ -39,7 +39,7 @@ describe('ton du contenu', () => {
 
 describe('intérêt des questions', () => {
   const ids = LESSONS.map((l) => l.id)
-  const series = (['visuelle', 'placement', 'accords', 'rythmes'] as const).flatMap((f) => seriesPool(f, ids))
+  const series = (['visuelle', 'placement', 'accords', 'rythmes', 'oreille'] as const).flatMap((f) => seriesPool(f, ids))
   const exercises = [...LESSONS.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'exercise' ? [s.exercise] : []))), ...series]
   it('parle de guitare, pas des codes de l’application', () => {
     const codes = /flèche|\brouge|\bbleue?\b|couleur|case vide|\bB[12]\b/i
@@ -78,17 +78,16 @@ describe('exactitude des accords', () => {
   })
   it('ne joue que des notes de l’accord, sans corde à écarter', () => {
     for (const c of CHORDS) {
-      const tones = new Set([c.root, (c.root + (c.minor ? 3 : 4)) % 12, (c.root + 7) % 12])
-      for (const { s, f } of sounded(c)) expect(tones.has(pitchAt(s, f)), `${c.id} corde ${s}`).toBe(true)
+      for (const { s, f } of sounded(c)) expect(tones(c), `${c.id} corde ${s}`).toContain(pitchAt(s, f))
     }
   })
   it('joue une basse alternée faite de la fondamentale puis d’une autre note de l’accord', () => {
     for (const c of CHORDS) {
       const [b1, b2] = basses(c)
       expect(pitchAt(b1.string, b1.fret), c.id).toBe(c.root)
-      expect([(c.root + (c.minor ? 3 : 4)) % 12, (c.root + 7) % 12], c.id).toContain(pitchAt(b2.string, b2.fret))
+      expect(tones(c).slice(1), c.id).toContain(pitchAt(b2.string, b2.fret))
     }
-    expect(CHORDS.filter(barre).map((c) => c.id)).toEqual(['F'])
+    expect(CHORDS.filter(barre).map((c) => c.id)).toEqual(['F', 'Bm'])
   })
   it('écarte seulement des cordes graves qui n’ont pas la fondamentale pour socle', () => {
     for (const c of CHORDS) {
@@ -135,7 +134,7 @@ describe('exactitude des mélodies', () => {
       const { chords, chant } = d.illustration
       expect(chant!.paroles, d.id).toHaveLength(chords.length)
       const c = CHORDS.find((x) => x.id === chords[0])!
-      expect([c.root, (c.root + (c.minor ? 3 : 4)) % 12, (c.root + 7) % 12], d.id).toContain(pitchAt(chant!.note.string, chant!.note.fret))
+      expect(tones(c), d.id).toContain(pitchAt(chant!.note.string, chant!.note.fret))
     }
   })
   it('termine les phrases sur la note annoncée : La pour la réponse', () => {

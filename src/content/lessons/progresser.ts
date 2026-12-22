@@ -1,6 +1,7 @@
 import type { Lesson } from '../types'
 import type { StringNo } from '../../engine/fretboard'
 import type { Illustration } from '../types'
+import { JOUER_AUX_DOIGTS, MAJEUR_MINEUR } from './approfondir'
 import { choice, info, practice } from './helpers'
 
 /** L'index couché sur les six cordes en case 5, là où la corde s'enfonce le plus facilement. */
@@ -49,6 +50,7 @@ export const PROGRESSER: Lesson[] = [
       ),
     ],
   },
+  JOUER_AUX_DOIGTS,
   {
     id: 'progresser-barres',
     universeId: 'progresser',
@@ -97,4 +99,5 @@ export const PROGRESSER: Lesson[] = [
       ),
     ],
   },
+  MAJEUR_MINEUR,
 ]

@@ -33,7 +33,7 @@ export function StrumPlayer({ id, pattern, chord = 'Em', label = 'Rythmique', sh
 }
 
 /** Une grille d'accords : un accord par mesure, surlignés à tour de rôle, avec le métronome. `compact` : sans tempo, et une grille longue ne montre chaque schéma qu'une fois. */
-export function GridPlayer({ id, chords, pattern, notation, leftHanded, compact = false, follow, chant }: { /** Paroles et première note, pour chanter en jouant. */ chant?: Chant; follow?: string; id: string; chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
+export function GridPlayer({ id, chords, pattern, notation, leftHanded, compact = false, follow, chant, doigts }: { doigts?: boolean; /** Paroles et première note, pour chanter en jouant. */ chant?: Chant; follow?: string; id: string; chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
   const { getBpm } = useBpm()
   const t = useTransport()
   const playing = t.playing === id
@@ -65,7 +65,7 @@ export function GridPlayer({ id, chords, pattern, notation, leftHanded, compact 
               </span>
             ) : short ? <span className="text-center font-display text-sm font-semibold leading-tight">{chordName(chordById(c), notation)}</span> : <ChordDiagram id={c} notation={notation} leftHanded={leftHanded} size="small" />}
             {chant && <span lang={chant.lang} className="min-h-4 text-center text-xs font-semibold leading-tight">{chant.paroles[i]}</span>}
-            {pattern.includes('B1') && (
+            {!chant && pattern.includes('B1') && (
               <span className="pb-1 text-sm font-bold">{pattern.includes('B2') ? `Basses : ${basses(chordById(c)).map((b) => b.string).join(' puis ')}` : `Basse : corde ${basses(chordById(c))[0].string}`}</span>
             )}
           </li>
@@ -76,7 +76,7 @@ export function GridPlayer({ id, chords, pattern, notation, leftHanded, compact 
           Le chant part avant la mesure 1 : « <span lang={chant.lang}>{chant.avant}</span> »
         </p>
       )}
-      <StrumPattern pattern={pattern} small={!!chant} label={arpeggio ? 'Cordes de l’arpège' : 'Rythmique de la grille'} active={lit ? t.slot : undefined} />
+      <StrumPattern pattern={pattern} doigts={doigts} small={!!chant} label={arpeggio ? 'Cordes de l’arpège' : 'Rythmique de la grille'} active={lit ? t.slot : undefined} />
       {follow === undefined && <ListenButton
         label={arpeggio ? 'Écouter l’arpège' : 'Écouter la grille'}
         playing={playing}

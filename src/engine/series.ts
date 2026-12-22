@@ -1,6 +1,7 @@
-import { barre, chordById, fretted, openStrings } from '../content/chords'
+import { barre, BASE_CHORDS, chordById, fretted, openStrings } from '../content/chords'
 import type { Chord, ChordId } from '../content/chords'
 import { LESSONS } from '../content/lessons'
+import { pairQuestion, suiteQuestion } from '../content/lessons/approfondir'
 import { FINGERS } from '../content/notes'
 import type { Exercise, Strum } from '../content/types'
 import type { SaveData } from '../storage/schema'
@@ -11,7 +12,7 @@ import { shuffled } from './shuffle'
 /** Les séries d'entraînement libre : chaque question porte seulement sur ce que l'élève est censé connaître (voir practiceScope). */
 
 export interface Family {
-  id: 'visuelle' | 'placement' | 'accords' | 'rythmes' | 'changements'
+  id: 'visuelle' | 'placement' | 'accords' | 'rythmes' | 'oreille' | 'changements'
   title: string
   text: string
   color: string
@@ -26,6 +27,7 @@ export const FAMILIES: Family[] = [
   { id: 'placement', title: 'Placement des doigts', text: 'Trouver sur le manche la bonne case pour un accord, un barré ou un accordage.', color: 'var(--color-u2)', opensWith: 'decouvrir-accordage', size: 8 },
   { id: 'accords', title: 'Mémorisation des accords', text: 'Placer un accord de mémoire, trouver le doigt qui fait grésiller une corde, préparer un changement.', color: 'var(--color-u3)', opensWith: 'accords-premiers', size: 8 },
   { id: 'rythmes', title: 'Rythmes à l’oreille', text: 'Retrouver à l’oreille les coups d’un motif, du plus simple au plus syncopé.', color: 'var(--color-u4)', opensWith: 'rythme-motifs', size: 5 },
+  { id: 'oreille', title: 'Majeur ou mineur, à l’oreille', text: 'Entendre si un accord est majeur ou mineur, seul puis dans une suite.', color: 'var(--color-u6)', opensWith: 'progresser-majeur-mineur', size: 8 },
   { id: 'changements', title: 'Changements d’accords', text: 'Passer d’un accord à l’autre sur ta guitare, à un tempo qui monte.', color: 'var(--color-u5)', opensWith: 'enchainer-changer', size: 0 },
 ]
 
@@ -207,6 +209,29 @@ const rhythmQuestion = (pattern: Strum[], chord: ChordId): Exercise => {
   }
 }
 
+/** Des suites courantes avec un seul accord mineur, qui occupe chaque place aussi souvent que les autres. */
+const SUITES: ChordId[][] = [
+  ['Em', 'G', 'D', 'A'],
+  ['Am', 'C', 'G', 'D'],
+  ['G', 'Em', 'C', 'D'],
+  ['C', 'Am', 'G', 'C'],
+  ['G', 'D', 'Em', 'C'],
+  ['D', 'G', 'Em', 'A'],
+  ['G', 'C', 'D', 'Em'],
+  ['C', 'G', 'D', 'Am'],
+]
+
+/**
+ * Les questions d'écoute, de la plus facile à la plus difficile : même basse, basses différentes, suite de quatre accords.
+ * Toujours sur les accords de base, même décochés : on les écoute, on ne les joue pas, et sans mineur la réponse serait toujours la même.
+ */
+function earLevels(): Exercise[][] {
+  const pairs = BASE_CHORDS.flatMap((a) => BASE_CHORDS.filter((b) => b !== a).map((b): [ChordId, ChordId] => [a, b]))
+  const sameRoot = ([a, b]: [ChordId, ChordId]) => chordById(a).root === chordById(b).root
+  const ask = (p: [ChordId, ChordId]) => pairQuestion(...p)
+  return [pairs.filter(sameRoot).map(ask), pairs.filter((p) => !sameRoot(p)).map(ask), SUITES.map(suiteQuestion)]
+}
+
 /** Toutes les questions possibles d'une famille pour cet élève. */
 export function seriesPool(id: Family['id'], completed: string[], chords = knownChords(completed)): Exercise[] {
   switch (id) {
@@ -223,12 +248,20 @@ export function seriesPool(id: Family['id'], completed: string[], chords = known
     case 'rythmes':
       // Chaque motif sonne sur un accord connu tiré au hasard : un même accord à chaque question lasse vite l'oreille.
       return MOTIFS.map((m) => rhythmQuestion(m, shuffled(chords.length ? chords : ['Em' as ChordId])[0]))
+    case 'oreille':
+      return earLevels().flat()
     case 'changements':
       return []
   }
 }
 
 export function buildSeries(f: Family, completed: string[], chords?: ChordId[]): Exercise[] {
+  if (f.id === 'oreille') {
+    const [near, far, suites] = earLevels().map((l) => shuffled(l))
+    // Une question par réponse possible : tirées au hasard, les paires de majeurs reviendraient trop souvent.
+    const each = [0, 1, 2, 3].map((n) => far.find((e) => e.type === 'choice' && e.answer === n)!)
+    return [...near.slice(0, 2), ...shuffled(each), ...suites.slice(0, 2)]
+  }
   const pool = shuffled(seriesPool(f.id, completed, chords))
   if (f.id !== 'rythmes') return pool.slice(0, f.size)
   // Du plus simple au plus difficile : chaque temps sans coup oblige à garder la pulsation soi-même.
