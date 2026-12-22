@@ -93,8 +93,8 @@ it('accompagne un exercice : décompte toujours audible, arpège corde par corde
   }
   let backing = true
   const base = { id: 'p', bpm: () => 120, metronome: () => false, accompany: () => backing, countIn: true }
+  // Le décompte n'attend pas la fin du chargement.
   transport.start({ ...base, chords: ['Em'], pattern: ['6', '-', '3', '-', '2', '-', '1', '-'] })
-  finish()
   run(0, 3.9)
   expect(click).toHaveBeenCalledTimes(4)
   expect(pluck.mock.calls.map((c) => c.slice(0, 2))).toEqual([[6, 0], [3, 0], [2, 0], [1, 0]])

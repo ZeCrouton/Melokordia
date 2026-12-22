@@ -119,6 +119,8 @@ export class AudioEngine {
     const note = nearest(this.cordes, midi)
     const buf = this.sounds.get(this.cordes)?.get(note)
     if (!ctx || !bus || !buf) return
+    // Sons arrivés trop tard : une note dont l'heure est passée se tait, au lieu de sonner avec toutes les autres.
+    if (when && when < ctx.currentTime - 0.1) return
     const at = Math.max(when, ctx.currentTime)
     this.damp(string, at)
     const src = ctx.createBufferSource()

@@ -98,7 +98,8 @@ class Transport {
       // Arrêté ou remplacé pendant le chargement des sons : on ne démarre pas.
       if (this.scheduler === scheduler) scheduler.start()
     }
-    if ((cfg.pattern || cfg.melody) && audible()) audio.whenReady(begin)
+    // Avec un décompte, on part tout de suite : cette mesure laisse aux sons le temps d'arriver.
+    if ((cfg.pattern || cfg.melody) && !cfg.countIn) audio.whenReady(begin)
     else begin()
   }
 

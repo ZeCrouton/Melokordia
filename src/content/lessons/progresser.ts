@@ -61,10 +61,11 @@ export const PROGRESSER: Lesson[] = [
         'Ce doigt joue le rôle de la grosse barre du haut : il permet de jouer la même forme d’accord ailleurs sur le manche.',
       ], BARRE_5),
       info(
-        'Un premier barré, en case 1',
+        'Le but : {c:F} barré, en case 1',
         [
           'Index sur les 6 cordes, case 1. Majeur : corde 3, case 2. Annulaire : corde 5, case 3. Petit doigt : corde 4, case 3.',
           'C’est la forme de {c:E}, décalée d’une case vers la caisse : chaque note monte d’un demi-ton, et l’accord obtenu est {c:F}.',
+          'C’est l’accord barré le plus demandé, et l’un des plus durs. Tu t’entraîneras d’abord en case 5, où les cordes résistent moins.',
         ],
         { kind: 'chord', chord: 'F' },
       ),

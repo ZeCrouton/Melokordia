@@ -65,7 +65,7 @@ export function Picture({ it, notation, leftHanded, compact, follow }: { follow?
     case 'chords':
       return (
         <div className="flex flex-col gap-3">
-          <div className="grid grid-cols-2 gap-4">
+          <div className={`grid grid-cols-2 gap-4 ${it.chords.length > 4 ? 'tight:grid-cols-3 tight:gap-2 tight:[&_.text-lg]:text-sm tight:[&_button]:hidden' : ''}`}>
             {it.chords.map((c) => (
               <ChordWithSound key={c} id={c} notation={notation} leftHanded={leftHanded} size="small" />
             ))}
