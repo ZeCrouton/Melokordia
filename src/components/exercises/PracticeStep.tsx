@@ -123,7 +123,7 @@ export function PracticeStep({
     if (left === 0) transport.stop()
   }, [left])
   // Les yeux sont sur la guitare et rien d'autre ne sonne : deux clics annoncent le départ et la fin.
-  const bell = !!count && (left === 0 || ready)
+  const bell = !!count && (left === 0 || running)
   const over = left === 0
   useEffect(() => {
     if (!bell) return

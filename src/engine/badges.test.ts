@@ -49,6 +49,9 @@ describe('badges', () => {
     let d = defaultData()
     for (const id of lessonIdsOf('enchainer')) d = play(d, id).data
     for (const b of ['changement', 'grille', 'morceau']) expect(d.profile.badges).not.toContain(b)
+    const tooShort = applyDrillResult(d, d.sessions, { id: 'grille-Em-Am-Em-Am', chords: ['Em', 'Am'] }, { ok: true, seconds: 5, minutes: 1 }, '2026-12-01')
+    expect(tooShort).toMatchObject({ badges: [], xpGained: 0 })
+    expect(applyDrillResult(tooShort.data, d.sessions, { id: 'grille-Em-Am-Em-Am', chords: ['Em', 'Am'] }, { ok: true, seconds: 90, minutes: 2 }, '2026-12-01').xpGained).toBe(3)
     d = strum(d, 'grille-Em-Am-Em-Am', '2026-12-01', ['Em', 'Am']).data
     expect(d.profile.badges).toContain('grille')
     d = strum(d, 'clair-de-la-lune', '2026-12-01', ['G', 'D']).data

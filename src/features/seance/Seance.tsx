@@ -8,7 +8,7 @@ import { withNotes } from '../../content/notes'
 import { UNIVERSES } from '../../content/universes'
 import type { Badge } from '../../engine/badges'
 import { nextLesson } from '../../engine/curriculum'
-import { applyDrillResult } from '../../engine/progress'
+import { applyDrillResult, MIN_PLAYED } from '../../engine/progress'
 import { scoresOf } from '../../engine/scores'
 import { dayKey, duration } from '../../engine/stats'
 import { backIn, buildSession, minutesOf } from '../../engine/travail'
@@ -118,6 +118,7 @@ function SeancePlayer({ plan, title, module }: { plan: PlannedDrill[]; title: st
 
   const { part, drill } = plan[idx]
   const answer = (ok: boolean, seconds: number, score?: number) => {
+    if (seconds < MIN_PLAYED) return setIdx(idx + 1)
     const total = played + seconds
     const out = applyDrillResult(data, before, drill, { ok, seconds, minutes: Math.max(1, Math.round(total / 60)), score }, today)
     replaceAll(out.data)

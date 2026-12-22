@@ -89,11 +89,11 @@ export const LESSON_DRILLS: LessonDrill[] = [
     lessonId: 'decouvrir-accordage',
     title: 'Accorder de plus en plus vite',
     body: [
-      'Ouvre un accordeur : celui de Melokordia est sur l’accueil. Avant de regarder l’écran, écoute la corde et devine si elle est trop grave ou trop aiguë, puis vérifie.',
+      'Allume le micro, puis lance le minuteur. Avant de regarder l’écran, écoute la corde et devine si elle est trop grave ou trop aiguë, puis vérifie.',
       'Accorde les six cordes, puis contrôle la corde 6 une seconde fois : la tension des autres a pu la faire bouger.',
     ],
     goal: 'Les six cordes sont justes avant la fin du minuteur.',
-    illustration: { kind: 'strings' },
+    illustration: { kind: 'accordeur' },
     seconds: 120,
     click: false,
     chords: [],

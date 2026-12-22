@@ -8,7 +8,7 @@ import { chordById, chordName } from '../../content/chords'
 import { withNotes } from '../../content/notes'
 import { UNIVERSES } from '../../content/universes'
 import type { Badge } from '../../engine/badges'
-import { applyDrillResult } from '../../engine/progress'
+import { applyDrillResult, MIN_PLAYED } from '../../engine/progress'
 import { lastAndBest, scoresOf } from '../../engine/scores'
 import { dayKey, duration } from '../../engine/stats'
 import { backIn, reasonOf, themeDrills } from '../../engine/travail'
@@ -90,7 +90,7 @@ export function Pratique() {
 function DrillPlayer({ univers, exercice }: { univers?: string; exercice?: string }) {
   const { data, replaceAll } = useAppState()
   const { notation, leftHanded } = data.settings
-  const [result, setResult] = useState<{ back: string; badges: Badge[]; xp: number; level: number | null } | null>(null)
+  const [result, setResult] = useState<{ back: string | null; badges: Badge[]; xp: number; level: number | null } | null>(null)
   const heading = useRef<HTMLElement | null>(null)
   useEffect(() => heading.current?.focus(), [result])
   const setHeading = (el: HTMLElement | null) => {
@@ -103,7 +103,7 @@ function DrillPlayer({ univers, exercice }: { univers?: string; exercice?: strin
   const judge = (ok: boolean, seconds: number, score?: number) => {
     const out = applyDrillResult(data, data.sessions, drill, { ok, seconds, minutes: Math.max(1, Math.round(seconds / 60)), score }, dayKey())
     replaceAll(out.data)
-    setResult({ back: backIn(out.data.profile.travail[drill.id].level), badges: out.badges, xp: out.xpGained, level: out.levelUp })
+    setResult({ back: seconds < MIN_PLAYED ? null : backIn(out.data.profile.travail[drill.id].level), badges: out.badges, xp: out.xpGained, level: out.levelUp })
   }
   const list = `/exercices/${u.id}`
   return (
@@ -114,7 +114,7 @@ function DrillPlayer({ univers, exercice }: { univers?: string; exercice?: strin
           <h1 ref={setHeading} tabIndex={-1} className="text-4xl outline-none">
             Exercice terminé
           </h1>
-          <p className="text-xl font-semibold">Ta séance de travail pourra te le reproposer {result.back}. Le temps joué compte dans ton objectif du jour.</p>
+          <p className="text-xl font-semibold">{result.back ? `Ta séance de travail pourra te le reproposer ${result.back}. Le temps joué compte dans ton objectif du jour.` : `Joué moins de ${MIN_PLAYED} secondes : cet essai n’est pas compté. C’est la répétition qui installe le geste.`}</p>
           <Gains xp={result.xp} level={result.level} />
           <NewBadges badges={result.badges} />
           <div className="flex w-full flex-col gap-4">

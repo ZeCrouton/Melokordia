@@ -57,12 +57,12 @@ export function Accordeur({ notation, leftHanded }: { notation: Notation; leftHa
       return
     }
     h.empty = 0
-    // La corde est faite et l'élève joue déjà la suivante : on l'accompagne, ses mains sont prises.
-    const next = nextString(string)
-    if (done.includes(string) && next && Math.abs(gapOf(freq, next)) < 200) return choose(next)
     h.gaps = [...h.gaps, gapOf(freq, string)].slice(-KEEP)
     if (h.gaps.length < 4) return
     const now = median(h.gaps)
+    // La corde est faite et l'élève en joue une autre : c'est la suivante, même très détendue. La juger comme la corde déjà faite donnerait le sens inverse.
+    const next = nextString(string)
+    if (done.includes(string) && next && Math.abs(now) > 60) return choose(next)
     setGap(now)
     h.held = verdictOf(now) === 'juste' ? h.held + 1 : 0
     if (h.held === HOLD) setDone((d) => (d.includes(string) ? d : [...d, string]))

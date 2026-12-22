@@ -162,7 +162,7 @@ export const DECOUVRIR: Lesson[] = [
         { kind: 'fretboard', frets: 9, marks: [] },
       ),
       fret(
-        'Tu cherches un air à l’oreille. Corde 1, case 3, la note est juste un demi-ton trop aiguë. Où déplaces-tu le doigt, sur la même corde ?',
+        'Tu cherches un air à l’oreille. Corde 1, case 3, la note est trop aiguë d’un demi-ton. Où déplaces-tu le doigt, sur la même corde ?',
         5,
         [{ string: 1, fret: 2 }],
         'Une case vaut un demi-ton, et la note descend quand on se rapproche de la tête : c’est la case 2. Retrouver un air à l’oreille se fait ainsi, en essayant la case d’avant ou celle d’après.',

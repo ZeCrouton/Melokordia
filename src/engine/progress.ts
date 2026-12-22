@@ -47,8 +47,8 @@ export const applyPracticeResult = (data: SaveData, minutes: number, today: stri
     today,
   )
 
-/** En dessous, l'exercice n'a pas vraiment été joué. */
-const MIN_PLAYED = 30
+/** Secondes jouées en dessous desquelles un exercice ne compte pas. */
+export const MIN_PLAYED = 30
 /** XP d'un exercice joué : un point par demi-minute. Le même que l'exercice soit acquis ou à retravailler, pour que l'élève puisse se juger honnêtement. */
 export const drillXp = (seconds: number) => Math.floor(seconds / MIN_PLAYED)
 
@@ -70,17 +70,18 @@ export function applyDrillResult(
   { ok, seconds, minutes, score }: { ok: boolean; /** Joués pour cet exercice. */ seconds: number; /** Total de la séance. */ minutes: number; /** Changements comptés. */ score?: number },
   today: string,
 ): DrillOutcome {
+  // À peine lancé : rien n'est retenu, et l'exercice reste à jouer pour de bon le même jour.
+  if (seconds < MIN_PLAYED) return { data, badges: [], xpGained: 0, levelUp: null }
   const { profile } = data
   const previous = profile.travail[drill.id]
   const xpGained = previous?.last === today ? 0 : drillXp(seconds)
-  const played = seconds >= MIN_PLAYED
   const xpSoFar = data.sessions[before.length]?.xp ?? 0
   const next: SaveData = {
     ...data,
     profile: {
       ...profile,
       xp: profile.xp + xpGained,
-      playedDays: ok && played ? withDays(profile.playedDays, drill.chords, today) : profile.playedDays,
+      playedDays: ok ? withDays(profile.playedDays, drill.chords, today) : profile.playedDays,
       scores: drill.count && score !== undefined ? withScore(profile.scores, drill.count, score, today) : profile.scores,
       travail: { ...profile.travail, [drill.id]: nextState(previous, ok, today) },
     },
