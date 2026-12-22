@@ -15,7 +15,7 @@ export interface TransportConfig {
   metronome: boolean | (() => boolean)
   /** Accords ou mélodie audibles ? Sans eux, l'affichage suit quand même la mesure. Oui par défaut. */
   accompany?: () => boolean
-  /** Rythmique de 8 pas par mesure ; sans elle, seul le métronome sonne. */
+  /** Rythmique d'une mesure : huit pas à quatre temps, six à trois temps. Sans elle, quatre temps, et seul le métronome sonne. */
   pattern?: Stroke[]
   /** Mélodie jouée note par note, à la place des accords. */
   melody?: Melody
@@ -33,7 +33,7 @@ export interface TransportConfig {
 
 export interface TransportState {
   playing: string | null
-  /** Case de la mesure en cours (0 à 7) et rang de l'accord joué, ou de la mesure pour une mélodie (-1 pendant la mesure d'attente). */
+  /** Case de la mesure en cours (à partir de 0) et rang de l'accord joué, ou de la mesure pour une mélodie (-1 pendant la mesure d'attente). */
   slot: number
   chord: number
   /** Étape en cours, quand la lecture est découpée en étapes. */
@@ -67,6 +67,7 @@ class Transport {
     this.stop()
     if (!audio.ensure()) return
     const { stages } = cfg
+    const perBar = (stages?.[0].pattern ?? cfg.pattern)?.length ?? STEPS_PER_BAR
     const chords: (ChordId | null)[] = stages ? barsOf(stages) : cfg.chords?.length ? cfg.chords : ['Em']
     /** Pour chaque mesure du tour, le rang de son étape. */
     const stageOfBar = stages?.flatMap((st, i) => Array<number>(st.bars).fill(i))
@@ -74,18 +75,18 @@ class Transport {
     this.set({ playing: cfg.id, slot: -1, chord: cfg.countIn ? -1 : offset, stage: stageOfBar?.[offset] ?? 0 })
     const clicks = () => (typeof cfg.metronome === 'function' ? cfg.metronome() : cfg.metronome)
     const audible = cfg.accompany ?? (() => true)
-    const melodyBars = Math.ceil((cfg.melody?.length ?? 0) / STEPS_PER_BAR)
+    const melodyBars = Math.ceil((cfg.melody?.length ?? 0) / perBar)
     const scheduler = new Scheduler({
       now: () => audio.now(),
       bpm: cfg.bpm,
       onStep: (step, time) => {
-        const bar = Math.floor(step / STEPS_PER_BAR) - (cfg.countIn ? 1 : 0)
+        const bar = Math.floor(step / perBar) - (cfg.countIn ? 1 : 0)
         if (cfg.bars !== undefined && bar >= cfg.bars) {
           this.visual.push(window.setTimeout(() => this.end(), Math.max(0, (time - audio.now()) * 1000)))
           scheduler.stop()
           return
         }
-        const slot = step % STEPS_PER_BAR
+        const slot = step % perBar
         const chordIdx = bar < 0 ? -1 : (bar + offset) % (cfg.melody ? melodyBars : chords.length)
         const stage = stageOfBar?.[Math.max(chordIdx, bar < 0 ? offset : 0)] ?? 0
         const pattern = stages ? stages[stage].pattern : cfg.pattern
@@ -102,7 +103,7 @@ class Transport {
           const fret = chordById(chord).frets[6 - Number(stroke)]
           if (fret >= 0) audio.pluck(Number(stroke) as StringNo, fret, time)
         }
-        const note = bar < 0 || !audible() ? null : cfg.melody?.[chordIdx * STEPS_PER_BAR + slot]
+        const note = bar < 0 || !audible() ? null : cfg.melody?.[chordIdx * perBar + slot]
         if (note) audio.note(note.string, note.fret, time)
         // Le décompte s'entend toujours : c'est lui qui donne le départ.
         if ((bar < 0 || clicks()) && slot % 2 === 0) audio.click(slot === 0, time)

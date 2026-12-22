@@ -58,15 +58,15 @@ describe('contenu des leçons', () => {
   it('a des étapes pratiques et des schémas valides', () => {
     for (const l of LESSONS)
       for (const s of l.steps) {
-        const ill = s.kind === 'exercise' ? (s.exercise.type === 'choice' ? s.exercise.illustration : undefined) : s.illustration
+        const ill = s.kind === 'exercise' ? (s.exercise.type === 'choice' || s.exercise.type === 'fret' ? s.exercise.illustration : undefined) : s.illustration
         if (s.kind === 'practice') {
           expect(s.body.length, l.id).toBeGreaterThan(0)
           if (s.seconds !== undefined) expect(s.seconds).toBeGreaterThan(0)
         }
         if (ill?.kind === 'chords') for (const c of ill.chords) expect(CHORDS.some((x) => x.id === c), `${l.id} : ${c}`).toBe(true)
-        if (ill?.kind === 'strum') expect(ill.pattern).toHaveLength(8)
+        if (ill?.kind === 'strum') expect([6, 8]).toContain(ill.pattern.length)
         if (ill?.kind === 'grille') {
-          expect(ill.pattern).toHaveLength(8)
+          expect([6, 8]).toContain(ill.pattern.length)
           for (const c of ill.chords) expect(CHORDS.some((x) => x.id === c), `${l.id} : ${c}`).toBe(true)
         }
       }

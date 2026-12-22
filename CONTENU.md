@@ -44,12 +44,17 @@ Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engi
 - Les notes sont écrites avec `{s1}`…`{s6}`, `{c:Em}` et `{n:5}` (0 = Do, 5 = Fa) pour respecter la notation choisie (Do/C).
 - Toute affirmation musicale ou technique est vérifiée avant publication.
 
+## Morceaux
+- Domaine public seulement, air et paroles : l'auteur de chaque texte est vérifié, et une adaptation française récente ne l'est presque jamais. Dans le doute, on ne donne que l'air.
+- Chaque grille chantée a ses paroles mesure par mesure et la première note du chant (testé). Les notes d'un air sont comparées à une source avant d'être écrites, puis figées dans un test.
+- Sources : « Au clair de la lune », « À la claire fontaine » et l'Hymne à la joie, partitions de Wikipédia ; « Drunken Sailor » et « Amazing Grace », transcriptions de thesession.org. L'air du milieu d'« Au clair de la lune » vient de la partition ; ses accords ({c:D}, {c:Am}, {c:D}, {c:D}) sont choisis d'après les notes chantées.
+
 ## Règles du cahier des charges (à respecter aussi)
 - Tout ce qui est visuel (position, geste, pièce, schéma) est montré par une illustration, ou répondu en touchant le dessin.
 - On n'évalue jamais ce qui n'a pas été enseigné à l'écran.
 - Pas de question dont la réponse se lit sur l'image ou se recopie de la leçon.
 - Un minuteur seulement pour jouer en boucle (rythmes, changements d'accord, grille).
-- Les schémas montrent toujours le manche debout, tête en haut, corde 6 à gauche, corde 1 à droite.
+- Les schémas montrent toujours le manche debout, tête en haut, corde 6 à gauche, corde 1 à droite. Seule exception : la tablature, écrite comme partout (corde 1 en haut), jamais reflétée pour un gaucher.
 - Français simple : tout terme technique (demi-ton, tonalité, BPM, contretemps…) est expliqué la première fois qu'il apparaît.
 
 ## Progression

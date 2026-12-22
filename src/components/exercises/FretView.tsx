@@ -7,6 +7,7 @@ import type { Notation } from '../../storage/schema'
 import { audio } from '../../audio/engine'
 import { Fretboard } from '../Fretboard'
 import type { Mark } from '../Fretboard'
+import { Picture } from '../Picture'
 import { Feedback } from './Feedback'
 import { praise, tryAgain } from './feedback-texts'
 
@@ -48,6 +49,11 @@ export function FretView({
   return (
     <div>
       <h2 className="text-3xl">{t(ex.prompt)}</h2>
+      {ex.illustration && (
+        <div className="mt-4">
+          <Picture it={ex.illustration} notation={notation} leftHanded={leftHanded} />
+        </div>
+      )}
       <div className="mt-5">
         <Fretboard
           frets={ex.frets}

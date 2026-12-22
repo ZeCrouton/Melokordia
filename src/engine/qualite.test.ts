@@ -2,10 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { barre, basses, CHORDS } from '../content/chords'
 import { LESSONS } from '../content/lessons'
 import { AU_CLAIR } from '../content/lessons/mains'
+import { CLAIRE_FONTAINE, HYMNE_JOIE, HYMNE_JOIE_FIN, MARIN_AIR } from '../content/lessons/chansons'
+import { isSong, LESSON_DRILLS } from '../content/travail'
+import type { Illustration } from '../content/types'
 import { withNotes } from '../content/notes'
 import { PENTATONIQUE } from '../content/lessons/perfectionnement'
 import { seriesPool } from './series'
-import { pitchAt, samePos, STRINGS } from './fretboard'
+import { pitchAt, pitchName, samePos, STRINGS } from './fretboard'
 import { PRAISE, TRY_AGAIN } from '../components/exercises/feedback-texts'
 
 /** Garde-fous de qualité : voir CONTENU.md. Ils protègent le ton et l'exactitude du contenu. */
@@ -116,6 +119,24 @@ describe('exactitude des mélodies', () => {
   it('joue « Au clair de la lune » : Sol Sol Sol La Si La, Sol Si La La Sol', () => {
     const notes = AU_CLAIR.kind === 'melodie' ? AU_CLAIR.melody.flatMap((n) => (n ? [pitchAt(n.string, n.fret)] : [])) : []
     expect(notes).toEqual([7, 7, 7, 9, 11, 9, 7, 11, 9, 9, 7])
+  })
+  it('joue les airs du domaine public avec les bonnes notes', () => {
+    const notes = (it: Illustration) => (it.kind === 'melodie' ? it.melody.map((p) => (p ? pitchName(pitchAt(p.string, p.fret), 'fr') : '-')).join(' ') : '')
+    expect(notes(HYMNE_JOIE)).toBe('Si - Si - Do - Ré - Ré - Do - Si - La - Sol - Sol - La - Si - Si - - La La - - -')
+    expect(notes(HYMNE_JOIE_FIN)).toBe('Si - Si - Do - Ré - Ré - Do - Si - La - Sol - Sol - La - Si - La - - Sol Sol - - -')
+    expect(notes(CLAIRE_FONTAINE)).toBe('Sol - Sol Si Si La Si La Sol - Sol Si Si La Si - Si - Si La Sol Si Ré Si Ré - Ré Si Sol Si La -')
+    expect(notes(MARIN_AIR)).toBe('Si - Si Si Si - Si Si Si - Mi - Sol - Si - La - La La La - La La La - Ré - Fa♯ - La -')
+  })
+  it('donne une case de paroles par mesure, et une première note qui va avec le premier accord', () => {
+    const songs = LESSON_DRILLS.filter(isSong)
+    expect(songs.length).toBeGreaterThanOrEqual(4)
+    for (const d of songs) {
+      if (d.illustration?.kind !== 'grille') continue
+      const { chords, chant } = d.illustration
+      expect(chant!.paroles, d.id).toHaveLength(chords.length)
+      const c = CHORDS.find((x) => x.id === chords[0])!
+      expect([c.root, (c.root + (c.minor ? 3 : 4)) % 12, (c.root + 7) % 12], d.id).toContain(pitchAt(chant!.note.string, chant!.note.fret))
+    }
   })
   it('termine les phrases sur la note annoncée : La pour la réponse', () => {
     for (const m of solos.slice(2)) {

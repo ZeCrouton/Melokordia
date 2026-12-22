@@ -2,7 +2,8 @@ import type { StringNo } from '../engine/fretboard'
 import type { ChordId } from './chords'
 import { ALLER_RETOUR, BASSE, CONTRETEMPS, QUESTION, RELANCE, REPONSE, solo, SYNCOPE } from './lessons/perfectionnement'
 import { AU_CLAIR } from './lessons/mains'
-import { BAS_HAUT, POP_FOLK, TEMPS } from './lessons/rythme'
+import { AMAZING_GRACE, AU_CLAIR_ENTIER, AU_CLAIR_GRILLE, HYMNE_JOIE_FIN, MARIN, MARIN_AIR } from './lessons/chansons'
+import { BAS_HAUT, POP_FOLK, TEMPS, TROIS_TEMPS } from './lessons/rythme'
 import type { Illustration, Stroke } from './types'
 
 /** Une étape d'un exercice guidé : sa consigne, et la rythmique exacte qui est montrée et jouée pour elle. */
@@ -44,6 +45,9 @@ export const barsOf = (stages: DrillStage[]): (ChordId | null)[] =>
     const chords = [st.chord ?? null].flat()
     return Array.from({ length: st.bars }, (_, b) => chords[b % chords.length])
   })
+
+/** Un morceau à chanter en jouant. */
+export const isSong = (d: Pick<Drill, 'illustration'>) => d.illustration?.kind === 'grille' && !!d.illustration.chant
 
 export interface LessonDrill extends Drill {
   lessonId: string
@@ -430,7 +434,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     body: ['Joue la grille un premier tour sans chanter, puis chante ou fredonne par-dessus. Reste sur un coup par temps tant que la voix et la main se gênent.'],
     why: ['Si tu te perds, garde la main qui gratte et reprends le chant au début de la ligne suivante.'],
     goal: 'La chanson va jusqu’au bout, voix et guitare ensemble.',
-    illustration: { kind: 'grille', chords: ['G', 'D', 'G', 'G', 'G', 'D', 'G', 'G'], pattern: TEMPS },
+    illustration: AU_CLAIR_GRILLE,
     seconds: 120,
     click: true,
     chords: ['G', 'D'],
@@ -446,6 +450,98 @@ export const LESSON_DRILLS: LessonDrill[] = [
     seconds: 90,
     click: true,
     chords: ['G', 'D'],
+  },
+  {
+    id: 'clair-entier',
+    lessonId: 'enchainer-morceau',
+    title: 'Au clair de la lune, en entier',
+    body: [
+      'La chanson complète, seize mesures. Les deux premières lignes et la dernière, tu les connais. Travaille d’abord seule la troisième, de « Ma chandelle » à « feu » : {c:D}, {c:Am}, {c:D}, {c:D}.',
+      'Enchaîne ensuite le tout, un coup vers le bas par temps, en chantant ou en fredonnant.',
+    ],
+    why: ['La troisième ligne se joue sans aucun {c:G}, l’accord de repos : cette absence crée une attente, et le retour du premier air la résout. C’est ce contraste qui fait vivre une chanson à deux airs.'],
+    goal: 'Les seize mesures sans t’arrêter, avec la voix.',
+    illustration: AU_CLAIR_ENTIER,
+    seconds: 120,
+    click: true,
+    chords: ['G', 'D', 'Am'],
+  },
+  {
+    id: 'marin',
+    lessonId: 'enchainer-morceau',
+    title: 'Drunken Sailor',
+    body: [
+      'Un chant de marins traditionnel, en anglais, avec deux accords. Deux coups par mesure, sur le 1 et le 3. Quand c’est solide, passe au motif pop-folk et monte le tempo : à bord, il rythmait le travail.',
+      'Le refrain se joue sur la même grille : « Way, hay, and up she rises », trois fois, puis « Early in the morning ».',
+    ],
+    why: ['Ici, l’accord de repos est {c:Em}, un accord mineur. Compare avec « Au clair de la lune », qui se repose sur un accord majeur : la couleur est plus sombre, même quand le tempo est vif.'],
+    goal: 'Un couplet et un refrain à la suite, sans ralentir aux changements.',
+    illustration: MARIN,
+    seconds: 120,
+    click: true,
+    chords: ['Em', 'D'],
+  },
+  {
+    id: 'trois-temps-changer',
+    lessonId: 'enchainer-trois-temps',
+    title: 'Changer d’accord à trois temps',
+    body: ['Une mesure par accord, trois coups vers le bas. Compte 1, 2, 3 à voix haute et marque un peu plus le 1.'],
+    stages: [
+      { title: 'Une mesure sur {c:G}', text: 'Trois coups. Après celui du 3, lève les doigts vers {c:C}.', pattern: TROIS_TEMPS, chord: 'G', bars: 1 },
+      { title: 'Une mesure sur {c:C}', text: 'Trois coups. Après celui du 3, lève les doigts vers {c:G}.', pattern: TROIS_TEMPS, chord: 'C', bars: 1 },
+      { title: 'Une mesure sur {c:G}', text: 'Trois coups. Après celui du 3, lève les doigts vers {c:D}.', pattern: TROIS_TEMPS, chord: 'G', bars: 1 },
+      { title: 'Une mesure sur {c:D}', text: 'Trois coups. Après celui du 3, lève les doigts vers {c:G}.', pattern: TROIS_TEMPS, chord: 'D', bars: 1 },
+    ],
+    why: ['L’habitude des quatre temps pousse à attendre un battement de trop. Compter à voix haute la corrige plus vite que de surveiller sa main.'],
+    goal: 'Quatre tours sans ajouter de quatrième temps.',
+    seconds: 90,
+    click: true,
+    chords: ['G', 'C', 'D'],
+  },
+  {
+    id: 'amazing-grace',
+    lessonId: 'enchainer-trois-temps',
+    title: 'Amazing Grace, en chantant',
+    body: [
+      'Écoute la note de départ, puis lance le minuteur. Pendant le décompte, chante « A- » sur le 3 : le premier accord tombe sur « ma ».',
+      'Joue un coup par temps. Quand la voix et la main ne se gênent plus, ajoute un coup vers le haut après le 2 et après le 3.',
+    ],
+    why: ['Aux mesures 7 et 8, la voix tient « me » pendant que la guitare continue. Garder les trois coups réguliers à cet endroit évite de repartir trop tôt.'],
+    goal: 'Les seize mesures jusqu’au bout, voix et guitare ensemble.',
+    illustration: AMAZING_GRACE,
+    seconds: 120,
+    click: true,
+    chords: ['G', 'C', 'D'],
+  },
+  {
+    id: 'joie-fin',
+    lessonId: 'enchainer-tablature',
+    title: 'Hymne à la joie, la seconde phrase',
+    body: [
+      'Les trois premières mesures sont celles de la leçon. Seule la dernière change : lis-la avant de jouer, et repère où elle descend.',
+      'Joue ensuite les deux phrases à la suite, la première de mémoire.',
+    ],
+    why: ['La première phrase s’arrête sur {n:9} et reste en suspens ; la seconde finit sur {n:7}, la note de repos. Repérer ce qui se répète divise par deux ce qu’il faut lire.'],
+    goal: 'Les deux phrases enchaînées, sans t’arrêter pour chercher une case.',
+    illustration: HYMNE_JOIE_FIN,
+    seconds: 90,
+    click: true,
+    chords: [],
+  },
+  {
+    id: 'marin-air',
+    lessonId: 'enchainer-tablature',
+    title: 'L’air de Drunken Sailor',
+    body: [
+      'Le début de la mélodie, sur les cordes 2, 3 et 4. Déchiffre une mesure à la fois, sans le métronome, puis remets-le.',
+      'Le majeur prend la case 2 et le petit doigt la case 4. Les notes répétées entre deux temps se jouent en remontant.',
+    ],
+    why: ['Changer de corde en lisant est la vraie difficulté d’une tablature. Nommer la corde avant de jouer, « deux, quatre, trois, deux », prépare la main qui gratte.'],
+    goal: 'Les quatre mesures deux fois de suite, sans toucher une corde voisine.',
+    illustration: MARIN_AIR,
+    seconds: 120,
+    click: true,
+    chords: [],
   },
   {
     id: 'arpege',
@@ -599,6 +695,18 @@ export const LESSON_DRILLS: LessonDrill[] = [
     why: ['Si l’accord n’est pas prêt à temps, joue quand même la basse : c’est elle qui porte le rythme.'],
     goal: 'Trois tours où chaque temps 1 tombe sur la bonne corde.',
     illustration: { kind: 'grille', chords: ['G', 'C', 'G', 'D'], pattern: BASSE },
+    seconds: 120,
+    click: true,
+    chords: ['G', 'C', 'D'],
+  },
+  {
+    id: 'basse-valse',
+    lessonId: 'progresser-basse',
+    title: 'Basse, accord, accord',
+    body: ['L’accompagnement classique de la valse : la basse seule sur le 1, puis deux coups légers sur les cordes fines, sur le 2 et le 3.'],
+    why: ['La basse seule marque le temps fort sans que tu aies à forcer. Une fois le geste en place, essaie-le sur « Amazing Grace ».'],
+    goal: 'Quatre tours où chaque 1 est une basse seule, sur la bonne corde.',
+    illustration: { kind: 'grille', chords: ['G', 'C', 'G', 'D'], pattern: ['B1', '-', 'D', '-', 'D', '-'] },
     seconds: 120,
     click: true,
     chords: ['G', 'C', 'D'],

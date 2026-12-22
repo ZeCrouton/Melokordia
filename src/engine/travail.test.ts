@@ -198,7 +198,9 @@ describe('exercices guidés', () => {
     for (const d of guided) {
       expect(d.stages!.length, d.id).toBeGreaterThanOrEqual(2)
       for (const st of d.stages!) {
-        expect(st.pattern, `${d.id} : ${st.title}`).toHaveLength(8)
+        // Une seule durée de mesure par exercice : le lecteur la prend dans la première étape.
+        expect([6, 8], `${d.id} : ${st.title}`).toContain(st.pattern.length)
+        expect(st.pattern, `${d.id} : ${st.title}`).toHaveLength(d.stages![0].pattern.length)
         expect(st.bars, `${d.id} : ${st.title}`).toBeGreaterThan(0)
         expect(st.text.split(/[.!?]/).filter(Boolean).length, `${d.id} : ${st.title}`).toBeLessThanOrEqual(3)
       }

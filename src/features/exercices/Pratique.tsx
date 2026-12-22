@@ -6,6 +6,8 @@ import { Mascot } from '../../components/Mascot'
 import { Gains, NewBadges } from '../../components/player'
 import { chordById, chordName } from '../../content/chords'
 import { withNotes } from '../../content/notes'
+import { isSong } from '../../content/travail'
+import type { Drill } from '../../content/travail'
 import { UNIVERSES } from '../../content/universes'
 import type { Badge } from '../../engine/badges'
 import { applyDrillResult, MIN_PLAYED } from '../../engine/progress'
@@ -21,9 +23,36 @@ export function Theme() {
   const { notation } = data.settings
   const u = UNIVERSES.find((x) => x.id === univers)
   const all = u ? themeDrills(data, u) : []
-  const drills = all.filter((d) => !d.count)
+  const songs = all.filter(isSong)
+  const drills = all.filter((d) => !d.count && !isSong(d))
   const minutes = all.filter((d) => d.count)
   if (!u || !all.length) return <Navigate to="/exercices" replace />
+  const Title = songs.length ? 'h3' : 'h2'
+  const list = (items: Drill[]) => (
+    <ul className="flex flex-col gap-4">
+      {items.map((d) => {
+        const state = data.profile.travail[d.id]
+        return (
+          <li key={d.id}>
+            <Link to={`/pratique/${u.id}/${d.id}`} className="card-link">
+              <div className="sticker flex items-center gap-4 p-4">
+                <div className="min-w-0 flex-1">
+                  <Title className="text-xl">{withNotes(d.title, notation)}</Title>
+                  {(isSong(d) || d.id.startsWith('grille-')) && d.illustration?.kind === 'grille' && (
+                    <p className="mt-1 font-semibold">{(isSong(d) ? d.chords : d.illustration.chords).map((c) => chordName(chordById(c), notation)).join(', ')}</p>
+                  )}
+                  <p className="mt-1 font-semibold text-mute">
+                    {duration(d.seconds)} · {reasonOf(state, dayKey())}
+                  </p>
+                </div>
+                {state && state.level > 0 ? <CheckIcon /> : <PlayIcon />}
+              </div>
+            </Link>
+          </li>
+        )
+      })}
+    </ul>
+  )
   return (
     <div className="flex flex-col gap-6">
       <Link to="/exercices" className="btn-soft self-start !min-h-11 px-4 text-base">
@@ -33,27 +62,19 @@ export function Theme() {
         <h1 className="text-4xl">{u.title}</h1>
         <p className="mt-2 text-lg font-semibold leading-snug">Prends ta guitare et choisis un exercice. Deux ou trois bien répétés valent mieux que toute la liste en une fois.</p>
       </header>
-      <ul className="flex flex-col gap-4">
-        {drills.map((d) => {
-          const state = data.profile.travail[d.id]
-          return (
-            <li key={d.id}>
-              <Link to={`/pratique/${u.id}/${d.id}`} className="card-link">
-                <div className="sticker flex items-center gap-4 p-4">
-                  <div className="min-w-0 flex-1">
-                    <h2 className="text-xl">{withNotes(d.title, notation)}</h2>
-                    {d.id.startsWith('grille-') && d.illustration?.kind === 'grille' && <p className="mt-1 font-semibold">{d.illustration.chords.map((c) => chordName(chordById(c), notation)).join(', ')}</p>}
-                    <p className="mt-1 font-semibold text-mute">
-                      {duration(d.seconds)} · {reasonOf(state, dayKey())}
-                    </p>
-                  </div>
-                  {state && state.level > 0 ? <CheckIcon /> : <PlayIcon />}
-                </div>
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
+      {songs.length > 0 && (
+        <section aria-labelledby="morceaux-titre" className="flex flex-col gap-4">
+          <div>
+            <h2 id="morceaux-titre" className="text-3xl">
+              Morceaux
+            </h2>
+            <p className="mt-1 font-semibold text-mute">Des chansons entières, avec les paroles sous les accords et la note pour commencer à chanter.</p>
+          </div>
+          {list(songs)}
+          <h2 className="mt-2 text-3xl">Exercices</h2>
+        </section>
+      )}
+      {list(drills)}
       {minutes.length > 0 && (
         <section aria-labelledby="minute-titre" className="flex flex-col gap-4">
           <div>

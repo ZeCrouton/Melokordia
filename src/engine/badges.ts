@@ -1,3 +1,4 @@
+import { isSong, LESSON_DRILLS } from '../content/travail'
 import { UNIVERSES } from '../content/universes'
 import { CHORDS } from '../content/chords'
 import type { ChordId } from '../content/chords'
@@ -23,6 +24,8 @@ export interface Badge {
   test: (d: SaveData, today: string) => boolean
 }
 
+const SONGS = LESSON_DRILLS.filter(isSong).map((d) => d.id)
+
 export const BADGES: Badge[] = [
   { id: 'premiere-lecon', title: 'Premier pas', how: 'Terminer une première leçon.', test: (d) => d.profile.completedLessons.length >= 1 },
   { id: 'premier-accord', title: 'Premier accord', how: 'Faire sonner un accord sur ta guitare et juger l’exercice acquis.', test: (d) => Object.values(d.profile.playedDays).some((days) => days.length >= 1) },
@@ -30,7 +33,7 @@ export const BADGES: Badge[] = [
   { id: 'six-accords', title: 'Six accords maîtrisés', how: 'Maîtriser ces six accords : mi mineur, la mineur, do, sol, ré et mi.', test: (d) => SIX_CHORDS.every((c) => isMastered(d, c)) },
   { id: 'changement', title: 'Changer d’accord', how: `Compter ${GOOD_SCORE} changements nets en une minute.`, test: (d) => Object.values(d.profile.scores).some((s) => bestOf(s) >= GOOD_SCORE) },
   { id: 'grille', title: 'Première grille', how: 'Jouer une grille d’accords en boucle et juger l’exercice acquis.', test: (d) => acquired(d, (id) => id.startsWith('grille-')) },
-  { id: 'morceau', title: 'Premier morceau', how: 'Jouer et chanter « Au clair de la lune », puis juger l’exercice acquis.', test: (d) => acquired(d, (id) => id === 'clair-de-la-lune') },
+  { id: 'morceau', title: 'Premier morceau', how: 'Jouer un morceau en chantant ou en fredonnant, puis juger l’exercice acquis.', test: (d) => acquired(d, (id) => SONGS.includes(id)) },
   ...UNIVERSES.map((u) => ({
     id: `univers-${u.id}`,
     title: `Univers terminé : ${u.title}`,

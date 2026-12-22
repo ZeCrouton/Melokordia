@@ -140,3 +140,20 @@ it('accompagne un exercice : décompte toujours audible, arpège corde par corde
   expect(note).toHaveBeenCalledTimes(2)
   vi.useRealTimers()
 })
+
+it('compte par trois quand la rythmique a trois temps : décompte, temps fort et changement d’accord', () => {
+  const { strum, finish } = slowSounds()
+  const click = vi.spyOn(audio, 'click').mockImplementation(() => {})
+  const clock = vi.spyOn(audio, 'now').mockReturnValue(0)
+  vi.useFakeTimers()
+  transport.start({ id: 'v', bpm: () => 120, metronome: true, countIn: true, pattern: ['D', '-', 'D', '-', 'D', '-'], chords: ['G', 'C'] })
+  finish()
+  // Trois mesures de 1,5 s : une de décompte, une par accord.
+  for (let t = 0; t < 4.4; t += 0.05) {
+    clock.mockReturnValue(t)
+    vi.advanceTimersByTime(25)
+  }
+  expect(click.mock.calls.map((c) => c[0])).toEqual([true, false, false, true, false, false, true, false, false])
+  expect(strum.mock.calls.map((c) => c[0])).toEqual(['G', 'G', 'G', 'C', 'C', 'C'])
+  vi.useRealTimers()
+})

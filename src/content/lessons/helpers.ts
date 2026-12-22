@@ -46,9 +46,9 @@ export const order = (prompt: string, items: string[], explain: string, hint?: s
   exercise: { type: 'order', prompt, items, explain, hint },
 })
 
-export const fret = (prompt: string, frets: number, targets: Pos[], explain: string, hint?: string): Step => ({
+export const fret = (prompt: string, frets: number, targets: Pos[], explain: string, hint?: string, illustration?: Illustration): Step => ({
   kind: 'exercise',
-  exercise: { type: 'fret', prompt, frets, targets, explain, hint },
+  exercise: { type: 'fret', prompt, frets, targets, explain, hint, illustration },
 })
 
 export const chord = (prompt: string, id: ChordId, explain: string, hint?: string): Step => ({

@@ -13,6 +13,16 @@ export type Stroke = Strum | 'B1' | 'B2' | '1' | '2' | '3' | '4' | '5' | '6'
 /** Une note par croche, huit par mesure ; null laisse sonner la note précédente. */
 export type Melody = (Pos | null)[]
 
+/** Ce qu'il faut pour chanter sur une grille. */
+export interface Chant {
+  /** Les paroles de chaque mesure ; vide quand la voix se tait ou tient sa note. */
+  paroles: string[]
+  /** Les syllabes chantées avant le premier temps 1. */
+  avant?: string
+  /** La première note du chant, à écouter avant de commencer. */
+  note: Pos
+}
+
 export type Illustration =
   | { kind: 'parts'; highlight?: GuitarPart[] }
   | { kind: 'strings'; highlight?: 1 | 2 | 3 | 4 | 5 | 6 }
@@ -21,12 +31,14 @@ export type Illustration =
   | { kind: 'fretboard'; first?: number; frets: number; marks: (Pos & { label?: string; finger?: number })[]; names?: boolean }
   /** Plusieurs accords côte à côte. */
   | { kind: 'chords'; chords: ChordId[] }
-  /** Une mesure à 4 temps découpée en 8 : 1 et 2 et 3 et 4 et. */
+  /** Une mesure découpée en demi-temps : 8 cases à quatre temps, 6 à trois temps. */
   | { kind: 'strum'; pattern: Stroke[]; chord?: ChordId }
   /** Une grille : un accord par mesure, avec une rythmique, qu'on peut écouter. */
-  | { kind: 'grille'; chords: ChordId[]; pattern: Stroke[]; /** L'élève joue avec un capodastre : l'application, qui joue sans, ne l'accompagne pas. */ seul?: true }
+  | { kind: 'grille'; chords: ChordId[]; pattern: Stroke[]; /** L'élève joue avec un capodastre : l'application, qui joue sans, ne l'accompagne pas. */ seul?: true; chant?: Chant }
   /** Une mélodie à écouter. `marks` : toutes les notes de la position, avec leur doigt. */
-  | { kind: 'melodie'; melody: Melody; frets: number; marks: (Pos & { finger?: number })[] }
+  | { kind: 'melodie'; melody: Melody; frets: number; marks: (Pos & { finger?: number })[]; /** Écrite en tablature, sans le manche : c'est elle que l'élève apprend à lire. */ tab?: true }
+  /** Une tablature courte, une colonne par moment : plusieurs notes dans une colonne se jouent ensemble. */
+  | { kind: 'tab'; columns: Pos[][] }
   /** Une forme d'accord jouée derrière un capodastre, à comparer avec la même forme sans lui. */
   | { kind: 'capo'; chord: ChordId; fret: number }
   /** L'accordeur, utilisable sur place. */
@@ -84,6 +96,8 @@ export interface FretExercise {
   prompt: string
   frets: number
   targets: Pos[]
+  /** Ce que l'élève doit lire pour savoir où poser le doigt. */
+  illustration?: Illustration
   /** Affiche le nom de la note sur les cases pointées une fois validé. */
   explain: string
   hint?: string

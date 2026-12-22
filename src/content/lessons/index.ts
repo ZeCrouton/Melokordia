@@ -1,6 +1,7 @@
 import type { Lesson } from '../types'
 import { ACCORDS } from './accords'
 import { ACCORDS_SUITE } from './accords-suite'
+import { CHANSONS } from './chansons'
 import { DECOUVRIR } from './decouvrir'
 import { ENCHAINER } from './enchainer'
 import { ACCORDAGE, MAINS } from './mains'
@@ -17,6 +18,7 @@ export const LESSONS: Lesson[] = [
   ...ACCORDS_SUITE,
   ...RYTHME,
   ...ENCHAINER,
+  ...CHANSONS,
   ...PROGRESSER,
   ...PERFECTIONNEMENT,
 ]

@@ -1,4 +1,4 @@
-import type { Illustration, Stroke } from '../content/types'
+import type { Chant, Illustration, Stroke } from '../content/types'
 import type { Notation } from '../storage/schema'
 import { Accordeur } from './Accordeur'
 import { ChordDiagram } from './ChordDiagram'
@@ -17,6 +17,7 @@ import { MelodyPlayer } from './audio/MelodyPlayer'
 import { GridPlayer, StrumPlayer } from './audio/Players'
 import { ListenButton, MutedNotice } from './audio/controls'
 import { StringsDiagram } from './StringsDiagram'
+import { Tablature } from './Tablature'
 
 /** Un accord avec le bouton pour l'écouter. Sans bouton quand le schéma sert de question (le nom est caché). */
 function ChordWithSound({ id, notation, leftHanded, size, hideName }: { id: ChordId; notation: Notation; leftHanded: boolean; size?: 'small' | 'normal'; hideName?: boolean }) {
@@ -32,8 +33,8 @@ function StrumPicture({ pattern, chord, compact, follow }: { pattern: Stroke[]; 
   return <StrumPlayer id={useId()} pattern={pattern} chord={chord} showTempo={!compact} follow={follow} />
 }
 
-function GridPicture({ chords, pattern, notation, leftHanded, compact, follow }: { follow?: string; chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
-  return <GridPlayer id={useId()} chords={chords} pattern={pattern} notation={notation} leftHanded={leftHanded} compact={compact} follow={follow} />
+function GridPicture({ chords, pattern, notation, leftHanded, compact, follow, chant }: { chant?: Chant; follow?: string; chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
+  return <GridPlayer id={useId()} chords={chords} pattern={pattern} notation={notation} leftHanded={leftHanded} compact={compact} follow={follow} chant={chant} />
 }
 
 /** La même forme d'accord, sans puis avec capodastre. */
@@ -79,9 +80,11 @@ export function Picture({ it, notation, leftHanded, compact, follow }: { follow?
     case 'strum':
       return <StrumPicture pattern={it.pattern} chord={it.chord} compact={compact} follow={follow} />
     case 'grille':
-      return <GridPicture chords={it.chords} pattern={it.pattern} notation={notation} leftHanded={leftHanded} compact={compact} follow={follow} />
+      return <GridPicture chords={it.chords} pattern={it.pattern} notation={notation} leftHanded={leftHanded} compact={compact} follow={follow} chant={it.chant} />
+    case 'tab':
+      return <Tablature columns={it.columns} />
     case 'melodie':
-      return <MelodyPlayer melody={it.melody} frets={it.frets} marks={it.marks} notation={notation} leftHanded={leftHanded} compact={compact} follow={follow} />
+      return <MelodyPlayer melody={it.melody} tab={it.tab} frets={it.frets} marks={it.marks} notation={notation} leftHanded={leftHanded} compact={compact} follow={follow} />
     case 'capo':
       return <CapoPicture chord={it.chord} fret={it.fret} notation={notation} leftHanded={leftHanded} />
     case 'accordeur':

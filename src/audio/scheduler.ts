@@ -2,7 +2,7 @@
  * Ordonnanceur à horloge audio : il ne joue rien lui-même, il prévient `onStep` de chaque pas
  * quelques dizaines de millisecondes avant l'heure exacte (`time`, en secondes de l'horloge audio).
  * Comme les sons sont programmés à l'avance, un ralentissement de la page ne décale pas le rythme.
- * Un pas est une croche : deux pas par temps, huit pas par mesure.
+ * Un pas est une croche : deux pas par temps, huit pas par mesure à quatre temps.
  */
 export interface SchedulerOptions {
   /** Heure actuelle de l'horloge audio, en secondes. */
@@ -19,6 +19,7 @@ export interface SchedulerOptions {
 }
 
 export const STEPS_PER_BEAT = 2
+/** Une mesure à quatre temps, quand aucune rythmique ne dit autre chose. */
 export const STEPS_PER_BAR = 8
 
 export class Scheduler {

@@ -1,4 +1,5 @@
 import type { Lesson } from '../types'
+import { AU_CLAIR_GRILLE } from './chansons'
 import { choice, chord, info, practice } from './helpers'
 import { UN_COUP } from './rythme'
 
@@ -134,10 +135,10 @@ export const ENCHAINER: Lesson[] = [
         'La chanson et sa grille',
         [
           '« Au clair de la lune » est une chanson traditionnelle française, libre de droits. Ses quatre premières lignes se jouent avec deux accords, {c:G} et {c:D}, à raison d’un accord par mesure.',
-          'Mesures 1 et 2 : « Au clair de la lune », {c:G} puis {c:D}. Mesures 3 et 4 : « Mon ami Pierrot », {c:G} puis {c:G}. Mesures 5 et 6 : « Prête-moi ta plume », {c:G} puis {c:D}. Mesures 7 et 8 : « Pour écrire un mot », {c:G} puis {c:G}.',
+          'Les paroles sont écrites sous chaque accord : la syllabe placée au début d’une case se chante sur le temps 1.',
           '{c:G} et {c:D} vont bien ensemble parce qu’ils sont construits avec les mêmes notes (on dit qu’ils sont dans la même tonalité).',
         ],
-        { kind: 'grille', chords: ['G', 'D', 'G', 'G', 'G', 'D', 'G', 'G'], pattern: TEMPS },
+        AU_CLAIR_GRILLE,
       ),
       info('Comment t’y prendre', [
         'Joue d’abord la grille très lentement, avec un coup vers le bas par temps. Le coup du temps 4 sonne encore sur l’ancien accord : tes doigts changent juste après.',
@@ -161,7 +162,7 @@ export const ENCHAINER: Lesson[] = [
           'Joue les 8 mesures : {c:G}, {c:D}, {c:G}, {c:G}, {c:G}, {c:D}, {c:G}, {c:G}. Un coup vers le bas par temps, en chantant les paroles si tu veux.',
           'Si tu te trompes, ne t’arrête pas : reprends au temps 1 de la mesure suivante.',
         ],
-        { kind: 'grille', chords: ['G', 'D', 'G', 'G', 'G', 'D', 'G', 'G'], pattern: TEMPS },
+        AU_CLAIR_GRILLE,
         120,
       ),
       practice(
@@ -170,7 +171,7 @@ export const ENCHAINER: Lesson[] = [
           'Rejoue la grille avec le motif pop-folk. Garde la main qui balance, même quand ta tête réfléchit au changement. Si tu perds le fil au moment de changer, reviens au coup vers le bas sur chaque temps.',
           'Si tu y arrives, tu viens de jouer ton premier morceau.',
         ],
-        { kind: 'grille', chords: ['G', 'D', 'G', 'G', 'G', 'D', 'G', 'G'], pattern: POP_FOLK },
+        { ...AU_CLAIR_GRILLE, pattern: POP_FOLK },
         120,
       ),
     ],

@@ -93,6 +93,8 @@ export function PracticeStep({
   const [ready, setReady] = useState(false)
   const [silentCount, setSilentCount] = useState(1)
   const { getBpm } = useBpm()
+  const pattern = track.stages?.[0].pattern ?? track.pattern
+  const beats = (pattern?.length ?? 8) / 2
   const t2 = useTransport()
   const clickId = `pratique-${title}`
   const clicking = t2.playing === clickId
@@ -136,9 +138,9 @@ export function PracticeStep({
   if (counting && clicking && t2.chord >= 0) setReady(true)
   useEffect(() => {
     if (!counting || clicking) return
-    const id = window.setTimeout(() => (silentCount < 4 ? setSilentCount(silentCount + 1) : setReady(true)), 1000)
+    const id = window.setTimeout(() => (silentCount < beats ? setSilentCount(silentCount + 1) : setReady(true)), 1000)
     return () => window.clearTimeout(id)
-  }, [counting, clicking, silentCount])
+  }, [counting, clicking, silentCount, beats])
 
   useEffect(() => {
     if (!running) return
@@ -146,7 +148,7 @@ export function PracticeStep({
     return () => window.clearTimeout(id)
   }, [running, left])
 
-  const startClick = () => transport.start({ id: clickId, bpm: getBpm, metronome: true })
+  const startClick = () => transport.start({ id: clickId, bpm: getBpm, metronome: true, pattern, accompany: () => false })
   const startTrack = (countIn: boolean) =>
     transport.start({ id: clickId, bpm: getBpm, metronome: () => sound.current.click, accompany: () => sound.current.backing, ...track, firstStage: stage, countIn })
   const play = () => {

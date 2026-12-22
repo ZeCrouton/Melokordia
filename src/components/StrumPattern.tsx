@@ -5,19 +5,21 @@ const COUNTS = ['1', 'et', '2', 'et', '3', 'et', '4', 'et']
 const SLOT = 40
 
 /**
- * Une mesure à 4 temps, découpée en 8 cases : 1 et 2 et 3 et 4 et.
+ * Une mesure découpée en demi-temps : huit cases à quatre temps (1 et 2 et 3 et 4 et), six à trois temps.
  * Flèche vers le bas = coup vers le bas, flèche vers le haut = coup vers le haut, tiret = on ne gratte pas.
  * Une case `null` est vide (rythmique en cours de saisie).
  */
-export function StrumPattern({ pattern, label = 'Rythmique', active }: { pattern: (Stroke | null)[]; label?: string; /** Case en cours de lecture (0 à 7), pour suivre le son. */ active?: number }) {
+export function StrumPattern({ pattern, label = 'Rythmique', active, small = false }: { /** Sous une chanson, la grille prend presque toute la place. */ small?: boolean; pattern: (Stroke | null)[]; label?: string; /** Case en cours de lecture (à partir de 0), pour suivre le son. */ active?: number }) {
   const W = SLOT * 8 + 8
+  // À trois temps, les cases gardent leur taille et se centrent.
+  const left = 4 + (SLOT * (8 - pattern.length)) / 2
   // Une seule basse par mesure : inutile de la numéroter.
   const alternate = pattern.includes('B2')
   const spoken = pattern.map((p, i) => `${COUNTS[i]} ${p === 'D' ? 'bas' : p === 'U' ? 'haut' : p === '-' ? 'pause' : p === 'B1' ? (alternate ? 'première basse' : 'basse') : p === 'B2' ? 'deuxième basse' : p ? `corde ${p}` : 'vide'}`).join(', ')
   return (
-    <svg viewBox={`0 0 ${W} 112`} className="mx-auto block w-full max-w-sm tight:max-w-60" role="img" aria-label={`${label} : ${spoken}`}>
+    <svg viewBox={`0 0 ${W} 112`} className={`mx-auto block w-full max-w-sm ${small ? 'tight:max-w-44' : 'tight:max-w-60'}`} role="img" aria-label={`${label} : ${spoken}`}>
       {pattern.map((p, i) => {
-        const cx = 4 + SLOT / 2 + i * SLOT
+        const cx = left + SLOT / 2 + i * SLOT
         const onBeat = i % 2 === 0
         return (
           <g key={i}>

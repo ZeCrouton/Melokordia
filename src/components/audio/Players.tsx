@@ -1,8 +1,10 @@
 import { useBpm, useTransport } from '../../audio/hooks'
 import { transport } from '../../audio/transport'
-import { basses, chordById, chordName } from '../../content/chords'
+import { basses, chordById, chordName, chordSymbol } from '../../content/chords'
 import type { ChordId } from '../../content/chords'
-import type { Stroke } from '../../content/types'
+import { audio } from '../../audio/engine'
+import { noteName } from '../../engine/fretboard'
+import type { Chant, Stroke } from '../../content/types'
 import type { Notation } from '../../storage/schema'
 import { ChordDiagram } from '../ChordDiagram'
 import { StrumPattern } from '../StrumPattern'
@@ -31,46 +33,58 @@ export function StrumPlayer({ id, pattern, chord = 'Em', label = 'Rythmique', sh
 }
 
 /** Une grille d'accords : un accord par mesure, surlignés à tour de rôle, avec le métronome. `compact` : sans tempo, et une grille longue ne montre chaque schéma qu'une fois. */
-export function GridPlayer({ id, chords, pattern, notation, leftHanded, compact = false, follow }: { follow?: string; id: string; chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
+export function GridPlayer({ id, chords, pattern, notation, leftHanded, compact = false, follow, chant }: { /** Paroles et première note, pour chanter en jouant. */ chant?: Chant; follow?: string; id: string; chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
   const { getBpm } = useBpm()
   const t = useTransport()
   const playing = t.playing === id
   const lit = playing || (t.playing === follow && t.chord >= 0)
   const arpeggio = pattern.some((p) => /^[1-6]$/.test(p))
-  const short = compact && chords.length > 4
+  const short = (compact || !!chant) && chords.length > 4
   const shapes = [...new Set(chords)]
   return (
     <div className="flex flex-col gap-3 tight:gap-2">
       {short && (
-        <div className={`grid gap-2 sm:grid-cols-4 ${shapes.length > 2 ? 'grid-cols-3 [&_.text-lg]:text-sm' : 'grid-cols-2'}`}>
+        <div className={`grid gap-2 sm:grid-cols-4 ${shapes.length > 2 ? 'grid-cols-3 [&_.text-lg]:text-sm' : 'grid-cols-2'} ${chant ? 'tight:[&_figcaption>span:first-child]:hidden tight:[&_figcaption>span:last-child]:block tight:[&_figcaption]:mt-0 tight:[&_figcaption>span]:leading-none' : ''}`}>
           {shapes.map((c) => (
             <ChordDiagram key={c} id={c} notation={notation} leftHanded={leftHanded} size="small" />
           ))}
         </div>
       )}
-      <ol className={`grid gap-2 sm:grid-cols-4 ${short ? 'grid-cols-4' : chords.length > 1 ? 'grid-cols-2' : ''}`} aria-label="Grille d’accords, une case par mesure">
+      <ol className={`grid ${chant ? 'gap-1' : 'gap-2'} sm:grid-cols-4 ${short ? 'grid-cols-4' : chords.length > 1 ? 'grid-cols-2' : ''}`} aria-label="Grille d’accords, une case par mesure">
         {chords.map((c, i) => (
           <li
             key={i}
-            className={`tile flex flex-col items-center p-1 tight:p-0 transition-colors ${lit && t.chord === i ? 'bg-sun' : ''}`}
+            className={`tile flex flex-col items-center p-1 tight:p-0 transition-colors ${chant ? '!rounded-xl !px-0' : ''} ${lit && t.chord === i ? 'bg-sun' : ''}`}
             aria-current={lit && t.chord === i ? 'step' : undefined}
           >
             <span className={short ? 'sr-only' : 'text-sm font-bold text-mute tight:sr-only'}>Mesure {i + 1}</span>
-            {short ? <span className="text-center font-display text-sm font-semibold leading-tight">{chordName(chordById(c), notation)}</span> : <ChordDiagram id={c} notation={notation} leftHanded={leftHanded} size="small" />}
+            {chant ? (
+              <span className="text-center font-display text-base font-semibold leading-tight">
+                <span aria-hidden="true">{chordSymbol(chordById(c), notation)}</span>
+                <span className="sr-only">{chordName(chordById(c), notation)}</span>
+              </span>
+            ) : short ? <span className="text-center font-display text-sm font-semibold leading-tight">{chordName(chordById(c), notation)}</span> : <ChordDiagram id={c} notation={notation} leftHanded={leftHanded} size="small" />}
+            {chant && <span className="min-h-4 text-center text-xs font-semibold leading-tight">{chant.paroles[i]}</span>}
             {pattern.includes('B1') && (
               <span className="pb-1 text-sm font-bold">{pattern.includes('B2') ? `Basses : ${basses(chordById(c)).map((b) => b.string).join(' puis ')}` : `Basse : corde ${basses(chordById(c))[0].string}`}</span>
             )}
           </li>
         ))}
       </ol>
-      <StrumPattern pattern={pattern} label={arpeggio ? 'Cordes de l’arpège' : 'Rythmique de la grille'} active={lit ? t.slot : undefined} />
+      {chant?.avant && (
+        <p className="font-semibold tight:text-sm tight:leading-tight">
+          Le chant part avant la mesure 1 : « {chant.avant} »
+        </p>
+      )}
+      <StrumPattern pattern={pattern} small={!!chant} label={arpeggio ? 'Cordes de l’arpège' : 'Rythmique de la grille'} active={lit ? t.slot : undefined} />
       {follow === undefined && <ListenButton
         label={arpeggio ? 'Écouter l’arpège' : 'Écouter la grille'}
         playing={playing}
-        onPlay={() => transport.start({ id, bpm: getBpm, metronome: true, pattern, chords, bars: chords.length * 2 })}
+        onPlay={() => transport.start({ id, bpm: getBpm, metronome: true, pattern, chords, bars: chords.length > 8 ? chords.length : chords.length * 2 })}
         onStop={() => transport.stop()}
         className="w-full tight:hidden"
       />}
+      {chant && follow === undefined && <ListenButton label={`Écouter la note pour chanter : ${noteName(chant.note, notation)}`} playing={false} onPlay={() => audio.pluck(chant.note.string, chant.note.fret)} className="w-full" />}
       {!compact && <TempoControl />}
       <MutedNotice />
     </div>

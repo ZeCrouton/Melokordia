@@ -7,6 +7,9 @@ export const BAS_HAUT: ('D' | 'U' | '-')[] = ['D', 'U', 'D', 'U', 'D', 'U', 'D',
 export const UN_COUP: ('D' | 'U' | '-')[] = ['D', '-', '-', '-', '-', '-', '-', '-']
 /** Deux coups par mesure, sur le 1 et le 3. */
 export const DEUX_COUPS: ('D' | 'U' | '-')[] = ['D', '-', '-', '-', 'D', '-', '-', '-']
+/** Une mesure à trois temps : un coup par temps, puis le même avec deux remontées. */
+export const TROIS_TEMPS: ('D' | 'U' | '-')[] = ['D', '-', 'D', '-', 'D', '-']
+export const TROIS_TEMPS_BALANCE: ('D' | 'U' | '-')[] = ['D', '-', 'D', 'U', 'D', 'U']
 export const POP_FOLK: ('D' | 'U' | '-')[] = ['D', '-', 'D', 'U', '-', 'U', 'D', 'U']
 
 /** Univers 4 : le rythme. Les schémas montrent une mesure à 4 temps, découpée en 8 : 1 et 2 et 3 et 4 et. */
@@ -25,8 +28,8 @@ export const RYTHME: Lesson[] = [
       info(
         'Compter 1, 2, 3, 4',
         [
-          'On regroupe les battements par quatre : 1, 2, 3, 4, puis on recommence. Un groupe de quatre s’appelle une mesure.',
-          'Sur nos schémas, une mesure est un rectangle de huit cases : les chiffres sont les battements, les « et » sont entre les battements.',
+          'On regroupe le plus souvent les battements par quatre : 1, 2, 3, 4, puis on recommence. Un groupe s’appelle une mesure. D’autres chansons se comptent par trois : tu les joueras plus tard.',
+          'Sur nos schémas, une mesure à quatre battements a huit cases : les chiffres sont les battements, les « et » sont entre les battements.',
         ],
         { kind: 'strum', pattern: TEMPS },
       ),

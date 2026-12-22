@@ -55,7 +55,7 @@ export const UNIVERSES: Universe[] = [
     color: 'var(--color-u5)',
     order: 5,
     title: 'Enchaîner les accords et jouer',
-    summary: 'Passer d’un accord à l’autre en rythme et accompagner une première chanson.',
+    summary: 'Passer d’un accord à l’autre en rythme, accompagner des chansons et lire une tablature.',
     string: 2,
     lessonIds: lessonIdsOf('enchainer'),
   },
