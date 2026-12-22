@@ -53,13 +53,13 @@ const cleanDrill = (id: ChordId): Drill => {
 const changeDrill = (a: ChordId, b: ChordId): Drill => ({
   id: `change-${a}-${b}`,
   title: `De {c:${a}} à {c:${b}}`,
-  body: [
-    'Gratte un coup, compte jusqu’à 4, change d’accord, et recommence dans l’autre sens. Choisis un tempo où tu arrives toujours à temps.',
-    changeTip([a, b]),
-    'Quand huit changements de suite sont réussis, accélère de 5 battements par minute.',
+  body: ['Gratte un coup, compte jusqu’à 4, change d’accord, et recommence dans l’autre sens. Choisis un tempo où tu arrives toujours à temps.'],
+  stages: [
+    { title: `{c:${a}}`, text: `Un coup sur le 1 et compte jusqu’à 4. Pendant le 4, prépare {c:${b}}.`, pattern: UN_COUP, chord: a, bars: 1 },
+    { title: `{c:${b}}`, text: `Un coup sur le 1 et compte jusqu’à 4. Pendant le 4, prépare {c:${a}}.`, pattern: UN_COUP, chord: b, bars: 1 },
   ],
+  why: [changeTip([a, b]), 'Quand huit changements de suite sont réussis, accélère de 5 battements par minute.'],
   goal: 'Huit changements de suite à temps, avec un accord net à l’arrivée.',
-  illustration: { kind: 'grille', chords: [a, b], pattern: UN_COUP },
   seconds: 120,
   click: true,
   chords: [a, b],
@@ -68,12 +68,8 @@ const changeDrill = (a: ChordId, b: ChordId): Drill => ({
 const gridDrill = (chords: ChordId[], popFolk: boolean): Drill => ({
   id: `grille-${chords.join('-')}`,
   title: 'Une grille à jouer',
-  body: [
-    popFolk
-      ? 'Écoute la grille une fois, puis joue-la en boucle avec le motif pop-folk, un accord par mesure. Reviens à un coup par temps si un changement te fait perdre le fil.'
-      : 'Écoute la grille une fois, puis joue-la en boucle : pour chaque accord, quatre coups vers le bas en comptant 1, 2, 3, 4.',
-    'Ici, on ne s’arrête pas pour corriger : on joue. Les défauts que tu entends deviennent le travail de la prochaine séance.',
-  ],
+  body: [popFolk ? 'Écoute la grille une fois, puis joue-la en boucle avec le motif pop-folk, un accord par mesure.' : 'Écoute la grille une fois, puis joue-la en boucle : pour chaque accord, quatre coups vers le bas en comptant 1, 2, 3, 4.'],
+  why: [...(popFolk ? ['Reviens à un coup par temps si un changement te fait perdre le fil.'] : []), 'Ici, on ne s’arrête pas pour corriger : on joue. Les défauts que tu entends deviennent le travail de la prochaine séance.'],
   goal: 'Quatre tours de suite sans t’arrêter.',
   illustration: { kind: 'grille', chords, pattern: popFolk ? POP_FOLK : TEMPS },
   seconds: 120,

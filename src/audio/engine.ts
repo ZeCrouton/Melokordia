@@ -143,7 +143,7 @@ export class AudioEngine {
    * Gratte un accord. Vers le bas : de la corde 6 à la corde 1, plus lentement. Vers le haut : seulement les cordes
    * aiguës, de la 1 vers le bas, plus vite et plus doucement, comme à la vraie guitare.
    */
-  strum(id: ChordId, dir: 'D' | 'U', when = 0, { capo = 0, top = 6 }: { /** Case du capodastre. */ capo?: number; /** Ne gratte que les cordes les plus fines, en laissant sonner la basse. */ top?: number } = {}): void {
+  strum(id: ChordId | null, dir: 'D' | 'U', when = 0, { capo = 0, top = 6 }: { /** Case du capodastre. */ capo?: number; /** Ne gratte que les cordes les plus fines, en laissant sonner la basse. */ top?: number } = {}): void {
     const ctx = this.ensure()
     if (!ctx) return
     const notes = chordNotes(id)
@@ -160,9 +160,14 @@ export class AudioEngine {
     }
   }
 
+  /** Fait taire toutes les cordes à l'heure `at` : la main posée à plat pour une mesure de silence. */
+  mute(at: number): void {
+    for (const s of [...this.ringing.keys()]) this.damp(s, at)
+  }
+
   /** Une note de mélodie : elle remplace la précédente, même jouée sur une autre corde. */
   note(string: StringNo, fret: number, when: number): void {
-    for (const s of [...this.ringing.keys()]) this.damp(s, when)
+    this.mute(when)
     this.pluck(string, fret, when)
   }
 

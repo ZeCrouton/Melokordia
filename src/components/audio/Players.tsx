@@ -9,7 +9,7 @@ import { StrumPattern } from '../StrumPattern'
 import { ListenButton, MutedNotice, TempoControl } from './controls'
 
 /** Une rythmique qu'on peut écouter : la case jouée s'allume au rythme du son. */
-export function StrumPlayer({ id, pattern, chord = 'Em', label = 'Rythmique', showTempo = true, showPattern = true, follow }: { /** Identifiant d'un autre lecteur à suivre des yeux : l'élève joue, sans bouton « Écouter ». */ follow?: string; id: string; pattern: Stroke[]; chord?: ChordId; label?: string; showTempo?: boolean; showPattern?: boolean }) {
+export function StrumPlayer({ id, pattern, chord = 'Em', label = 'Rythmique', showTempo = true, showPattern = true, follow }: { /** Identifiant d'un autre lecteur à suivre des yeux : l'élève joue, sans bouton « Écouter ». */ follow?: string; id: string; pattern: Stroke[]; /** `null` : cordes à vide. */ chord?: ChordId | null; label?: string; showTempo?: boolean; showPattern?: boolean }) {
   const { getBpm } = useBpm()
   const t = useTransport()
   const playing = t.playing === id
@@ -40,9 +40,9 @@ export function GridPlayer({ id, chords, pattern, notation, leftHanded, compact 
   const short = compact && chords.length > 4
   const shapes = [...new Set(chords)]
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 tight:gap-2">
       {short && (
-        <div className={`grid gap-2 sm:grid-cols-4 ${shapes.length > 4 ? 'grid-cols-3 tight:[&_.text-lg]:text-sm' : 'grid-cols-2'}`}>
+        <div className={`grid gap-2 sm:grid-cols-4 ${shapes.length > 2 ? 'grid-cols-3 [&_.text-lg]:text-sm' : 'grid-cols-2'}`}>
           {shapes.map((c) => (
             <ChordDiagram key={c} id={c} notation={notation} leftHanded={leftHanded} size="small" />
           ))}

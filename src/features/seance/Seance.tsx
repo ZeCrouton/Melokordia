@@ -130,6 +130,8 @@ function SeancePlayer({ plan, title, module }: { plan: PlannedDrill[]; title: st
         body={drill.body}
         goal={drill.goal}
         illustration={drill.illustration}
+        stages={drill.stages}
+        why={drill.why}
         seconds={drill.seconds}
         click={drill.click}
         notation={notation}

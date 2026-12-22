@@ -2,13 +2,30 @@ import type { StringNo } from '../engine/fretboard'
 import type { ChordId } from './chords'
 import { ALLER_RETOUR, BASSE, CONTRETEMPS, QUESTION, RELANCE, REPONSE, solo, SYNCOPE } from './lessons/perfectionnement'
 import { BAS_HAUT, POP_FOLK, TEMPS } from './lessons/rythme'
-import type { Illustration } from './types'
+import type { Illustration, Stroke } from './types'
+
+/** Une étape d'un exercice guidé : sa consigne, et la rythmique exacte qui est montrée et jouée pour elle. */
+export interface DrillStage {
+  title: string
+  /** Une ou deux phrases : ce qu'il faut faire pendant cette étape. */
+  text: string
+  pattern: Stroke[]
+  /** L'accord de l'étape, ou un accord par mesure. Absent : cordes à vide. */
+  chord?: ChordId | ChordId[]
+  /** Nombre de mesures de l'étape. */
+  bars: number
+}
 
 /** Un exercice de la séance de travail : il se répète guitare en main, pendant un temps donné. */
 export interface Drill {
   id: string
   title: string
+  /** Présentation courte de l'exercice. Quand il est découpé en étapes, ce sont elles qui portent les consignes. */
   body: string[]
+  /** Exercice guidé : les étapes s'enchaînent, le schéma et le son suivent l'étape en cours. */
+  stages?: DrillStage[]
+  /** Le raisonnement derrière l'exercice, rangé dans un encart repliable, hors de la phase de jeu. */
+  why?: string[]
   /** Ce qu'il faut réussir pour répondre « C'est acquis » : l'application n'entend pas la guitare. */
   goal: string
   illustration?: Illustration
@@ -17,6 +34,13 @@ export interface Drill {
   click: boolean
   chords: ChordId[]
 }
+
+/** L'accord de chaque mesure d'un tour complet des étapes ; `null` : cordes à vide. */
+export const barsOf = (stages: DrillStage[]): (ChordId | null)[] =>
+  stages.flatMap((st) => {
+    const chords = [st.chord ?? null].flat()
+    return Array.from({ length: st.bars }, (_, b) => chords[b % chords.length])
+  })
 
 export interface LessonDrill extends Drill {
   lessonId: string
@@ -146,12 +170,14 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'coups-reguliers',
     lessonId: 'mains-droite',
     title: 'Des coups tous pareils',
-    body: [
-      'Gratte les six cordes à vide, vers le bas, un coup par battement. Cherche le même volume et la même durée à chaque coup.',
-      'Change ensuite le volume sans changer la vitesse : quatre coups doux, quatre coups forts. Le poignet reste souple dans les deux cas.',
+    body: ['Gratte les six cordes à vide, vers le bas, un coup par battement.'],
+    stages: [
+      { title: 'Tous pareils', text: 'Un coup vers le bas à chaque temps. Cherche le même volume et la même durée à chaque coup.', pattern: TEMPS, bars: 4 },
+      { title: 'Quatre coups doux', text: 'Même vitesse, mais en jouant doux. Le poignet reste souple.', pattern: TEMPS, bars: 1 },
+      { title: 'Quatre coups forts', text: 'Même vitesse, en jouant fort. Le schéma ne change pas : seule ta force de jeu change.', pattern: TEMPS, bars: 1 },
     ],
+    why: ['Changer le volume sans changer la vitesse apprend à garder un geste régulier : le poignet reste souple dans les deux cas.'],
     goal: 'Tes coups tombent avec le métronome pendant une minute, même quand le volume change.',
-    illustration: { kind: 'strum', pattern: TEMPS },
     seconds: 90,
     click: true,
     chords: [],
@@ -187,12 +213,14 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'pulsation',
     lessonId: 'rythme-pulsation',
     title: 'Sentir les temps dans le corps',
-    body: [
-      'Tape du pied sur chaque battement. Frappe dans tes mains sur 1 et 3 pendant une minute, puis sur 2 et 4.',
-      'Frapper sur 2 et 4 est plus difficile : l’oreille ne s’appuie plus sur le premier temps, c’est donc à toi de le garder en tête.',
+    body: ['Sans guitare, tape du pied sur chaque battement, et frappe dans tes mains aux moments marqués sur le schéma.'],
+    stages: [
+      { title: 'Le pied sur chaque temps', text: 'Tape du pied à chaque flèche, sur 1, 2, 3 et 4. Compte à voix haute.', pattern: TEMPS, bars: 4 },
+      { title: 'Les mains sur 1 et 3', text: 'Garde le pied sur chaque temps et frappe dans tes mains à chaque flèche, sur le 1 et le 3.', pattern: ['D', '-', '-', '-', 'D', '-', '-', '-'], bars: 4 },
+      { title: 'Les mains sur 2 et 4', text: 'Même pied, mais frappe maintenant sur le 2 et le 4 seulement.', pattern: ['-', '-', 'D', '-', '-', '-', 'D', '-'], bars: 4 },
     ],
+    why: ['Frapper sur 2 et 4 est plus difficile : l’oreille ne s’appuie plus sur le premier temps, c’est donc à toi de le garder en tête.', 'Ici, la flèche du schéma marque seulement le moment où tu frappes dans tes mains : il n’y a pas de guitare dans cet exercice.'],
     goal: 'Tu passes de « 1 et 3 » à « 2 et 4 » sans que ton pied s’arrête.',
-    illustration: { kind: 'strum', pattern: TEMPS },
     seconds: 120,
     click: true,
     chords: [],
@@ -201,12 +229,14 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'un-deux-quatre',
     lessonId: 'rythme-pulsation',
     title: 'Un coup, deux coups, quatre coups',
-    body: [
-      'Gratte les cordes à vide, vers le bas. Joue quatre mesures avec un seul coup, sur le 1. Puis quatre mesures avec deux coups, sur le 1 et le 3. Puis quatre mesures avec un coup par temps.',
-      'Compte jusqu’à 4 du début à la fin, même quand tu ne joues pas : la durée d’un silence se mesure comme celle d’un son.',
+    body: ['Gratte les cordes à vide, toujours vers le bas, en faisant varier le nombre de coups par mesure.'],
+    stages: [
+      { title: 'Un coup par mesure', text: 'Un seul coup, sur le 1. Compte jusqu’à 4 et laisse sonner.', pattern: ['D', '-', '-', '-', '-', '-', '-', '-'], bars: 4 },
+      { title: 'Deux coups par mesure', text: 'Un coup sur le 1 et un coup sur le 3. Garde le 2 et le 4 dans ta tête.', pattern: ['D', '-', '-', '-', 'D', '-', '-', '-'], bars: 4 },
+      { title: 'Un coup par temps', text: 'Un coup sur chaque chiffre : 1, 2, 3, 4.', pattern: TEMPS, bars: 4 },
     ],
+    why: ['Compte jusqu’à 4 du début à la fin, même quand tu ne joues pas : la durée d’un silence se mesure comme celle d’un son. C’est ce qui garde le coup du 1 en place d’une étape à l’autre.'],
     goal: 'Tu passes d’une étape à l’autre et le coup du 1 tombe toujours avec le métronome.',
-    illustration: { kind: 'strum', pattern: TEMPS },
     seconds: 120,
     click: true,
     chords: [],
@@ -215,12 +245,13 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'mesure-muette',
     lessonId: 'rythme-pulsation',
     title: 'Garder le temps dans le silence',
-    body: [
-      'Joue une mesure de quatre coups vers le bas. Pose ensuite la main à plat sur les cordes pour les faire taire, compte une mesure de silence, et repars sur le 1.',
-      'On a tendance à repartir trop tôt, parce qu’un silence paraît plus long qu’il n’est. Quand tu tombes juste à chaque fois, décoche le métronome : ton pied devient ton seul repère.',
+    body: ['Alterne une mesure de quatre coups vers le bas et une mesure de silence, en comptant tout le temps.'],
+    stages: [
+      { title: 'Joue quatre coups', text: 'Quatre coups vers le bas, un par temps. Juste après le 4, pose la main à plat sur les cordes pour couper le son.', pattern: TEMPS, bars: 1 },
+      { title: 'Silence : compte quand même', text: 'Ne joue rien et compte 1, 2, 3, 4 dans ta tête, la main immobile. Au 1 de la mesure suivante, rejoue quatre coups.', pattern: ['-', '-', '-', '-', '-', '-', '-', '-'], bars: 1 },
     ],
+    why: ['Couper le son rend le silence audible : sinon les cordes sonnent encore et tu n’entends pas si tu repars trop tôt. On a tendance à repartir trop tôt, parce qu’un silence paraît plus long qu’il n’est.', 'Quand tu tombes juste à chaque fois, décoche le métronome : ton pied devient ton seul repère.'],
     goal: 'Huit reprises de suite exactement sur le 1.',
-    illustration: { kind: 'strum', pattern: TEMPS },
     seconds: 90,
     click: true,
     chords: [],
@@ -229,12 +260,13 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'balancement',
     lessonId: 'rythme-bas-haut',
     title: 'Le balancement, cordes étouffées',
-    body: [
-      'Pose la main gauche à plat sur les cordes, sans appuyer (la droite si tu es gaucher) : tu n’entends plus de notes, seulement le frottement. Gratte vers le bas sur les temps, vers le haut sur les « et ».',
-      'Sans accord à tenir, toute ton attention va au geste. Écoute l’écart entre les coups : il doit rester identique.',
+    body: ['Pose la main gauche à plat sur les cordes, sans appuyer (la droite si tu es gaucher) : tu n’entends plus de notes, seulement le frottement.'],
+    stages: [
+      { title: 'Vers le bas sur les temps', text: 'Gratte vers le bas à chaque temps. Le bras remonte ensuite sans toucher les cordes.', pattern: TEMPS, bars: 2 },
+      { title: 'Bas sur les temps, haut sur les « et »', text: 'Gratte maintenant aussi vers le haut entre les temps, sans que le bras change de vitesse.', pattern: BAS_HAUT, bars: 6 },
     ],
+    why: ['Sans accord à tenir, toute ton attention va au geste. Écoute l’écart entre les coups : il doit rester identique.'],
     goal: 'Une minute sans accroc, avec des coups vers le haut aussi réguliers que les coups vers le bas.',
-    illustration: { kind: 'strum', pattern: BAS_HAUT },
     seconds: 120,
     click: true,
     chords: [],
@@ -243,12 +275,13 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'simple-double',
     lessonId: 'rythme-bas-haut',
     title: 'Passer des temps aux « et »',
-    body: [
-      'Sur les cordes à vide, joue quatre mesures avec seulement les coups vers le bas, puis quatre mesures en ajoutant les coups vers le haut. Alterne sans t’arrêter.',
-      'L’avant-bras ne va pas plus vite dans la deuxième partie : il remontait déjà, sans toucher les cordes. Si tu te sens pressé, c’est qu’il s’arrêtait en bas.',
+    body: ['Sur les cordes à vide, alterne des mesures avec seulement des coups vers le bas, puis avec des coups vers le bas et vers le haut.'],
+    stages: [
+      { title: 'Seulement vers le bas', text: 'Un coup vers le bas à chaque temps, rien sur les « et ».', pattern: TEMPS, bars: 4 },
+      { title: 'Bas et haut', text: 'Ajoute les coups vers le haut sur les « et ». Le tempo ne change pas.', pattern: BAS_HAUT, bars: 4 },
     ],
+    why: ['L’avant-bras ne va pas plus vite dans la deuxième partie : il remontait déjà, sans toucher les cordes. Si tu te sens pressé, c’est qu’il s’arrêtait en bas.'],
     goal: 'On entend deux fois plus de coups, et le tempo n’a pas bougé.',
-    illustration: { kind: 'strum', pattern: BAS_HAUT },
     seconds: 120,
     click: true,
     chords: [],
@@ -257,12 +290,13 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'haut-choisi',
     lessonId: 'rythme-bas-haut',
     title: 'Remonter à vide ou en jouant',
-    body: [
-      'Joue tous les temps vers le bas. Ajoute un coup vers le haut après le 1 et après le 3 seulement. Après le 2 et le 4, la main remonte sans toucher les cordes.',
-      'Presque tous les motifs se construisent ainsi : le geste reste le même, et tu choisis seulement les moments où tu touches les cordes.',
+    body: ['Le bras balance en continu ; tu choisis seulement les moments où tu touches les cordes.'],
+    stages: [
+      { title: 'Tous les temps vers le bas', text: 'Un coup vers le bas à chaque temps. Le bras remonte à vide entre les coups.', pattern: TEMPS, bars: 2 },
+      { title: 'Un haut après le 1 et le 3', text: 'Ajoute un coup vers le haut après le 1 et après le 3 seulement. Après le 2 et le 4, la main remonte sans toucher les cordes.', pattern: ['D', 'U', 'D', '-', 'D', 'U', 'D', '-'], bars: 4 },
     ],
+    why: ['Presque tous les motifs se construisent ainsi : le geste reste le même, et tu choisis seulement les moments où tu touches les cordes.'],
     goal: 'Une minute sans ajouter de coup après le 2 ou le 4.',
-    illustration: { kind: 'strum', pattern: ['D', 'U', 'D', '-', 'D', 'U', 'D', '-'] },
     seconds: 90,
     click: true,
     chords: [],
@@ -271,12 +305,14 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'pop-folk',
     lessonId: 'rythme-motifs',
     title: 'Le motif pop-folk sans y penser',
-    body: [
-      'Pose {c:Em} et joue le motif en boucle. Compte à voix haute pendant quatre mesures, puis arrête de compter sans arrêter la main.',
-      'Quand il tourne tout seul, parle ou chante par-dessus : si le rythme tient, c’est qu’il est devenu automatique.',
+    body: ['Pose {c:Em} et joue le motif en boucle, jusqu’à ce qu’il tourne tout seul.'],
+    stages: [
+      { title: 'En comptant à voix haute', text: 'Joue le motif sur {c:Em} en comptant « 1 et 2 et 3 et 4 et » à voix haute.', pattern: POP_FOLK, bars: 4, chord: 'Em' },
+      { title: 'Sans compter', text: 'Arrête de compter à voix haute, mais continue de compter dans ta tête. La main ne change pas.', pattern: POP_FOLK, bars: 4, chord: 'Em' },
+      { title: 'En parlant par-dessus', text: 'Parle ou chante par-dessus pendant que la main joue le motif.', pattern: POP_FOLK, bars: 4, chord: 'Em' },
     ],
+    why: ['Quand le motif tourne tout seul pendant que tu parles, c’est qu’il est devenu automatique.'],
     goal: 'Le motif continue pendant que tu parles.',
-    illustration: { kind: 'strum', pattern: POP_FOLK, chord: 'Em' },
     seconds: 120,
     click: true,
     chords: ['Em'],
@@ -285,12 +321,14 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'motif-morceaux',
     lessonId: 'rythme-motifs',
     title: 'Monter le motif en deux moitiés',
-    body: [
-      'Pose {c:Em}. Joue en boucle la première moitié du motif, « 1 et 2 et » : bas, bas, haut. Puis la seconde, « 3 et 4 et » : haut, bas, haut, sans rien jouer sur le 3.',
-      'Réunis-les quand chacune tourne seule. Une difficulté isolée se règle en quelques minutes ; noyée dans le motif entier, elle se répète à chaque mesure.',
+    body: ['Pose {c:Em}. Tu joues chaque moitié du motif seule, puis les deux réunies.'],
+    stages: [
+      { title: 'Première moitié : 1 et 2 et', text: 'Bas sur le 1, rien sur le « et », bas sur le 2, haut sur le « et ». Ne joue rien sur le 3 et le 4.', pattern: ['D', '-', 'D', 'U', '-', '-', '-', '-'], bars: 4, chord: 'Em' },
+      { title: 'Seconde moitié : 3 et 4 et', text: 'Ne joue rien sur le 1 et le 2. Puis rien sur le 3, haut sur son « et », bas sur le 4, haut sur son « et ».', pattern: ['-', '-', '-', '-', '-', 'U', 'D', 'U'], bars: 4, chord: 'Em' },
+      { title: 'Les deux réunies', text: 'Joue le motif entier, sans coup sur le 3.', pattern: POP_FOLK, bars: 4, chord: 'Em' },
     ],
+    why: ['Une difficulté isolée se règle en quelques minutes ; noyée dans le motif entier, elle se répète à chaque mesure.'],
     goal: 'Quatre mesures entières de suite, sans coup joué sur le 3.',
-    illustration: { kind: 'strum', pattern: POP_FOLK, chord: 'Em' },
     seconds: 120,
     click: true,
     chords: ['Em'],
@@ -299,12 +337,13 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'motif-changement',
     lessonId: 'rythme-motifs',
     title: 'Garder le motif en changeant d’accord',
-    body: [
-      'Joue la grille avec le motif pop-folk, un accord par mesure. La main qui gratte ne s’arrête jamais, même si l’accord arrive en retard.',
-      'Lève les doigts pendant le tout dernier coup de la mesure, vers le haut. S’il touche des cordes à vide, on l’entend à peine, et tu gagnes le temps de poser l’accord sur le 1.',
+    body: ['Joue le motif pop-folk en changeant d’accord à chaque mesure : {c:Em}, {c:Am}, {c:Em}, {c:Am}. La main qui gratte ne s’arrête jamais.'],
+    stages: [
+      { title: 'Une mesure sur {c:Em}', text: 'Joue le motif sur {c:Em}. Au dernier coup de la mesure, vers le haut, lève les doigts pour être prêt à poser {c:Am} sur le 1.', pattern: POP_FOLK, bars: 1, chord: 'Em' },
+      { title: 'Une mesure sur {c:Am}', text: 'Joue le motif sur {c:Am}. Au dernier coup de la mesure, vers le haut, lève les doigts pour être prêt à poser {c:Em} sur le 1.', pattern: POP_FOLK, bars: 1, chord: 'Am' },
     ],
+    why: ['Si le dernier coup touche des cordes à vide, on l’entend à peine, et tu gagnes le temps de poser l’accord sur le 1.'],
     goal: 'Quatre tours de grille sans que le motif change au moment du passage.',
-    illustration: { kind: 'grille', chords: ['Em', 'Am', 'Em', 'Am'], pattern: POP_FOLK },
     seconds: 120,
     click: true,
     chords: ['Em', 'Am'],
@@ -313,12 +352,14 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'accents',
     lessonId: 'rythme-motifs',
     title: 'Faire ressortir le 2 et le 4',
-    body: [
-      'Étouffe les cordes avec la main qui appuie. Joue en bas-haut, et donne plus d’ampleur aux coups du 2 et du 4, sans les jouer plus tôt.',
-      'Dans beaucoup de chansons, la caisse claire de la batterie frappe sur le 2 et le 4. Les marquer à la guitare donne le même élan, même quand tu joues seul.',
+    body: ['Étouffe les cordes avec la main qui appuie. Tu joues en bas-haut et tu donnes plus d’ampleur aux coups du 2 et du 4.'],
+    stages: [
+      { title: 'Bas-haut régulier', text: 'Joue en bas-haut, tous les coups avec la même force.', pattern: BAS_HAUT, bars: 4 },
+      { title: 'Seulement le 2 et le 4', text: 'Ne joue plus que le 2 et le 4. Le bras balance toujours, mais touche les cordes seulement à ces deux moments.', pattern: ['-', '-', 'D', '-', '-', '-', 'D', '-'], bars: 4 },
+      { title: 'Bas-haut avec le 2 et le 4 plus forts', text: 'Rejoue en bas-haut. Les coups du 2 et du 4 prennent plus d’ampleur, sans arriver plus tôt. Le schéma est le même qu’à l’étape 1 : la force ne se dessine pas.', pattern: BAS_HAUT, bars: 4 },
     ],
+    why: ['Dans beaucoup de chansons, la caisse claire de la batterie frappe sur le 2 et le 4. Les marquer à la guitare donne le même élan, même quand tu joues seul.'],
     goal: 'En fermant les yeux, tu entends clairement le 2 et le 4 sortir du reste.',
-    illustration: { kind: 'strum', pattern: BAS_HAUT },
     seconds: 90,
     click: true,
     chords: [],
@@ -327,12 +368,13 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'motif-paliers',
     lessonId: 'rythme-motifs',
     title: 'Accélérer par paliers',
-    body: [
-      'Pose {c:Em} et règle un tempo où le motif pop-folk est facile. Après huit mesures propres, ajoute 5 battements par minute, et recommence.',
-      'Dès que le geste se crispe ou qu’un coup saute, redescends de 10. Répéter un motif raté l’apprend tel quel : on accélère seulement ce qui est déjà juste.',
+    body: ['Pose {c:Em} et règle un tempo où le motif pop-folk est facile.'],
+    stages: [
+      { title: 'Huit mesures propres', text: 'Joue le motif sur {c:Em} à un tempo où il est facile. Vise huit mesures propres.', pattern: POP_FOLK, bars: 8, chord: 'Em' },
+      { title: 'Cinq battements de plus', text: 'Monte le tempo de 5 battements par minute avec le réglage du tempo, puis rejoue huit mesures propres. Si le geste se crispe ou qu’un coup saute, redescends de 10.', pattern: POP_FOLK, bars: 8, chord: 'Em' },
     ],
+    why: ['Répéter un motif raté l’apprend tel quel : on accélère seulement ce qui est déjà juste.'],
     goal: 'Huit mesures propres, 5 battements par minute plus vite que la dernière fois.',
-    illustration: { kind: 'strum', pattern: POP_FOLK, chord: 'Em' },
     seconds: 120,
     click: true,
     chords: ['Em'],
@@ -355,12 +397,13 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'anticiper',
     lessonId: 'enchainer-changer',
     title: 'Partir avant le temps 1',
-    body: [
-      'Joue quatre coups vers le bas sur {c:Em}, puis quatre sur {c:Am}. Lève les doigts juste après le coup du 4, pour que l’accord suivant soit posé avant le 1.',
-      'Un changement en retard vient presque toujours d’un départ trop tardif, pas de doigts trop lents. Raccourcir un peu le 4 s’entend beaucoup moins qu’un 1 manqué.',
+    body: ['Quatre coups vers le bas sur {c:Em}, puis quatre sur {c:Am}, et ainsi de suite.'],
+    stages: [
+      { title: 'Quatre coups sur {c:Em}', text: 'Après le coup du 4, lève les doigts et pose {c:Am} : il doit être en place avant le 1 suivant.', pattern: TEMPS, chord: 'Em', bars: 1 },
+      { title: 'Quatre coups sur {c:Am}', text: 'Après le coup du 4, lève les doigts et pose {c:Em} : il doit être en place avant le 1 suivant.', pattern: TEMPS, chord: 'Am', bars: 1 },
     ],
+    why: ['Un changement en retard vient presque toujours d’un départ trop tardif, pas de doigts trop lents. Raccourcir un peu le 4 s’entend beaucoup moins qu’un 1 manqué.'],
     goal: 'Huit changements de suite où le coup du 1 sonne net.',
-    illustration: { kind: 'grille', chords: ['Em', 'Am'], pattern: TEMPS },
     seconds: 90,
     click: true,
     chords: ['Em', 'Am'],
@@ -369,10 +412,8 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'grille-sans-arret',
     lessonId: 'enchainer-grille',
     title: 'Une grille sans jamais s’arrêter',
-    body: [
-      'Joue la grille en boucle, un coup vers le bas par temps. Si un accord rate, continue de gratter et rattrape-toi à la mesure suivante.',
-      'Continuer malgré l’erreur est un vrai exercice : en jouant avec quelqu’un, la musique ne t’attendra pas.',
-    ],
+    body: ['Joue la grille en boucle, un coup vers le bas par temps. Si un accord rate, continue de gratter et rattrape-toi à la mesure suivante.'],
+    why: ['Continuer malgré l’erreur est un vrai exercice : en jouant avec quelqu’un, la musique ne t’attendra pas.'],
     goal: 'Quatre tours complets sans que la main droite s’arrête (la gauche si tu es gaucher).',
     illustration: { kind: 'grille', chords: ['Em', 'C', 'G', 'D'], pattern: TEMPS },
     seconds: 120,
@@ -383,10 +424,8 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'clair-de-la-lune',
     lessonId: 'enchainer-morceau',
     title: 'Au clair de la lune, en chantant',
-    body: [
-      'Joue la grille une première fois sans chanter, puis chante ou fredonne par-dessus. Reste sur un coup par temps tant que la voix et la main se gênent.',
-      'Si tu te perds, garde la main qui gratte et reprends le chant au début de la ligne suivante.',
-    ],
+    body: ['Joue la grille un premier tour sans chanter, puis chante ou fredonne par-dessus. Reste sur un coup par temps tant que la voix et la main se gênent.'],
+    why: ['Si tu te perds, garde la main qui gratte et reprends le chant au début de la ligne suivante.'],
     goal: 'La chanson va jusqu’au bout, voix et guitare ensemble.',
     illustration: { kind: 'grille', chords: ['G', 'D', 'G', 'G', 'G', 'D', 'G', 'G'], pattern: TEMPS },
     seconds: 120,
@@ -397,10 +436,8 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'morceau-milieu',
     lessonId: 'enchainer-morceau',
     title: 'Repartir du milieu du morceau',
-    body: [
-      'Choisis une mesure au hasard et joue la chanson à partir de là, jusqu’à la fin. Recommence avec une autre mesure.',
-      'À force de toujours reprendre au début, on connaît bien les premières mesures et mal les suivantes. Savoir repartir de partout te permet de continuer après une erreur.',
-    ],
+    body: ['Choisis une mesure au hasard dans le schéma et joue la chanson à partir de là, jusqu’à la fin. Recommence avec une autre mesure.'],
+    why: ['À force de toujours reprendre au début, on connaît bien les premières mesures et mal les suivantes. Savoir repartir de partout te permet de continuer après une erreur.'],
     goal: 'Tu repars de quatre mesures différentes sans hésiter sur l’accord.',
     illustration: { kind: 'grille', chords: ['G', 'D', 'G', 'G', 'G', 'D', 'G', 'G'], pattern: TEMPS },
     seconds: 90,
@@ -467,12 +504,15 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'suite-sol',
     lessonId: 'progresser-suites',
     title: 'La suite 1, 5, 6, 4 par cœur',
-    body: [
-      'Joue {c:G}, {c:D}, {c:Em}, {c:C} en boucle. Dis le numéro de l’accord au moment où tu le joues : 1, 5, 6, 4.',
-      'Associer le numéro au son te permettra de reconnaître cette suite dans une chanson, et de la rejouer dans une autre tonalité.',
+    body: ['Joue {c:G}, {c:D}, {c:Em}, {c:C} en boucle avec le motif pop-folk, en disant le numéro de l’accord au moment où tu le joues.'],
+    stages: [
+      { title: '{c:G}, accord numéro 1', text: 'Dis « 1 » en posant l’accord, puis joue le motif pop-folk.', pattern: POP_FOLK, chord: 'G', bars: 1 },
+      { title: '{c:D}, accord numéro 5', text: 'Dis « 5 » en posant l’accord, puis joue le motif pop-folk.', pattern: POP_FOLK, chord: 'D', bars: 1 },
+      { title: '{c:Em}, accord numéro 6', text: 'Dis « 6 » en posant l’accord, puis joue le motif pop-folk.', pattern: POP_FOLK, chord: 'Em', bars: 1 },
+      { title: '{c:C}, accord numéro 4', text: 'Dis « 4 » en posant l’accord, puis joue le motif pop-folk.', pattern: POP_FOLK, chord: 'C', bars: 1 },
     ],
+    why: ['Associer le numéro au son te permettra de reconnaître cette suite dans une chanson, et de la rejouer dans une autre tonalité.'],
     goal: 'Quatre tours sans regarder la grille, en annonçant chaque numéro.',
-    illustration: { kind: 'grille', chords: ['G', 'D', 'Em', 'C'], pattern: POP_FOLK },
     seconds: 120,
     click: true,
     chords: ['G', 'D', 'Em', 'C'],
@@ -481,10 +521,8 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'suite-la',
     lessonId: 'progresser-suites',
     title: 'La suite 1, 4, 5 dans deux tonalités',
-    body: [
-      'Joue {c:A}, {c:D}, {c:E}, {c:A}, puis enchaîne avec la même suite en {c:G} : {c:G}, {c:C}, {c:D}, {c:G}. Recommence en boucle.',
-      'Écoute ce qui ne change pas : l’attente sur le 5, le repos sur le 1.',
-    ],
+    body: ['Joue {c:A}, {c:D}, {c:E}, {c:A}, puis la même suite en {c:G} : {c:G}, {c:C}, {c:D}, {c:G}. Enchaîne les deux suites sans t’arrêter.'],
+    why: ['Écoute ce qui ne change pas : l’attente sur le 5, le repos sur le 1.'],
     goal: 'Tu passes d’une tonalité à l’autre sans t’arrêter.',
     illustration: { kind: 'grille', chords: ['A', 'D', 'E', 'A', 'G', 'C', 'D', 'G'], pattern: TEMPS },
     seconds: 120,
@@ -495,12 +533,13 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'contretemps',
     lessonId: 'progresser-contretemps',
     title: 'Tenir les contretemps',
-    body: [
-      'Pose {c:Am}. Joue quatre mesures avec un coup par temps, puis quatre mesures seulement sur les « et ». Alterne sans t’arrêter.',
-      'Ton pied marque les temps du début à la fin : c’est lui qui t’empêche de glisser.',
+    body: ['Pose {c:Am} et alterne des mesures sur les temps et des mesures sur les « et », sans t’arrêter.'],
+    stages: [
+      { title: 'Un coup par temps', text: 'Un coup à chaque chiffre : 1, 2, 3, 4.', pattern: TEMPS, chord: 'Am', bars: 4 },
+      { title: 'Seulement sur les « et »', text: 'Joue seulement sur les « et », entre les chiffres, vers le haut. Ton pied marque toujours les temps.', pattern: CONTRETEMPS, chord: 'Am', bars: 4 },
     ],
+    why: ['Ton pied marque les temps du début à la fin : c’est lui qui t’empêche de glisser.'],
     goal: 'Tu passes des temps aux contretemps sans perdre le métronome.',
-    illustration: { kind: 'strum', pattern: CONTRETEMPS, chord: 'Am' },
     seconds: 120,
     click: true,
     chords: ['Am'],
@@ -509,12 +548,13 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'syncope',
     lessonId: 'progresser-contretemps',
     title: 'Le motif syncopé en boucle',
-    body: [
-      'Joue le motif syncopé sur {c:G} seul jusqu’à ce qu’il tourne, puis sur la grille entière.',
-      'Si un changement casse le motif, reviens à deux accords : {c:G} et {c:D}. Un motif solide sur deux accords vaut mieux qu’une grille hésitante.',
+    body: ['Joue le motif syncopé sur {c:G} seul jusqu’à ce qu’il tourne, puis sur la grille entière.'],
+    stages: [
+      { title: 'Le motif sur {c:G} seul', text: 'Bas sur le 1, haut sur le « et » du 2, haut sur le « et » du 3, bas sur le 4. Répète jusqu’à ce qu’il tourne tout seul.', pattern: SYNCOPE, chord: 'G', bars: 4 },
+      { title: 'La grille entière', text: 'Un accord par mesure : {c:G}, {c:D}, {c:Em}, {c:C}. Le motif ne change pas, sans coup ajouté ni oublié.', pattern: SYNCOPE, chord: ['G', 'D', 'Em', 'C'], bars: 4 },
     ],
+    why: ['Si un changement casse le motif, reviens à deux accords : {c:G} et {c:D}. Un motif solide sur deux accords vaut mieux qu’une grille hésitante.'],
     goal: 'Deux tours de grille sans coup ajouté ni oublié.',
-    illustration: { kind: 'grille', chords: ['G', 'D', 'Em', 'C'], pattern: SYNCOPE },
     seconds: 120,
     click: true,
     chords: ['G', 'D', 'Em', 'C'],
@@ -537,12 +577,13 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'basse-viser',
     lessonId: 'progresser-basse',
     title: 'Viser la basse',
-    body: [
-      'Pose {c:C}. Joue seulement les deux basses, sans l’accord : corde 5, corde 4, une note par temps. Quand elles tombent juste, ajoute l’accord entre les deux.',
-      'Pose le côté de la main près du chevalet si tu as du mal à viser : elle garde ainsi un point de repère.',
+    body: ['Pose {c:C}. Tu joues d’abord seulement les deux basses, la corde 5 puis la corde 4, puis tu ajoutes l’accord entre les deux.'],
+    stages: [
+      { title: 'Les deux basses seules', text: 'Joue la corde 5 sur le 1, puis la corde 4 sur le 3. Rien d’autre.', pattern: ['B1', '-', '-', '-', 'B2', '-', '-', '-'], chord: 'C', bars: 4 },
+      { title: 'Les basses et l’accord', text: 'Ajoute un coup d’accord vers le bas sur le 2 et sur le 4, entre les deux basses.', pattern: BASSE, chord: 'C', bars: 4 },
     ],
+    why: ['Pose le côté de la main près du chevalet si tu as du mal à viser : elle garde ainsi un point de repère.'],
     goal: 'Huit mesures sans toucher une corde voisine à la place de la basse.',
-    illustration: { kind: 'strum', pattern: BASSE, chord: 'C' },
     seconds: 120,
     click: true,
     chords: ['C'],
@@ -551,10 +592,8 @@ export const LESSON_DRILLS: LessonDrill[] = [
     id: 'basse-grille',
     lessonId: 'progresser-basse',
     title: 'La basse alternée sur une grille',
-    body: [
-      'Joue la grille en basse alternée. Avant chaque changement, pense à la corde du prochain temps 1 : 6 pour {c:G}, 5 pour {c:C}, 4 pour {c:D}.',
-      'Si l’accord n’est pas prêt à temps, joue quand même la basse : c’est elle qui porte le rythme.',
-    ],
+    body: ['Joue la grille en basse alternée. Avant chaque changement, pense à la corde du prochain temps 1.'],
+    why: ['Si l’accord n’est pas prêt à temps, joue quand même la basse : c’est elle qui porte le rythme.'],
     goal: 'Trois tours où chaque temps 1 tombe sur la bonne corde.',
     illustration: { kind: 'grille', chords: ['G', 'C', 'G', 'D'], pattern: BASSE },
     seconds: 120,

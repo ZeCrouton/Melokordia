@@ -23,9 +23,11 @@ const student = (done: string[], travail: Record<string, DrillState> = {}, setti
 const ids = (d: SaveData, day = DAY) => buildSession(d, day).map((p) => p.drill.id)
 const shown = (d: Drill): ChordId[] => {
   const it = d.illustration
-  return it?.kind === 'chords' || it?.kind === 'grille' ? it.chords : it?.kind === 'chord' ? [it.chord] : it?.kind === 'strum' && it.chord ? [it.chord] : []
+  const staged = (d.stages ?? []).flatMap((st) => (st.chord ? [st.chord].flat() : []))
+  const own: ChordId[] = it?.kind === 'chords' || it?.kind === 'grille' ? it.chords : it?.kind === 'chord' ? [it.chord] : it?.kind === 'strum' && it.chord ? [it.chord] : []
+  return [...staged, ...own]
 }
-const cited = (d: Drill) => [...JSON.stringify([d.title, d.body, d.goal]).matchAll(/\{c:(\w+)\}/g)].map((m) => m[1] as ChordId)
+const cited = (d: Drill) => [...JSON.stringify([d.title, d.body, d.goal, d.stages, d.why]).matchAll(/\{c:(\w+)\}/g)].map((m) => m[1] as ChordId)
 
 describe('exercices de travail', () => {
   const all = [...IDS.flatMap(drillsOf), ...buildSession(student(IDS), DAY).map((p) => p.drill)]
@@ -39,7 +41,7 @@ describe('exercices de travail', () => {
       for (const n of ['fr', 'en'] as const) {
         expect(withNotes(JSON.stringify(d), n), d.id).not.toMatch(/\{[scn][:\d]|undefined|!|\b(bravo|oups|super|génial)\b/i)
         expect(d.goal.length, d.id).toBeGreaterThan(20)
-        expect(d.body.length, d.id).toBeGreaterThan(1)
+        expect(d.body.length + (d.stages?.length ?? 0) + (d.why?.length ?? 0), d.id).toBeGreaterThan(1)
       }
   })
   it('déclare tous les accords qu’il montre ou nomme', () => {
@@ -170,5 +172,20 @@ describe('retour des exercices', () => {
   it('écarte un suivi abîmé, et accepte une ancienne sauvegarde sans suivi', () => {
     expect(sanitize({ profile: { travail: { a: { last: 'hier', level: 1 }, b: { last: DAY, level: 99 }, c: 4 } } }).profile.travail).toEqual({ b: { last: DAY, level: 3 } })
     expect(sanitize({ profile: {} }).profile.travail).toEqual({})
+  })
+})
+
+describe('exercices guidés', () => {
+  const guided = [...IDS.flatMap(drillsOf)].filter((d) => d.stages)
+  it('chaque étape a une consigne courte, une mesure complète et un nombre de mesures', () => {
+    expect(guided.length).toBeGreaterThan(0)
+    for (const d of guided) {
+      expect(d.stages!.length, d.id).toBeGreaterThanOrEqual(2)
+      for (const st of d.stages!) {
+        expect(st.pattern, `${d.id} : ${st.title}`).toHaveLength(8)
+        expect(st.bars, `${d.id} : ${st.title}`).toBeGreaterThan(0)
+        expect(st.text.split(/[.!?]/).filter(Boolean).length, `${d.id} : ${st.title}`).toBeLessThanOrEqual(3)
+      }
+    }
   })
 })

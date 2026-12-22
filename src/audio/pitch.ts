@@ -19,8 +19,9 @@ export interface ChordNote {
 
 const ORDER: StringNo[] = [6, 5, 4, 3, 2, 1]
 
-/** Les cordes jouées d'un accord, de la plus grave à la plus aiguë (les cordes en croix sont écartées). */
-export function chordNotes(id: ChordId): ChordNote[] {
+/** Les cordes jouées d'un accord, de la plus grave à la plus aiguë (les cordes en croix sont écartées). `null` : les six cordes à vide. */
+export function chordNotes(id: ChordId | null): ChordNote[] {
+  if (!id) return ORDER.map((string) => ({ string, fret: 0 }))
   const c = chordById(id)
   return ORDER.flatMap((string, i) => (c.frets[i] >= 0 ? [{ string, fret: c.frets[i] }] : []))
 }

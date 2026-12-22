@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { useBpm, useTransport } from '../../audio/hooks'
 import { transport } from '../../audio/transport'
 import { ListenButton, MutedNotice, TempoControl } from '../audio/controls'
+import { GridPlayer, StrumPlayer } from '../audio/Players'
+import { StrumPattern } from '../StrumPattern'
+import { barsOf } from '../../content/travail'
+import type { DrillStage } from '../../content/travail'
 import { withNotes } from '../../content/notes'
 import type { Illustration } from '../../content/types'
 import type { TransportConfig } from '../../audio/transport'
@@ -9,12 +13,14 @@ import { duration } from '../../engine/stats'
 import type { Notation } from '../../storage/schema'
 import { PlayIcon } from '../icons'
 import { Mascot } from '../Mascot'
+import { ChordDiagram } from '../ChordDiagram'
 import { Picture } from '../Picture'
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
 /** Ce que l'écran suit pendant le jeu, et ce que l'application peut jouer avec l'élève. Sans accord précis (cordes à vide, étouffées), elle ne joue rien. */
-function trackOf(it?: Illustration): { track: Pick<TransportConfig, 'pattern' | 'chords' | 'melody'>; playable: boolean } {
+function trackOf(it?: Illustration, stages?: DrillStage[]): { track: Pick<TransportConfig, 'pattern' | 'chords' | 'melody' | 'stages'>; playable: boolean } {
+  if (stages) return { track: { stages }, playable: true }
   if (it?.kind === 'grille') return { track: { pattern: it.pattern, chords: it.chords }, playable: !it.seul }
   if (it?.kind === 'melodie') return { track: { melody: it.melody }, playable: true }
   if (it?.kind === 'strum') return { track: { pattern: it.pattern, chords: it.chord && [it.chord] }, playable: !!it.chord }
@@ -43,6 +49,8 @@ export function PracticeStep({
   body,
   goal,
   illustration,
+  stages,
+  why,
   seconds,
   click = true,
   notation,
@@ -57,6 +65,10 @@ export function PracticeStep({
   /** Ce qu'il faut réussir. */
   goal?: string
   illustration?: Illustration
+  /** Exercice guidé : les étapes s'enchaînent, le schéma montré et le son joué suivent l'étape en cours. */
+  stages?: DrillStage[]
+  /** Le pourquoi, dans un encart repliable. */
+  why?: string[]
   seconds?: number
   /** Métronome coché d'office. */
   click?: boolean
@@ -72,10 +84,11 @@ export function PracticeStep({
   const [left, setLeft] = useState<number | null>(null)
   const [paused, setPaused] = useState(false)
   const [withClick, setWithClick] = useState(click)
-  const { track, playable } = trackOf(illustration)
-  // En leçon, l'application joue avec l'élève ; en séance il se juge, il doit donc s'entendre seul.
-  const [backing, setBacking] = useState(playable && !onJudge)
-  const sound = useRef({ click, backing: playable && !onJudge })
+  const { track, playable } = trackOf(illustration, stages)
+  // En leçon, l'application joue avec l'élève ; en séance il se juge, il doit donc s'entendre seul. Entre des étapes, le son annonce le changement : il reste.
+  const withBacking = playable && (!onJudge || !!stages)
+  const [backing, setBacking] = useState(withBacking)
+  const sound = useRef({ click, backing: withBacking })
   /** Le décompte est passé : le temps court. */
   const [ready, setReady] = useState(false)
   const [silentCount, setSilentCount] = useState(1)
@@ -88,6 +101,13 @@ export function PracticeStep({
   const running = active && ready
   const counting = active && !ready
   useScreenOn(active)
+  // Une pause reprend à l'étape en cours.
+  const [stage, setStage] = useState(0)
+  if (stages && clicking && t2.stage !== stage) setStage(t2.stage)
+  const current = stages?.[stage]
+  const bars = stages ? barsOf(stages).filter((c) => c !== null) : []
+  /** Les étapes changent d'accord : on montre la grille, tous les accords visibles d'avance. */
+  const grid = new Set(bars).size > 1
   const card = useRef<HTMLElement>(null)
   const pauseButton = useRef<HTMLButtonElement>(null)
 
@@ -120,13 +140,14 @@ export function PracticeStep({
 
   const startClick = () => transport.start({ id: clickId, bpm: getBpm, metronome: true })
   const startTrack = (countIn: boolean) =>
-    transport.start({ id: clickId, bpm: getBpm, metronome: () => sound.current.click, accompany: () => sound.current.backing, ...track, countIn })
+    transport.start({ id: clickId, bpm: getBpm, metronome: () => sound.current.click, accompany: () => sound.current.backing, ...track, firstStage: stage, countIn })
   const play = () => {
     setPaused(false)
     setReady(false)
     setSilentCount(1)
     if (left === null) setLeft(seconds ?? null)
-    if (withClick || backing) startTrack(true)
+    // Avec des étapes, la lecture tourne même sans son : c'est elle qui fait avancer l'affichage.
+    if (withClick || backing || stages) startTrack(true)
     else transport.stop()
   }
   /** Pendant le jeu, les deux cases agissent tout de suite, sans repartir au début de la grille. */
@@ -134,7 +155,7 @@ export function PracticeStep({
     sound.current = { ...sound.current, [kind]: on }
     ;(kind === 'click' ? setWithClick : setBacking)(on)
     if (!active) return
-    if (!sound.current.click && !sound.current.backing) transport.stop()
+    if (!sound.current.click && !sound.current.backing && !stages) transport.stop()
     else if (!clicking) startTrack(!ready)
   }
   const pause = () => {
@@ -142,11 +163,13 @@ export function PracticeStep({
     transport.stop()
   }
 
-  const instructions = body.map((p) => (
-    <p key={p} className="text-lg font-semibold leading-snug">
-      {t(p)}
-    </p>
-  ))
+  const paragraphs = (texts: string[]) =>
+    texts.map((p) => (
+      <p key={p} className="text-lg font-semibold leading-snug">
+        {t(p)}
+      </p>
+    ))
+  const instructions = paragraphs(body)
 
   return (
     <section ref={card} data-playing={playing || undefined} className="sticker flex scroll-mt-3 flex-col gap-4 p-5 tight:gap-2 tight:p-3">
@@ -155,7 +178,45 @@ export function PracticeStep({
         {t(title)}
       </h1>
       {illustration && <Picture it={illustration} notation={notation} leftHanded={leftHanded} compact={seconds !== undefined} follow={playing ? clickId : undefined} />}
+      {current && playing && (
+        <p className="font-display text-lg font-semibold leading-tight" aria-live={grid ? undefined : 'polite'}>
+          {grid ? '' : `Étape ${stage + 1} sur ${stages.length} : `}
+          {t(current.title)}
+        </p>
+      )}
+      {current && (grid ? (
+        <GridPlayer id={`${clickId}-grille`} chords={bars} pattern={current.pattern} notation={notation} leftHanded={leftHanded} compact follow={playing ? clickId : undefined} />
+      ) : (
+        <>
+          {bars[0] && <ChordDiagram id={bars[0]} notation={notation} leftHanded={leftHanded} size="small" />}
+          {playing && (
+            <>
+              <StrumPattern pattern={current.pattern} label={t(current.title)} active={clicking && ready ? t2.slot : undefined} />
+              <p className="text-lg font-semibold leading-snug">{t(current.text)}</p>
+            </>
+          )}
+        </>
+      ))}
       {!playing && instructions}
+      {!playing && stages && (
+        <ol className="flex flex-col gap-4" aria-label="Les étapes de l’exercice">
+          {stages.map((st, i) => (
+            <li key={st.title} className="tile flex flex-col gap-2 p-3">
+              <h2 className="text-xl">
+                {i + 1}. {t(st.title)}
+              </h2>
+              <p className="text-lg font-semibold leading-snug">{t(st.text)}</p>
+              {!grid && <StrumPlayer id={`${clickId}-aperçu-${i}`} pattern={st.pattern} chord={bars[0] ?? null} label={t(st.title)} showTempo={false} />}
+            </li>
+          ))}
+        </ol>
+      )}
+      {!playing && why && (
+        <details className="font-semibold">
+          <summary className="min-h-11 cursor-pointer py-2 font-bold">Pourquoi ?</summary>
+          <div className="flex flex-col gap-3">{paragraphs(why)}</div>
+        </details>
+      )}
       {goal && (
         <p className="rounded-2xl border-[3px] border-ink bg-sky p-3 text-lg font-semibold leading-snug">
           <strong className="block font-display">C’est acquis quand</strong>
@@ -188,7 +249,11 @@ export function PracticeStep({
       {playing && (
         <details className="font-semibold">
           <summary className="min-h-11 cursor-pointer py-2 font-bold">Revoir les consignes</summary>
-          <div className="flex flex-col gap-3">{instructions}</div>
+          <div className="flex flex-col gap-3">
+            {instructions}
+            {stages && paragraphs(stages.map((st, i) => `${i + 1}. ${st.title} : ${st.text}`))}
+            {why && paragraphs(why)}
+          </div>
         </details>
       )}
       {seconds !== undefined && left !== null ? (

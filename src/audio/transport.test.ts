@@ -77,6 +77,35 @@ it('ne démarre pas une grille arrêtée pendant le chargement', () => {
   expect(strum).not.toHaveBeenCalled()
 })
 
+it('enchaîne les étapes : chacune joue sa propre rythmique, le guide peut être coupé', () => {
+  const { strum, finish } = slowSounds()
+  const clock = vi.spyOn(audio, 'now').mockReturnValue(0)
+  vi.useFakeTimers()
+  let guide = true
+  const un = ['D', '-', '-', '-', '-', '-', '-', '-'] as const
+  const deux = ['D', '-', '-', '-', 'D', '-', '-', '-'] as const
+  transport.start({ id: 's', bpm: () => 240, metronome: false, stages: [{ title: '', text: '', pattern: [...un], chord: 'G', bars: 1 }, { title: '', text: '', pattern: [...deux], bars: 1 }], accompany: () => guide })
+  finish()
+  const run = (from: number, to: number) => {
+    for (let t = from; t < to; t += 0.05) {
+      clock.mockReturnValue(t)
+      vi.advanceTimersByTime(25)
+    }
+  }
+  // 240 bpm : une mesure dure une seconde. Mesure 1 : un coup. Mesure 2 : deux coups.
+  run(0, 0.9)
+  expect(strum).toHaveBeenCalledTimes(1)
+  run(0.9, 1.9)
+  expect(strum).toHaveBeenCalledTimes(3)
+  expect(transport.getState().stage).toBe(1)
+  // Une étape sans accord se joue sur les cordes à vide.
+  expect(strum.mock.calls.map((c) => c[0])).toEqual(['G', null, null])
+  guide = false
+  run(1.9, 3.9)
+  expect(strum).toHaveBeenCalledTimes(3)
+  vi.useRealTimers()
+})
+
 it('accompagne un exercice : décompte toujours audible, arpège corde par corde, mélodie en boucle, sons coupés à la demande', () => {
   const { strum, finish } = slowSounds()
   const pluck = vi.spyOn(audio, 'pluck').mockImplementation(() => {})

@@ -111,6 +111,8 @@ function DrillPlayer({ univers, exercice }: { univers?: string; exercice?: strin
             body={drill.body}
             goal={drill.goal}
             illustration={drill.illustration}
+            stages={drill.stages}
+            why={drill.why}
             seconds={drill.seconds}
             click={drill.click}
             notation={notation}
