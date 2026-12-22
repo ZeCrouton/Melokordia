@@ -11,12 +11,12 @@ import { ListenButton, MutedNotice, TempoControl } from './controls'
 const COUNTS = ['1', 'et', '2', 'et', '3', 'et', '4', 'et']
 
 /** `compact` : sans tempo, les temps ne sont écrits qu'une fois, et le manche ne montre que les cases jouées. Une mélodie à écouter et à suivre : la note jouée s'allume sur le manche et dans le tableau des cordes et des cases. */
-export function MelodyPlayer({ melody, frets, marks, notation, leftHanded, compact = false }: { melody: Melody; frets: number; marks: (Pos & { finger?: number })[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
+export function MelodyPlayer({ melody, frets, marks, notation, leftHanded, compact = false, follow }: { follow?: string; melody: Melody; frets: number; marks: (Pos & { finger?: number })[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
   const id = useId()
   const { getBpm } = useBpm()
   const t = useTransport()
   const playing = t.playing === id
-  const step = playing && t.slot >= 0 ? t.chord * 8 + t.slot : -1
+  const step = (playing || t.playing === follow) && t.chord >= 0 && t.slot >= 0 ? t.chord * 8 + t.slot : -1
   // Une case vide laisse sonner la note précédente : elle reste allumée.
   const sounding = step < 0 ? undefined : melody.slice(0, step + 1).findLast((p) => p !== null)
   const bars = Array.from({ length: Math.ceil(melody.length / 8) }, (_, b) => melody.slice(b * 8, b * 8 + 8))
@@ -65,13 +65,13 @@ export function MelodyPlayer({ melody, frets, marks, notation, leftHanded, compa
           </tbody>
         </table>
       ))}
-      <ListenButton
+      {follow === undefined && <ListenButton
         label="Écouter"
         playing={playing}
         onPlay={() => transport.start({ id, bpm: getBpm, metronome: true, melody, bars: bars.length })}
         onStop={() => transport.stop()}
         className="w-full tight:hidden"
-      />
+      />}
       {!compact && <TempoControl />}
       <MutedNotice />
     </div>

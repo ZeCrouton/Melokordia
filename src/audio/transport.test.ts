@@ -76,3 +76,38 @@ it('ne démarre pas une grille arrêtée pendant le chargement', () => {
   finish()
   expect(strum).not.toHaveBeenCalled()
 })
+
+it('accompagne un exercice : décompte toujours audible, arpège corde par corde, mélodie en boucle, sons coupés à la demande', () => {
+  const { strum, finish } = slowSounds()
+  const pluck = vi.spyOn(audio, 'pluck').mockImplementation(() => {})
+  const note = vi.spyOn(audio, 'note').mockImplementation(() => {})
+  const click = vi.spyOn(audio, 'click').mockImplementation(() => {})
+  const clock = vi.spyOn(audio, 'now').mockReturnValue(0)
+  vi.useFakeTimers()
+  // Une mesure dure 2 s à 120 battements par minute.
+  const run = (from: number, to: number) => {
+    for (let t = from; t < to; t += 0.05) {
+      clock.mockReturnValue(t)
+      vi.advanceTimersByTime(25)
+    }
+  }
+  let backing = true
+  const base = { id: 'p', bpm: () => 120, metronome: () => false, accompany: () => backing, countIn: true }
+  transport.start({ ...base, chords: ['Em'], pattern: ['6', '-', '3', '-', '2', '-', '1', '-'] })
+  finish()
+  run(0, 3.9)
+  expect(click).toHaveBeenCalledTimes(4)
+  expect(pluck.mock.calls.map((c) => c.slice(0, 2))).toEqual([[6, 0], [3, 0], [2, 0], [1, 0]])
+  backing = false
+  run(3.9, 6)
+  expect(pluck).toHaveBeenCalledTimes(4)
+  expect(transport.getState().playing).toBe('p')
+  expect(strum).not.toHaveBeenCalled()
+  backing = true
+  clock.mockReturnValue(0)
+  transport.start({ ...base, countIn: false, melody: [{ string: 3, fret: 5 }, ...Array(7).fill(null)] })
+  finish()
+  run(0, 3.9)
+  expect(note).toHaveBeenCalledTimes(2)
+  vi.useRealTimers()
+})

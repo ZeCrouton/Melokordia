@@ -31,6 +31,8 @@ Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engi
 - Jouer passe avant répondre : chaque thème a au moins quatre exercices guitare en main, choisis librement dans la page Exercices (testé). Une nouvelle leçon en apporte au moins deux si la matière s'y prête.
 - Son critère de réussite se constate sans aide : un nombre de fois, une durée, un résultat audible. C'est l'élève qui juge.
 - Pendant le minuteur, l'écran se regarde les mains prises : le schéma et le temps ensemble, le but juste en dessous. Un nouveau schéma doit tenir au-dessus du temps en 390 × 844 et en 360 × 640. Les consignes se lisent avant.
+- Un exercice qui enchaîne des accords ou des cordes précises montre sa grille (`grille`), pas seulement son rythme : c'est elle qui s'allume pendant le jeu et que l'application peut accompagner. Avec un capodastre, ajouter `seul`, sinon l'accompagnement sonne plus grave que l'élève.
+- Un geste d'écart ou de barré s'apprend en case 5, où la corde est plus souple, puis descend vers la tête.
 - La séance est recommandée, jamais obligatoire, et ne donne pas d'XP.
 
 ## Exactitude

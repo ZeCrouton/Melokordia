@@ -21,11 +21,11 @@ export const ACCORDS_SUITE: Lesson[] = [
       info('Où poser les doigts', [
         'Annulaire (3) : corde 5, case 3. Majeur (2) : corde 4, case 2. Index (1) : corde 2, case 1.',
         'Les cordes 3 et 1 restent à vide : on les gratte sans doigt dessus.',
-      ]),
+      ], { kind: 'chord', chord: 'C' }),
       info('Les erreurs fréquentes', [
         'Garde tes doigts en petite arche. Si l’index est à plat, il touche la corde 1 ou la corde 3 et les étouffe.',
         'N’oublie pas la croix : le socle de {c:C} est la note de la corde 5, case 3, qui donne son nom à l’accord. Si la corde 6 sonne, une autre note passe à la basse et {c:C} perd sa fondamentale en bas. Commence ton geste à la corde 5.',
-      ]),
+      ], { kind: 'chord', chord: 'C' }),
       chord(
         'Place tes doigts pour {c:C}.',
         'C',
@@ -61,11 +61,11 @@ export const ACCORDS_SUITE: Lesson[] = [
       info('Où poser les doigts', [
         'Majeur (2) : corde 6, case 3. Index (1) : corde 5, case 2. Annulaire (3) : corde 1, case 3.',
         'Pose d’abord le majeur et l’index, côte à côte sur les cordes 6 et 5, puis l’annulaire sur la corde 1 : les deux doigts les plus proches te servent de repère pour placer le troisième.',
-      ]),
+      ], { kind: 'chord', chord: 'G' }),
       info('Les erreurs fréquentes', [
         'Ouvre bien la main : l’écart entre le majeur et l’annulaire est grand. Garde le pouce derrière le manche.',
         'Fais attention à ce que l’index ne touche pas la corde 4 : elle doit sonner à vide.',
-      ]),
+      ], { kind: 'chord', chord: 'G' }),
       chord(
         'Place tes doigts pour {c:G}.',
         'G',
@@ -101,11 +101,11 @@ export const ACCORDS_SUITE: Lesson[] = [
       info('Où poser les doigts', [
         'Index (1) : corde 3, case 2. Majeur (2) : corde 1, case 2. Annulaire (3) : corde 2, case 3.',
         'La corde 4 est jouée à vide.',
-      ]),
+      ], { kind: 'chord', chord: 'D' }),
       info('Les erreurs fréquentes', [
         'Garde les trois doigts serrés, côte à côte, comme un petit triangle.',
         'Pour ne pas gratter les cordes 6 et 5, commence ton coup de médiator sur la corde 4.',
-      ]),
+      ], { kind: 'chord', chord: 'D' }),
       choice(
         'Tu grattes {c:D} depuis la corde 6 et l’accord sonne brouillé. Pourquoi ?',
         'La corde 6 joue une note étrangère à l’accord, et la corde 5 déplace la basse : il faut commencer à la corde 4',
@@ -152,11 +152,11 @@ export const ACCORDS_SUITE: Lesson[] = [
       info('Où poser les doigts', [
         'Majeur (2) : corde 5, case 2. Annulaire (3) : corde 4, case 2. Index (1) : corde 3, case 1.',
         'Les cordes 6, 2 et 1 sont jouées à vide.',
-      ]),
+      ], { kind: 'chord', chord: 'E' }),
       info('La petite différence', [
         'Entre {c:Em} et {c:E}, un seul doigt change : l’index sur la corde 3. Ce petit changement transforme le son : la note de la corde 3 monte d’un demi-ton. C’est elle qui décide si l’accord est mineur ({c:Em}, plus sombre) ou majeur ({c:E}, plus lumineux).',
         'Joue-les l’un après l’autre pour entendre la différence.',
-      ]),
+      ], { kind: 'chords', chords: ['Em', 'E'] }),
       choice(
         'Tu veux jouer {c:E}, mais tu entends {c:Em}. Que vérifies-tu ?',
         'L’index, sur la corde 3, case 1',

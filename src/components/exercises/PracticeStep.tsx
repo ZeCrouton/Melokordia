@@ -4,6 +4,7 @@ import { transport } from '../../audio/transport'
 import { ListenButton, MutedNotice, TempoControl } from '../audio/controls'
 import { withNotes } from '../../content/notes'
 import type { Illustration } from '../../content/types'
+import type { TransportConfig } from '../../audio/transport'
 import { duration } from '../../engine/stats'
 import type { Notation } from '../../storage/schema'
 import { PlayIcon } from '../icons'
@@ -11,6 +12,14 @@ import { Mascot } from '../Mascot'
 import { Picture } from '../Picture'
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+
+/** Ce que l'écran suit pendant le jeu, et ce que l'application peut jouer avec l'élève. Sans accord précis (cordes à vide, étouffées), elle ne joue rien. */
+function trackOf(it?: Illustration): { track: Pick<TransportConfig, 'pattern' | 'chords' | 'melody'>; playable: boolean } {
+  if (it?.kind === 'grille') return { track: { pattern: it.pattern, chords: it.chords }, playable: !it.seul }
+  if (it?.kind === 'melodie') return { track: { melody: it.melody }, playable: true }
+  if (it?.kind === 'strum') return { track: { pattern: it.pattern, chords: it.chord && [it.chord] }, playable: !!it.chord }
+  return { track: {}, playable: false }
+}
 
 /** Garde l'écran allumé pendant `on` : les deux mains sont sur la guitare. Sans effet si le navigateur ne sait pas faire. */
 function useScreenOn(on: boolean) {
@@ -24,6 +33,7 @@ function useScreenOn(on: boolean) {
 /**
  * « À toi de jouer » : l'application ne peut pas entendre la guitare, c'est donc l'élève qui dit qu'il a essayé.
  * Un minuteur facultatif sert à jouer en boucle pendant un temps donné, sans jamais bloquer ni pénaliser.
+ * Le minuteur part après une mesure de décompte, le temps de placer les mains.
  * Pendant le minuteur, il ne reste que ce qui se regarde en jouant : le schéma, le but et le temps, toujours visible en bas.
  * En séance de travail (`onJudge`), l'élève dit en plus si l'exercice est acquis.
  */
@@ -62,13 +72,22 @@ export function PracticeStep({
   const [left, setLeft] = useState<number | null>(null)
   const [paused, setPaused] = useState(false)
   const [withClick, setWithClick] = useState(click)
+  const { track, playable } = trackOf(illustration)
+  // En leçon, l'application joue avec l'élève ; en séance il se juge, il doit donc s'entendre seul.
+  const [backing, setBacking] = useState(playable && !onJudge)
+  const sound = useRef({ click, backing: playable && !onJudge })
+  /** Le décompte est passé : le temps court. */
+  const [ready, setReady] = useState(false)
+  const [silentCount, setSilentCount] = useState(1)
   const { getBpm } = useBpm()
   const t2 = useTransport()
   const clickId = `pratique-${title}`
   const clicking = t2.playing === clickId
-  const running = left !== null && left > 0 && !paused
-  useScreenOn(running)
   const playing = left !== null
+  const active = playing && left > 0 && !paused
+  const running = active && ready
+  const counting = active && !ready
+  useScreenOn(active)
   const card = useRef<HTMLElement>(null)
   const pauseButton = useRef<HTMLButtonElement>(null)
 
@@ -85,6 +104,14 @@ export function PracticeStep({
   }, [left])
   useEffect(() => () => transport.stop(), [])
 
+  // Avec du son, le décompte suit le métronome ; sans lui, il avance chaque seconde.
+  if (counting && clicking && t2.chord >= 0) setReady(true)
+  useEffect(() => {
+    if (!counting || clicking) return
+    const id = window.setTimeout(() => (silentCount < 4 ? setSilentCount(silentCount + 1) : setReady(true)), 1000)
+    return () => window.clearTimeout(id)
+  }, [counting, clicking, silentCount])
+
   useEffect(() => {
     if (!running) return
     const id = window.setTimeout(() => setLeft((l) => (l === null ? l : l - 1)), 1000)
@@ -92,10 +119,23 @@ export function PracticeStep({
   }, [running, left])
 
   const startClick = () => transport.start({ id: clickId, bpm: getBpm, metronome: true })
+  const startTrack = (countIn: boolean) =>
+    transport.start({ id: clickId, bpm: getBpm, metronome: () => sound.current.click, accompany: () => sound.current.backing, ...track, countIn })
   const play = () => {
     setPaused(false)
+    setReady(false)
+    setSilentCount(1)
     if (left === null) setLeft(seconds ?? null)
-    if (withClick) startClick()
+    if (withClick || backing) startTrack(true)
+    else transport.stop()
+  }
+  /** Pendant le jeu, les deux cases agissent tout de suite, sans repartir au début de la grille. */
+  const setSound = (kind: 'click' | 'backing', on: boolean) => {
+    sound.current = { ...sound.current, [kind]: on }
+    ;(kind === 'click' ? setWithClick : setBacking)(on)
+    if (!active) return
+    if (!sound.current.click && !sound.current.backing) transport.stop()
+    else if (!clicking) startTrack(!ready)
   }
   const pause = () => {
     setPaused(true)
@@ -114,7 +154,7 @@ export function PracticeStep({
       <h1 ref={headingRef} tabIndex={-1} className={`${playing ? 'text-2xl tight:text-lg' : 'text-3xl'} outline-none`}>
         {t(title)}
       </h1>
-      {illustration && <Picture it={illustration} notation={notation} leftHanded={leftHanded} compact={seconds !== undefined} />}
+      {illustration && <Picture it={illustration} notation={notation} leftHanded={leftHanded} compact={seconds !== undefined} follow={playing ? clickId : undefined} />}
       {!playing && instructions}
       {goal && (
         <p className="rounded-2xl border-[3px] border-ink bg-sky p-3 text-lg font-semibold leading-snug">
@@ -132,16 +172,15 @@ export function PracticeStep({
         <div className="flex flex-col gap-3">
           <TempoControl />
           <label className="flex items-center gap-3 font-semibold">
-            <input type="checkbox" className="size-6 accent-[var(--color-ink)]" checked={withClick} onChange={(e) => {
-              setWithClick(e.target.checked)
-              // Pendant le minuteur, la case agit tout de suite.
-              if (running) {
-                if (e.target.checked) startClick()
-                else transport.stop()
-              }
-            }} />
-            Jouer avec le métronome pendant le minuteur
+            <input type="checkbox" className="size-6 accent-[var(--color-ink)]" checked={withClick} onChange={(e) => setSound('click', e.target.checked)} />
+            Jouer avec le métronome
           </label>
+          {playable && (
+            <label className="flex items-center gap-3 font-semibold">
+              <input type="checkbox" className="size-6 accent-[var(--color-ink)]" checked={backing} onChange={(e) => setSound('backing', e.target.checked)} />
+              L’application joue avec moi
+            </label>
+          )}
           {left === null && <ListenButton label="Écouter le métronome" playing={clicking} onPlay={startClick} onStop={() => transport.stop()} />}
           <MutedNotice />
         </div>
@@ -160,8 +199,15 @@ export function PracticeStep({
               <span className="beat shrink-0" data-beat={t2.slot < 0 ? undefined : Math.floor(t2.slot / 2)}>
                 <Mascot size={42} decorative />
               </span>
-              <p role="timer" className="font-display text-4xl font-bold tabular-nums">
-                {clock(left)}
+              <p role="timer" className="font-display text-4xl font-bold leading-none tabular-nums">
+                {ready ? (
+                  clock(left)
+                ) : (
+                  <>
+                    <span className="block whitespace-nowrap text-sm font-semibold leading-tight">Prépare-toi</span>
+                    {clicking ? Math.floor(Math.max(0, t2.slot) / 2) + 1 : silentCount}
+                  </>
+                )}
               </p>
               <button ref={pauseButton} type="button" className="btn-soft flex-1" onClick={paused ? play : pause}>
                 {paused ? 'Reprendre' : 'Pause'}
@@ -171,7 +217,7 @@ export function PracticeStep({
           <p role="status" className={left === 0 ? 'text-center font-display text-2xl font-bold' : 'sr-only'}>
             {left === 0 ? 'Temps écoulé' : ''}
           </p>
-          {!running && (onJudge ? (
+          {!active && (onJudge ? (
             <div className="flex gap-3">
               <button type="button" className="btn-soft flex-auto whitespace-nowrap !px-2" onClick={() => onJudge(false, seconds - left)}>
                 À retravailler

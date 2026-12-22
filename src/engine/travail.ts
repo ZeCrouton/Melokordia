@@ -1,7 +1,7 @@
 import { chordById } from '../content/chords'
 import type { ChordId } from '../content/chords'
 import { LESSONS } from '../content/lessons'
-import { POP_FOLK, TEMPS } from '../content/lessons/rythme'
+import { POP_FOLK, TEMPS, UN_COUP } from '../content/lessons/rythme'
 import { GRILLES, LESSON_DRILLS, MORE_PAIRS, PARTNER } from '../content/travail'
 import type { Drill } from '../content/travail'
 import { UNIVERSES } from '../content/universes'
@@ -59,7 +59,7 @@ const changeDrill = (a: ChordId, b: ChordId): Drill => ({
     'Quand huit changements de suite sont réussis, accélère de 5 battements par minute.',
   ],
   goal: 'Huit changements de suite à temps, avec un accord net à l’arrivée.',
-  illustration: { kind: 'chords', chords: [a, b] },
+  illustration: { kind: 'grille', chords: [a, b], pattern: UN_COUP },
   seconds: 120,
   click: true,
   chords: [a, b],

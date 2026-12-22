@@ -3,6 +3,8 @@ import { choice, info, practice, strum } from './helpers'
 
 export const TEMPS: ('D' | 'U' | '-')[] = ['D', '-', 'D', '-', 'D', '-', 'D', '-']
 export const BAS_HAUT: ('D' | 'U' | '-')[] = ['D', 'U', 'D', 'U', 'D', 'U', 'D', 'U']
+/** Un seul coup, sur le premier temps : le reste de la mesure sert à changer d'accord. */
+export const UN_COUP: ('D' | 'U' | '-')[] = ['D', '-', '-', '-', '-', '-', '-', '-']
 export const POP_FOLK: ('D' | 'U' | '-')[] = ['D', '-', 'D', 'U', '-', 'U', 'D', 'U']
 
 /** Univers 4 : le rythme. Les schémas montrent une mesure à 4 temps, découpée en 8 : 1 et 2 et 3 et 4 et. */
@@ -16,8 +18,8 @@ export const RYTHME: Lesson[] = [
     steps: [
       info('Le battement régulier', [
         'Dans une chanson, il y a un battement régulier, comme un cœur. On l’appelle la pulsation.',
-        'Tu la reconnais quand tu tapes du pied en écoutant de la musique.',
-      ]),
+        'Tu la reconnais quand tu tapes du pied en écoutant de la musique. Écoute l’exemple : chaque coup tombe sur un battement.',
+      ], { kind: 'strum', pattern: TEMPS }),
       info(
         'Compter 1, 2, 3, 4',
         [
@@ -71,7 +73,7 @@ export const RYTHME: Lesson[] = [
       info(
         'Vers le bas, vers le haut',
         [
-          'Gratter vers le bas, c’est aller de la corde 6 vers la corde 1. Gratter vers le haut, c’est revenir de la corde 1 vers la corde 6.',
+          'Gratter vers le bas, c’est aller de la corde 6 vers la corde 1. Gratter vers le haut, c’est revenir de la corde 1 vers la corde 6. En remontant, trois ou quatre cordes fines suffisent : chercher à toutes les toucher fait accrocher le médiator.',
           'Sur nos schémas : flèche rouge vers le bas, flèche bleue vers le haut.',
         ],
         { kind: 'strum', pattern: BAS_HAUT },
@@ -79,11 +81,11 @@ export const RYTHME: Lesson[] = [
       info('Les « et » entre les temps', [
         'Entre deux battements, on peut jouer un coup de plus. On compte alors : 1 et 2 et 3 et 4 et.',
         'Les chiffres tombent sur les battements, on les appelle les temps. Les « et » tombent entre deux : ce sont les contretemps.',
-      ]),
+      ], { kind: 'strum', pattern: BAS_HAUT }),
       info('La main ne s’arrête jamais', [
         'Astuce de guitaristes : ta main descend sur les chiffres et remonte sur les « et », même quand tu ne grattes pas.',
         'Elle balance toujours, comme un pendule. Ce mouvement continu est ton horloge interne : tes coups tombent au bon endroit parce que ta main ne s’arrête jamais, même quand elle ne touche pas les cordes.',
-      ]),
+      ], { kind: 'strum', pattern: TEMPS }),
       choice(
         'Tu joues un coup sur le 2 et un autre sur le « et » qui suit. Dans quel sens grattes-tu le second ?',
         'Vers le haut, au moment où la main remonte',
@@ -151,7 +153,7 @@ export const RYTHME: Lesson[] = [
           'Pose {c:Em}. Joue le motif pop-folk, mesure après mesure, en comptant 1 et 2 et 3 et 4 et.',
           'Si tu te perds, reviens au motif simple : un coup vers le bas sur chaque temps.',
         ],
-        { kind: 'strum', pattern: POP_FOLK },
+        { kind: 'strum', pattern: POP_FOLK, chord: 'Em' },
         90,
       ),
     ],

@@ -1,5 +1,10 @@
 import type { Lesson } from '../types'
+import type { StringNo } from '../../engine/fretboard'
+import type { Illustration } from '../types'
 import { choice, info, practice } from './helpers'
+
+/** L'index couché sur les six cordes en case 5, là où la corde s'enfonce le plus facilement. */
+const BARRE_5: Illustration = { kind: 'fretboard', first: 4, frets: 7, marks: ([6, 5, 4, 3, 2, 1] as StringNo[]).map((string) => ({ string, fret: 5, finger: 1 })) }
 
 /** Univers 6 : pour aller plus loin. La suite est dans perfectionnement.ts. */
 export const PROGRESSER: Lesson[] = [
@@ -17,10 +22,10 @@ export const PROGRESSER: Lesson[] = [
       info(
         'Un exemple sur {c:Em}',
         [
-          'Pose {c:Em}. Joue la corde 6, puis la corde 3, puis la corde 2, puis la corde 1, calmement, l’une après l’autre.',
+          'Pose {c:Em}. Joue la corde 6, puis la corde 3, puis la corde 2, puis la corde 1, calmement, l’une après l’autre. Sous l’accord, chaque chiffre est la corde à jouer.',
           'Laisse les notes résonner ensemble : n’étouffe pas la corde précédente.',
         ],
-        { kind: 'chord', chord: 'Em' },
+        { kind: 'grille', chords: ['Em'], pattern: ['6', '-', '3', '-', '2', '-', '1', '-'] },
       ),
       choice(
         'Pour que ton arpège sonne comme une cascade, que fais-tu des notes déjà jouées ?',
@@ -39,7 +44,7 @@ export const PROGRESSER: Lesson[] = [
           'Pose {c:Em}. Avec le médiator, joue les cordes 6, 3, 2, puis 3 : une note à chaque temps, en comptant 1, 2, 3, 4. Recommence en boucle, sans te presser.',
           'Garde les doigts posés pour que les notes résonnent ensemble.',
         ],
-        { kind: 'chord', chord: 'Em' },
+        { kind: 'grille', chords: ['Em'], pattern: ['6', '-', '3', '-', '2', '-', '3', '-'] },
         60,
       ),
     ],
@@ -54,7 +59,7 @@ export const PROGRESSER: Lesson[] = [
       info('Un doigt pour toutes les cordes', [
         'Pour un accord barré, l’index se pose en travers de toutes les cordes, dans la même case, sur son côté (le bord du côté du pouce).',
         'Ce doigt joue le rôle de la grosse barre du haut : il permet de jouer la même forme d’accord ailleurs sur le manche.',
-      ]),
+      ], BARRE_5),
       info(
         'Un premier barré, en case 1',
         [
@@ -82,21 +87,11 @@ export const PROGRESSER: Lesson[] = [
       practice(
         'Teste ton index',
         [
-          'Pose ton index en travers des 6 cordes, sur son côté, case 1, près de la barre. Gratte les cordes une par une : lesquelles sonnent mal ?',
+          'Pose ton index en travers des 6 cordes, sur son côté, case 5, près de la barre. Gratte les cordes une par une : lesquelles sonnent mal ?',
+          'On commence en case 5 parce que la corde y est plus facile à enfoncer qu’en case 1, tout près de la grosse barre du haut. Tu descendras d’une case à la fois.',
           'Penche légèrement l’index sur le côté, et appuie un peu plus fort là où ça grésille. Fais des pauses.',
         ],
-        {
-          kind: 'fretboard',
-          frets: 4,
-          marks: [
-            { string: 6, fret: 1, finger: 1 },
-            { string: 5, fret: 1, finger: 1 },
-            { string: 4, fret: 1, finger: 1 },
-            { string: 3, fret: 1, finger: 1 },
-            { string: 2, fret: 1, finger: 1 },
-            { string: 1, fret: 1, finger: 1 },
-          ],
-        },
+        BARRE_5,
         undefined,
       ),
     ],

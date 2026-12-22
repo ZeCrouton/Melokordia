@@ -11,7 +11,9 @@ const SLOT = 40
  */
 export function StrumPattern({ pattern, label = 'Rythmique', active }: { pattern: (Stroke | null)[]; label?: string; /** Case en cours de lecture (0 à 7), pour suivre le son. */ active?: number }) {
   const W = SLOT * 8 + 8
-  const spoken = pattern.map((p, i) => `${COUNTS[i]} ${p === 'D' ? 'bas' : p === 'U' ? 'haut' : p === '-' ? 'pause' : p === 'B1' ? 'première basse' : p === 'B2' ? 'deuxième basse' : 'vide'}`).join(', ')
+  // Une seule basse par mesure : inutile de la numéroter.
+  const alternate = pattern.includes('B2')
+  const spoken = pattern.map((p, i) => `${COUNTS[i]} ${p === 'D' ? 'bas' : p === 'U' ? 'haut' : p === '-' ? 'pause' : p === 'B1' ? (alternate ? 'première basse' : 'basse') : p === 'B2' ? 'deuxième basse' : p ? `corde ${p}` : 'vide'}`).join(', ')
   return (
     <svg viewBox={`0 0 ${W} 112`} className="mx-auto block w-full max-w-sm tight:max-w-60" role="img" aria-label={`${label} : ${spoken}`}>
       {pattern.map((p, i) => {
@@ -25,9 +27,9 @@ export function StrumPattern({ pattern, label = 'Rythmique', active }: { pattern
             <rect x={cx - SLOT / 2 + 3} y="34" width={SLOT - 6} height="70" rx="12" fill={active === i ? '#ffd23f' : p === null ? 'none' : '#fff'} stroke={INK} strokeWidth={p === null ? 2 : 3} strokeDasharray={p === null ? '5 5' : undefined} />
             {p === 'D' && <path d={`M${cx} 46v36m-11-12 11 14 11-14`} stroke="#ff5a5f" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />}
             {p === 'U' && <path d={`M${cx} 92V56m-11 12 11-14 11 14`} stroke="#4cc9f0" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />}
-            {(p === 'B1' || p === 'B2') && (
+            {p && !'DU-'.includes(p) && (
               <text x={cx} y="76" textAnchor="middle" fontFamily="'Fredoka Variable', sans-serif" fontWeight="700" fontSize="20" fill={INK}>
-                {p}
+                {p === 'B1' && !alternate ? 'B' : p}
               </text>
             )}
             {p === '-' && <path d={`M${cx - 8} 70h16`} stroke="#8277b8" strokeWidth="5" strokeLinecap="round" />}

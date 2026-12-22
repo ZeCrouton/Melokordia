@@ -7,8 +7,8 @@ export type GuitarPart = 'tete' | 'mecaniques' | 'manche' | 'frettes' | 'caisse'
 /** Un coup de main droite : D = vers le bas, U = vers le haut, - = on ne gratte pas. */
 export type Strum = 'D' | 'U' | '-'
 
-/** Un coup d'accompagnement : B1 et B2 sont les deux basses d'un accord, jouées seules. */
-export type Stroke = Strum | 'B1' | 'B2'
+/** Un coup d'accompagnement : B1 et B2 sont les deux basses d'un accord, jouées seules ; un chiffre est une corde jouée seule, pour un arpège. */
+export type Stroke = Strum | 'B1' | 'B2' | '1' | '2' | '3' | '4' | '5' | '6'
 
 /** Une note par croche, huit par mesure ; null laisse sonner la note précédente. */
 export type Melody = (Pos | null)[]
@@ -17,13 +17,14 @@ export type Illustration =
   | { kind: 'parts'; highlight?: GuitarPart[] }
   | { kind: 'strings'; highlight?: 1 | 2 | 3 | 4 | 5 | 6 }
   | { kind: 'chord'; chord: ChordId; hideName?: boolean }
-  | { kind: 'fretboard'; frets: number; marks: (Pos & { label?: string; finger?: number })[]; names?: boolean }
+  /** `first` : première case montrée, pour un schéma plus loin sur le manche. */
+  | { kind: 'fretboard'; first?: number; frets: number; marks: (Pos & { label?: string; finger?: number })[]; names?: boolean }
   /** Plusieurs accords côte à côte. */
   | { kind: 'chords'; chords: ChordId[] }
   /** Une mesure à 4 temps découpée en 8 : 1 et 2 et 3 et 4 et. */
   | { kind: 'strum'; pattern: Stroke[]; chord?: ChordId }
   /** Une grille : un accord par mesure, avec une rythmique, qu'on peut écouter. */
-  | { kind: 'grille'; chords: ChordId[]; pattern: Stroke[] }
+  | { kind: 'grille'; chords: ChordId[]; pattern: Stroke[]; /** L'élève joue avec un capodastre : l'application, qui joue sans, ne l'accompagne pas. */ seul?: true }
   /** Une mélodie à écouter. `marks` : toutes les notes de la position, avec leur doigt. */
   | { kind: 'melodie'; melody: Melody; frets: number; marks: (Pos & { finger: number })[] }
   /** Une forme d'accord jouée derrière un capodastre, à comparer avec la même forme sans lui. */

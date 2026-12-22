@@ -1,4 +1,5 @@
 import { basses, chordById } from '../content/chords'
+import type { StringNo } from '../engine/fretboard'
 import type { ChordId } from '../content/chords'
 import type { Melody, Stroke } from '../content/types'
 import { audio } from './engine'
@@ -9,7 +10,9 @@ export interface TransportConfig {
   id: string
   bpm: () => number
   /** Clic de métronome sur chaque temps. */
-  metronome: boolean
+  metronome: boolean | (() => boolean)
+  /** Accords ou mélodie audibles ? Sans eux, l'affichage suit quand même la mesure. Oui par défaut. */
+  accompany?: () => boolean
   /** Rythmique de 8 pas par mesure ; sans elle, seul le métronome sonne. */
   pattern?: Stroke[]
   /** Mélodie jouée note par note, à la place des accords. */
@@ -57,6 +60,9 @@ class Transport {
     if (!audio.ensure()) return
     const chords = cfg.chords?.length ? cfg.chords : (['Em'] as ChordId[])
     this.set({ playing: cfg.id, slot: -1, chord: cfg.countIn ? -1 : 0 })
+    const clicks = () => (typeof cfg.metronome === 'function' ? cfg.metronome() : cfg.metronome)
+    const audible = cfg.accompany ?? (() => true)
+    const melodyBars = Math.ceil((cfg.melody?.length ?? 0) / STEPS_PER_BAR)
     const scheduler = new Scheduler({
       now: () => audio.now(),
       bpm: cfg.bpm,
@@ -68,16 +74,21 @@ class Transport {
           return
         }
         const slot = step % STEPS_PER_BAR
-        const chordIdx = bar < 0 ? -1 : cfg.melody ? bar : bar % chords.length
-        const stroke = bar < 0 ? undefined : cfg.pattern?.[slot]
+        const chordIdx = bar < 0 ? -1 : bar % (cfg.melody ? melodyBars : chords.length)
+        const stroke = bar < 0 || !audible() ? undefined : cfg.pattern?.[slot]
         if (stroke === 'D' || stroke === 'U') audio.strum(chords[chordIdx], stroke, time, { top: cfg.pattern?.includes('B1') ? 3 : 6 })
         if (stroke === 'B1' || stroke === 'B2') {
           const bass = basses(chordById(chords[chordIdx]))[stroke === 'B1' ? 0 : 1]
           audio.pluck(bass.string, bass.fret, time)
         }
-        const note = bar < 0 ? null : cfg.melody?.[bar * STEPS_PER_BAR + slot]
+        if (stroke && /^[1-6]$/.test(stroke)) {
+          const fret = chordById(chords[chordIdx]).frets[6 - Number(stroke)]
+          if (fret >= 0) audio.pluck(Number(stroke) as StringNo, fret, time)
+        }
+        const note = bar < 0 || !audible() ? null : cfg.melody?.[chordIdx * STEPS_PER_BAR + slot]
         if (note) audio.note(note.string, note.fret, time)
-        if (cfg.metronome && slot % 2 === 0) audio.click(slot === 0, time)
+        // Le décompte s'entend toujours : c'est lui qui donne le départ.
+        if ((bar < 0 || clicks()) && slot % 2 === 0) audio.click(slot === 0, time)
         // L'affichage suit le son : on le met à jour à l'heure exacte du pas, pas au moment où il a été programmé.
         this.visual.push(window.setTimeout(() => this.set({ playing: cfg.id, slot, chord: chordIdx }), Math.max(0, (time - audio.now()) * 1000)))
       },
@@ -87,7 +98,7 @@ class Transport {
       // Arrêté ou remplacé pendant le chargement des sons : on ne démarre pas.
       if (this.scheduler === scheduler) scheduler.start()
     }
-    if (cfg.pattern || cfg.melody) audio.whenReady(begin)
+    if ((cfg.pattern || cfg.melody) && audible()) audio.whenReady(begin)
     else begin()
   }
 

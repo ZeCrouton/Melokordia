@@ -5,14 +5,24 @@ const INK = '#1d1347'
 const SUN = '#ffd23f'
 const GRAPE = '#7b5cff'
 
+/** Les six cordes, de la 6 à la 1 : leur place sur le manche et la mécanique où chacune s'enroule. */
+const CORDES = [
+  { x: 101, px: 95, py: 38 },
+  { x: 104.6, px: 96, py: 26 },
+  { x: 108.2, px: 98, py: 14 },
+  { x: 111.8, px: 122, py: 14 },
+  { x: 115.4, px: 124, py: 26 },
+  { x: 119, px: 125, py: 38 },
+]
+
 const LABELS: Record<GuitarPart, { text: string; ax: number; ay: number; y: number }> = {
   mecaniques: { text: 'Mécaniques', ax: 144, ay: 14, y: 12 },
   tete: { text: 'Tête', ax: 130, ay: 32, y: 40 },
   manche: { text: 'Manche', ax: 122, ay: 84, y: 84 },
   frettes: { text: 'Frettes', ax: 122, ay: 118, y: 122 },
-  caisse: { text: 'Caisse', ax: 150, ay: 176, y: 178 },
-  rosace: { text: 'Rosace', ax: 132, ay: 226, y: 226 },
-  chevalet: { text: 'Chevalet', ax: 130, ay: 260, y: 266 },
+  rosace: { text: 'Rosace', ax: 128, ay: 182, y: 180 },
+  chevalet: { text: 'Chevalet', ax: 132, ay: 239, y: 228 },
+  caisse: { text: 'Caisse', ax: 142, ay: 254, y: 270 },
 }
 
 /**
@@ -51,12 +61,9 @@ export function GuitarParts({
         <circle cx="110" cy="160" r="44" fill={body} />
         <circle cx="110" cy="218" r="54" fill={body} />
 
-        {/* frettes et cordes */}
+        {/* frettes */}
         {[70, 94, 118, 142].map((y) => (
           <line key={y} x1="98" x2="122" y1={y} y2={y} stroke={lit('frettes') ? GRAPE : INK} strokeWidth={lit('frettes') ? 5 : 3} />
-        ))}
-        {[103, 110, 117].map((x) => (
-          <line key={x} x1={x} x2={x} y1="44" y2="154" stroke="#fff" strokeOpacity=".85" strokeWidth="1.6" />
         ))}
 
         {/* mécaniques */}
@@ -68,9 +75,18 @@ export function GuitarParts({
         ))}
 
         {/* rosace et chevalet */}
-        <circle cx="110" cy="226" r="22" fill={INK} />
-        <circle cx="110" cy="226" r="27" fill="none" stroke={lit('rosace') ? SUN : '#fff'} strokeOpacity={lit('rosace') ? 1 : 0.85} strokeWidth={lit('rosace') ? 7 : 3.5} />
-        <rect x="90" y="256" width="40" height="9" rx="4" fill={lit('chevalet') ? SUN : INK} stroke={INK} strokeWidth="3" />
+        <circle cx="110" cy="182" r="17" fill={INK} />
+        <circle cx="110" cy="182" r="21" fill="none" stroke={lit('rosace') ? SUN : '#fff'} strokeOpacity={lit('rosace') ? 1 : 0.85} strokeWidth={lit('rosace') ? 7 : 3.5} />
+        <rect x="88" y="235" width="44" height="9" rx="4" fill={lit('chevalet') ? SUN : INK} stroke={INK} strokeWidth="3" />
+
+        {/* cordes, de la mécanique au chevalet, en passant sur la barre du haut du manche */}
+        <line x1="97" x2="123" y1="48" y2="48" stroke={INK} strokeWidth="4" />
+        {CORDES.map(({ x, px, py }, i) => (
+          <g key={x} fill="none" strokeLinejoin="round">
+            <path d={`M${px} ${py}L${x} 48V239`} stroke={INK} strokeOpacity=".35" strokeWidth={2.9 - i * 0.2} />
+            <path d={`M${px} ${py}L${x} 48V239`} stroke="#fff" strokeWidth={1.8 - i * 0.18} />
+          </g>
+        ))}
 
         {/* noms */}
         {labels && (Object.keys(LABELS) as GuitarPart[]).filter(on).map((p) => {
@@ -95,8 +111,8 @@ export function GuitarParts({
               ['tete', <rect key="d" x="90" y="6" width="40" height="44" />],
               ['mecaniques', <rect key="e" x="70" y="4" width="20" height="46" />],
               ['mecaniques', <rect key="f" x="130" y="4" width="20" height="46" />],
-              ['rosace', <circle key="g" cx="110" cy="226" r="28" />],
-              ['chevalet', <rect key="h" x="86" y="250" width="48" height="22" />],
+              ['rosace', <circle key="g" cx="110" cy="182" r="24" />],
+              ['chevalet', <rect key="h" x="84" y="228" width="52" height="24" />],
             ] as [GuitarPart, ReactElement][]).map(([p, shape], i) => (
               <g key={i} role="button" tabIndex={0} aria-label={LABELS[p].text} onClick={() => onPick(p)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onPick(p)}>
                 {shape}

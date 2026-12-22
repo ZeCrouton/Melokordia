@@ -114,7 +114,7 @@ export const MAINS: Lesson[] = [
       info(
         'Le manche monte un peu',
         [
-          'Le manche pointe légèrement vers le haut. Cette inclinaison garde ton poignet gauche dans son axe naturel et ramène les cordes à portée des doigts. Il ne doit pas tomber vers le sol, ni rester à plat.',
+          'Le manche pointe légèrement vers le haut. Cette inclinaison garde dans son axe naturel le poignet de la main qui appuie et ramène les cordes à portée des doigts. Il ne doit pas tomber vers le sol, ni rester à plat.',
           'Ton bras qui gratte retient doucement la caisse. Tes épaules restent détendues.',
         ],
         { kind: 'posture', variant: 'bon' },
@@ -140,7 +140,7 @@ export const MAINS: Lesson[] = [
         { kind: 'posture', variant: 'manche-plat' },
       ),
       choice(
-        'Après dix minutes, tu as mal au bas du dos et tu te penches pour voir ta main gauche. Quelle est la bonne correction ?',
+        'Après dix minutes, tu as mal au bas du dos et tu te penches pour voir la main qui appuie. Quelle est la bonne correction ?',
         'Je redresse le dos et je relève un peu le manche pour garder la main dans mon champ de vision',
         [
           ['Je me penche encore plus', 'En te penchant, tu voûtes le dos : la douleur augmente.'],
@@ -198,17 +198,19 @@ export const MAINS: Lesson[] = [
       practice(
         'Un doigt par case',
         [
-          'Pose le doigt 1 sur la corde 1, case 1. Puis le doigt 2 sur la case 2, le doigt 3 sur la case 3 et le doigt 4 sur la case 4, comme sur le schéma.',
+          'Sur la corde 1, pose le doigt 1 à la case 5, puis le doigt 2 à la case 6, le doigt 3 à la case 7 et le doigt 4 à la case 8, comme sur le schéma. Les chiffres à gauche sont les numéros des cases.',
+          'On commence en case 5 parce que les cases y sont plus étroites et la corde plus souple que près de la tête : la main s’ouvre sans forcer.',
           'Compte à voix haute. Le pouce reste derrière le manche, la main reste détendue. Recommence plusieurs fois, sans te presser.',
         ],
         {
           kind: 'fretboard',
-          frets: 4,
+          first: 5,
+          frets: 8,
           marks: [
-            { string: 1, fret: 1, finger: 1 },
-            { string: 1, fret: 2, finger: 2 },
-            { string: 1, fret: 3, finger: 3 },
-            { string: 1, fret: 4, finger: 4 },
+            { string: 1, fret: 5, finger: 1 },
+            { string: 1, fret: 6, finger: 2 },
+            { string: 1, fret: 7, finger: 3 },
+            { string: 1, fret: 8, finger: 4 },
           ],
         },
       ),
@@ -299,7 +301,7 @@ export const MAINS: Lesson[] = [
         { kind: 'mediator' },
       ),
       info('Un poignet souple', [
-        'Le mouvement vient du poignet, comme quand tu secoues une main mouillée. Le bras reste calme : le poignet est plus rapide et plus précis, et il fatigue moins.',
+        'L’avant-bras monte et descend, et le poignet suit sans se raidir, comme quand tu secoues une main mouillée. L’épaule, elle, reste basse et ne bouge presque pas : un petit mouvement est plus rapide, plus précis et fatigue moins.',
         'Ne serre pas le médiator : une main crispée bloque le poignet et accroche les cordes. Un médiator tenu souplement glisse dessus, et le geste reste fluide.',
       ]),
       part(
@@ -310,11 +312,11 @@ export const MAINS: Lesson[] = [
       ),
       choice(
         'Après quelques minutes, ton avant-bras est crispé et le son est dur. Que fais-tu ?',
-        'Je desserre le médiator et je gratte avec le poignet souple',
+        'Je desserre le médiator et je relâche le poignet',
         [
           ['Je gratte plus fort', 'Plus fort, tu te crispes encore plus et le son devient plus dur.'],
           ['Je serre mieux le médiator', 'Plus tu serres, plus le son est dur.'],
-          ['Je gratte avec tout le bras', 'Le bras entier fatigue vite et manque de précision.'],
+          ['Je gratte depuis l’épaule', 'Un mouvement parti de l’épaule est ample et lourd : il fatigue vite et manque de précision.'],
         ],
         'Un médiator peu serré et un poignet souple donnent un geste léger et un son rond.',
         'Pense à secouer une main mouillée.',

@@ -28,7 +28,7 @@ export const UNIVERSES: Universe[] = [
     color: 'var(--color-u2)',
     order: 2,
     title: 'Bien positionner ses mains',
-    summary: 'Tenir sa guitare, placer ses doigts, découvrir la main droite.',
+    summary: 'Tenir sa guitare, placer ses doigts, découvrir la main qui gratte.',
     string: 5,
     lessonIds: lessonIdsOf('mains'),
   },

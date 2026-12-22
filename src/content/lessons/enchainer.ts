@@ -1,5 +1,6 @@
 import type { Lesson } from '../types'
 import { choice, chord, info, practice } from './helpers'
+import { UN_COUP } from './rythme'
 
 const TEMPS: ('D' | 'U' | '-')[] = ['D', '-', 'D', '-', 'D', '-', 'D', '-']
 const POP_FOLK: ('D' | 'U' | '-')[] = ['D', '-', 'D', 'U', '-', 'U', 'D', 'U']
@@ -18,10 +19,10 @@ export const ENCHAINER: Lesson[] = [
         'Il est normal d’être lent au début : le geste devient automatique à force de répétitions, et la vitesse suit.',
       ]),
       info('Tous les doigts ensemble', [
-        'Pour changer, lève tous les doigts d’un coup et pose-les d’un coup sur le nouvel accord : un seul mouvement se cale plus facilement sur le temps que plusieurs gestes décalés.',
+        'En apprenant un accord, tu posais les doigts l’un après l’autre. Pour changer, lève-les tous d’un coup et pose-les d’un coup sur le nouvel accord : un seul mouvement se cale plus facilement sur le temps que plusieurs gestes décalés.',
         'Si un doigt reste à la même place dans les deux accords, comme le majeur et l’annulaire entre {c:Em} et {c:E}, laisse-le posé.',
         'Regarde où ils vont avant de bouger. Va doucement : la précision d’abord, la vitesse ensuite.',
-      ]),
+      ], { kind: 'chords', chords: ['Em', 'E'] }),
       info(
         'Des accords qui se ressemblent',
         [
@@ -48,7 +49,7 @@ export const ENCHAINER: Lesson[] = [
           'Pose {c:Em}, gratte une fois, compte jusqu’à 4. Change pour {c:Am}, gratte une fois, compte jusqu’à 4. Reviens à {c:Em}.',
           'Recommence sans t’arrêter, vers 60 à 70 battements par minute pour commencer. Si tu bloques, ralentis plutôt que de te presser.',
         ],
-        { kind: 'chords', chords: ['Em', 'Am'] },
+        { kind: 'grille', chords: ['Em', 'Am'], pattern: UN_COUP },
         60,
       ),
       practice(
@@ -57,7 +58,7 @@ export const ENCHAINER: Lesson[] = [
           'Combien de changements entre {c:Em} et {c:Am} fais-tu en 30 secondes ? Note ton chiffre.',
           'Il n’y a aucun objectif : tu cherches seulement à faire un peu mieux que ton dernier essai.',
         ],
-        undefined,
+        { kind: 'chords', chords: ['Em', 'Am'] },
         30,
       ),
     ],
@@ -72,7 +73,7 @@ export const ENCHAINER: Lesson[] = [
       info('Une grille, c’est quoi ?', [
         'Une grille d’accords est la liste des accords d’un morceau, mesure par mesure. Chaque case de la grille est une mesure de 4 temps.',
         'Tu joues l’accord indiqué avec ta rythmique, puis tu passes à l’accord suivant, et ainsi de suite.',
-      ]),
+      ], { kind: 'grille', chords: ['Em', 'Am', 'Em', 'Am'], pattern: TEMPS }),
       info(
         'Une grille très courante',
         [
@@ -103,7 +104,7 @@ export const ENCHAINER: Lesson[] = [
           'Joue la grille {c:Em}, {c:C}, {c:G}, {c:D} avec un coup vers le bas sur chaque temps, un accord par mesure.',
           'Compte à voix haute : 1, 2, 3, 4. Le coup du 4 sonne encore sur l’ancien accord : tes doigts partent juste après et arrivent avant le 1.',
         ],
-        { kind: 'strum', pattern: TEMPS },
+        { kind: 'grille', chords: ['Em', 'C', 'G', 'D'], pattern: TEMPS },
         90,
       ),
       practice(
@@ -112,7 +113,7 @@ export const ENCHAINER: Lesson[] = [
           'Même grille, mais avec le motif pop-folk. Ralentis autant qu’il le faut, et reviens au coup vers le bas sur chaque temps si tu perds le fil au moment de changer.',
           'Garde la main qui balance : le rythme compte plus que la vitesse.',
         ],
-        { kind: 'strum', pattern: POP_FOLK },
+        { kind: 'grille', chords: ['Em', 'C', 'G', 'D'], pattern: POP_FOLK },
         90,
       ),
     ],

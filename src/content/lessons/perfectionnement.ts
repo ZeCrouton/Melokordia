@@ -227,7 +227,7 @@ export const PERFECTIONNEMENT: Lesson[] = [
           'Si tu as un capodastre, joue {c:G}, {c:D}, {c:Em}, {c:C} sans lui, puis avec le capodastre en case 2. Chante ou fredonne par-dessus, et cherche la position la plus confortable pour ta voix.',
           'Si tu n’en as pas, joue la grille normalement. Un capodastre simple suffit pour commencer ; pour une guitare classique, choisis un modèle à barre plate, car son manche est plus large et plat.',
         ],
-        { kind: 'grille', chords: ['G', 'D', 'Em', 'C'], pattern: POP_FOLK },
+        { kind: 'grille', chords: ['G', 'D', 'Em', 'C'], pattern: POP_FOLK, seul: true },
         90,
       ),
     ],
