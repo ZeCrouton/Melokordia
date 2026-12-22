@@ -1,6 +1,7 @@
 import type { StringNo } from '../engine/fretboard'
 import type { ChordId } from './chords'
 import { ALLER_RETOUR, BASSE, CONTRETEMPS, QUESTION, RELANCE, REPONSE, solo, SYNCOPE } from './lessons/perfectionnement'
+import { AU_CLAIR } from './lessons/mains'
 import { BAS_HAUT, POP_FOLK, TEMPS } from './lessons/rythme'
 import type { Illustration, Stroke } from './types'
 
@@ -179,6 +180,20 @@ export const LESSON_DRILLS: LessonDrill[] = [
     why: ['Changer le volume sans changer la vitesse apprend à garder un geste régulier : le poignet reste souple dans les deux cas.'],
     goal: 'Tes coups tombent avec le métronome pendant une minute, même quand le volume change.',
     seconds: 90,
+    click: true,
+    chords: [],
+  },
+  {
+    id: 'au-clair-memoire',
+    lessonId: 'mains-droite',
+    title: 'Au clair de la lune, de mémoire',
+    body: [
+      'Joue l’air une fois en suivant le tableau, puis une fois en regardant seulement ta main, puis une fois en regardant ailleurs. Recommence.',
+      'Si tu bloques, chante la suite avant de la chercher : ton oreille connaît déjà l’air, et elle guide tes doigts vers la bonne corde.',
+    ],
+    goal: 'L’air entier trois fois de suite, sans regarder le tableau ni toucher une corde voisine.',
+    illustration: AU_CLAIR,
+    seconds: 120,
     click: true,
     chords: [],
   },

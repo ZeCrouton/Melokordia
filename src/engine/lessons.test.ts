@@ -6,6 +6,7 @@ import { UNIVERSES } from '../content/universes'
 import { defaultData } from '../storage/schema'
 import { isUnlocked, nextLesson } from './curriculum'
 import { applyLessonResult, exerciseXp, lessonScore } from './progress'
+import { knownChords } from './series'
 import { shuffled } from './shuffle'
 
 describe('contenu des leçons', () => {
@@ -76,6 +77,18 @@ describe('contenu des leçons', () => {
       expect(l.minutes, l.id).toBeLessThanOrEqual(8)
     }
     for (const id of lessonIdsOf('accords')) expect(LESSONS.find((l) => l.id === id)?.steps.some((s) => s.kind === 'practice'), id).toBe(true)
+  })
+  it('termine chaque leçon d’accords par une grille à jouer, avec le nouvel accord et seulement des accords déjà vus', () => {
+    const ids = LESSONS.map((l) => l.id)
+    for (const id of lessonIdsOf('accords')) {
+      const last = LESSONS.find((l) => l.id === id)!.steps.at(-1)!
+      const chords = last.kind === 'practice' && last.illustration?.kind === 'grille' ? last.illustration.chords : []
+      expect(chords.length, id).toBeGreaterThan(0)
+      const known = knownChords(ids.slice(0, ids.indexOf(id) + 1))
+      const before = knownChords(ids.slice(0, ids.indexOf(id)))
+      for (const c of chords) expect(known, `${id} : ${c}`).toContain(c)
+      for (const c of known) if (!before.includes(c)) expect(chords, id).toContain(c)
+    }
   })
   it('relie les leçons à leur univers', () => {
     expect(lessonIdsOf('decouvrir').length).toBe(4)

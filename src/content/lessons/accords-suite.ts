@@ -1,5 +1,6 @@
 import type { Lesson } from '../types'
 import { choice, chord, info, practice } from './helpers'
+import { DEUX_COUPS, TEMPS, UN_COUP } from './rythme'
 
 /** Univers 3, suite : Do, Sol, Ré, Mi majeur, puis une révision. */
 export const ACCORDS_SUITE: Lesson[] = [
@@ -8,7 +9,7 @@ export const ACCORDS_SUITE: Lesson[] = [
     universeId: 'accords',
     title: 'L’accord de {c:C}',
     summary: 'Cinq cordes, trois doigts en diagonale.',
-    minutes: 5,
+    minutes: 7,
     steps: [
       info(
         '{c:C} : cinq cordes',
@@ -41,6 +42,15 @@ export const ACCORDS_SUITE: Lesson[] = [
         { kind: 'chord', chord: 'C' },
         undefined,
       ),
+      practice(
+        '{c:C} et {c:Am}, en musique',
+        [
+          'Joue la grille : un coup sur le 1 de chaque mesure, et deux mesures par accord. La deuxième te laisse le temps de vérifier tes doigts.',
+          'De {c:C} à {c:Am}, l’index et le majeur ne bougent pas. Seul l’annulaire voyage, de la corde 5 à la corde 3 : garde les deux autres posés, ils te servent de repère.',
+        ],
+        { kind: 'grille', chords: ['C', 'C', 'Am', 'Am'], pattern: UN_COUP },
+        90,
+      ),
     ],
   },
   {
@@ -48,7 +58,7 @@ export const ACCORDS_SUITE: Lesson[] = [
     universeId: 'accords',
     title: 'L’accord de {c:G}',
     summary: 'Six cordes et un grand écart entre les doigts.',
-    minutes: 5,
+    minutes: 7,
     steps: [
       info(
         '{c:G} : six cordes',
@@ -81,6 +91,16 @@ export const ACCORDS_SUITE: Lesson[] = [
         { kind: 'chord', chord: 'G' },
         undefined,
       ),
+      practice(
+        '{c:G}, {c:Em}, {c:C} et retour',
+        [
+          'Joue la grille avec deux coups par mesure, sur le 1 et le 3. Chaque accord dure deux mesures : si tu es en retard, laisse passer un coup et reprends au suivant.',
+          'Pendant le 4, tes doigts se lèvent déjà. Prépare d’abord ceux qui appuient sur les cordes graves : ce sont elles que le médiator touche en premier.',
+          'Écoute la fin : en revenant sur {c:G}, la suite semble arrivée. C’est l’accord de repos de cette grille.',
+        ],
+        { kind: 'grille', chords: ['G', 'G', 'Em', 'Em', 'C', 'C', 'G', 'G'], pattern: DEUX_COUPS },
+        90,
+      ),
     ],
   },
   {
@@ -88,7 +108,7 @@ export const ACCORDS_SUITE: Lesson[] = [
     universeId: 'accords',
     title: 'L’accord de {c:D}',
     summary: 'Quatre cordes et trois doigts en petit triangle.',
-    minutes: 5,
+    minutes: 7,
     steps: [
       info(
         '{c:D} : quatre cordes',
@@ -133,6 +153,16 @@ export const ACCORDS_SUITE: Lesson[] = [
         { kind: 'chord', chord: 'D' },
         undefined,
       ),
+      practice(
+        '{c:G}, {c:C}, {c:D} et retour',
+        [
+          'Joue la grille avec deux coups par mesure, sur le 1 et le 3. De très nombreuses chansons tiennent sur ces trois accords.',
+          'Ta corde de départ change à chaque fois : la 6 pour {c:G}, la 5 pour {c:C}, la 4 pour {c:D}. Regarde-la avant de gratter.',
+          'Écoute {c:D} : il laisse une attente, et le retour à {c:G} y répond. Cette attente est ce qui donne envie d’entendre la suite.',
+        ],
+        { kind: 'grille', chords: ['G', 'G', 'C', 'C', 'D', 'D', 'G', 'G'], pattern: DEUX_COUPS },
+        90,
+      ),
     ],
   },
   {
@@ -140,7 +170,7 @@ export const ACCORDS_SUITE: Lesson[] = [
     universeId: 'accords',
     title: 'L’accord de {c:E}',
     summary: 'Le cousin de {c:Em} : un seul doigt de plus.',
-    minutes: 5,
+    minutes: 7,
     steps: [
       info(
         '{c:E} ressemble à {c:Em}',
@@ -183,6 +213,16 @@ export const ACCORDS_SUITE: Lesson[] = [
         { kind: 'chords', chords: ['Em', 'E'] },
         60,
       ),
+      practice(
+        '{c:Am} et {c:E}, en musique',
+        [
+          'Joue la grille avec un coup par battement. Si le changement est serré, laisse tomber le coup du 4 : il vaut mieux arriver à l’heure sur le 1.',
+          'De {c:Am} à {c:E}, tes trois doigts gardent la même forme et se décalent ensemble d’une corde vers les graves. Déplace la main en bloc, sans défaire la forme.',
+          'Écoute : {c:E} crée une attente, et {c:Am} la résout.',
+        ],
+        { kind: 'grille', chords: ['Am', 'Am', 'E', 'E'], pattern: TEMPS },
+        90,
+      ),
     ],
   },
   {
@@ -191,7 +231,7 @@ export const ACCORDS_SUITE: Lesson[] = [
     universeId: 'accords',
     title: 'Les accords de {c:A} et {c:Dm}',
     summary: 'Deux accords proches de {c:Am} et de {c:D}, que tu connais déjà.',
-    minutes: 6,
+    minutes: 8,
     steps: [
       info(
         '{c:A} : trois doigts alignés',
@@ -238,6 +278,16 @@ export const ACCORDS_SUITE: Lesson[] = [
         { kind: 'chords', chords: ['A', 'D', 'Dm'] },
         90,
       ),
+      practice(
+        '{c:Dm} et {c:A}, en musique',
+        [
+          'Joue la grille avec un coup par battement, à partir de la corde 4 pour {c:Dm} et de la corde 5 pour {c:A}.',
+          'Le majeur garde sa place, corde 3, case 2 : laisse-le posé, et les deux autres doigts se placent autour de lui.',
+          'Écoute : {c:A} crée une attente, et {c:Dm} la résout.',
+        ],
+        { kind: 'grille', chords: ['Dm', 'Dm', 'A', 'A'], pattern: TEMPS },
+        90,
+      ),
     ],
   },
   {
@@ -245,7 +295,7 @@ export const ACCORDS_SUITE: Lesson[] = [
     universeId: 'accords',
     title: 'Reconnaître les accords',
     summary: 'Tu retrouves chaque accord à partir de son schéma.',
-    minutes: 7,
+    minutes: 8,
     steps: [
       info(
         'Tes huit accords',
@@ -344,6 +394,15 @@ export const ACCORDS_SUITE: Lesson[] = [
           'Si l’un d’eux te résiste, reviens à sa leçon et recommence.',
         ],
         { kind: 'chords', chords: ['Em', 'Am', 'C', 'G', 'D', 'E', 'A', 'Dm'] },
+        90,
+      ),
+      practice(
+        'Quatre accords, une vraie grille',
+        [
+          'Joue la grille {c:Am}, {c:Dm}, {c:G}, {c:C} : cette fois, un accord par mesure et un seul coup, sur le 1. Tu as trois battements pour préparer l’accord suivant.',
+          'Regarde la case d’après pendant que l’accord sonne : lire un peu en avance laisse à tes doigts le temps de partir.',
+        ],
+        { kind: 'grille', chords: ['Am', 'Dm', 'G', 'C'], pattern: UN_COUP },
         90,
       ),
     ],

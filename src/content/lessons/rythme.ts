@@ -5,6 +5,8 @@ export const TEMPS: ('D' | 'U' | '-')[] = ['D', '-', 'D', '-', 'D', '-', 'D', '-
 export const BAS_HAUT: ('D' | 'U' | '-')[] = ['D', 'U', 'D', 'U', 'D', 'U', 'D', 'U']
 /** Un seul coup, sur le premier temps : le reste de la mesure sert à changer d'accord. */
 export const UN_COUP: ('D' | 'U' | '-')[] = ['D', '-', '-', '-', '-', '-', '-', '-']
+/** Deux coups par mesure, sur le 1 et le 3. */
+export const DEUX_COUPS: ('D' | 'U' | '-')[] = ['D', '-', '-', '-', 'D', '-', '-', '-']
 export const POP_FOLK: ('D' | 'U' | '-')[] = ['D', '-', 'D', 'U', '-', 'U', 'D', 'U']
 
 /** Univers 4 : le rythme. Les schémas montrent une mesure à 4 temps, découpée en 8 : 1 et 2 et 3 et 4 et. */

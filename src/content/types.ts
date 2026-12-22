@@ -26,7 +26,7 @@ export type Illustration =
   /** Une grille : un accord par mesure, avec une rythmique, qu'on peut écouter. */
   | { kind: 'grille'; chords: ChordId[]; pattern: Stroke[]; /** L'élève joue avec un capodastre : l'application, qui joue sans, ne l'accompagne pas. */ seul?: true }
   /** Une mélodie à écouter. `marks` : toutes les notes de la position, avec leur doigt. */
-  | { kind: 'melodie'; melody: Melody; frets: number; marks: (Pos & { finger: number })[] }
+  | { kind: 'melodie'; melody: Melody; frets: number; marks: (Pos & { finger?: number })[] }
   /** Une forme d'accord jouée derrière un capodastre, à comparer avec la même forme sans lui. */
   | { kind: 'capo'; chord: ChordId; fret: number }
   /** La main gauche avec le numéro de chaque doigt. */

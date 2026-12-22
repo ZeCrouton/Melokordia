@@ -1,5 +1,17 @@
-import type { Lesson } from '../types'
+import type { Pos } from '../../engine/fretboard'
+import type { Illustration, Lesson, Melody } from '../types'
 import { choice, fret, info, match, part, practice } from './helpers'
+
+const SOL: Pos = { string: 3, fret: 0 }
+const LA: Pos = { string: 3, fret: 2 }
+const SI: Pos = { string: 2, fret: 0 }
+/** La première phrase d'« Au clair de la lune » (domaine public) : une note par battement, quatre mesures. */
+export const AU_CLAIR: Illustration = {
+  kind: 'melodie',
+  melody: [SOL, SOL, SOL, LA, SI, null, LA, null, SOL, SI, LA, LA, SOL, null, null, null].flatMap((n): Melody => [n, null]),
+  frets: 3,
+  marks: [SOL, { ...LA, finger: 2 }, SI],
+}
 
 /** Univers 1 : la fin (accordage). Les trois premières leçons sont dans decouvrir.ts. */
 export const ACCORDAGE: Lesson[] = [
@@ -281,8 +293,8 @@ export const MAINS: Lesson[] = [
     id: 'mains-droite',
     universeId: 'mains',
     title: 'La main qui gratte',
-    summary: 'Où gratter, comment tenir le médiator et garder un poignet souple.',
-    minutes: 4,
+    summary: 'Où gratter, comment tenir le médiator, et un premier air à un doigt.',
+    minutes: 7,
     steps: [
       info(
         'Où gratter',
@@ -329,6 +341,25 @@ export const MAINS: Lesson[] = [
         ],
         { kind: 'strum', pattern: ['D', '-', 'D', '-', 'D', '-', 'D', '-'] },
         40,
+      ),
+      info(
+        'Lire un air, note par note',
+        [
+          'Un air se joue une note à la fois. Le tableau se lit de gauche à droite : la ligne « Corde » dit quelle corde jouer, la ligne « Case » dit où appuyer. Le 0 veut dire à vide, sans doigt.',
+          'Un tiret veut dire : ne rejoue rien, laisse sonner la note d’avant. Les chiffres du haut, 1, 2, 3, 4, sont les battements que tu comptes.',
+          'Voici le début d’« Au clair de la lune », une chanson traditionnelle. Il tient sur deux cordes et un seul doigt : le majeur, corde 3, case 2.',
+        ],
+        AU_CLAIR,
+      ),
+      practice(
+        'Joue « Au clair de la lune »',
+        [
+          'Joue une seule corde à la fois, vers le bas, avec un petit geste : plus le médiator va loin, plus il risque de toucher la corde voisine.',
+          'Garde le majeur au-dessus de la corde 3, même quand il n’appuie pas : moins il s’éloigne, plus il revient vite.',
+          'Fredonne les paroles pour tenir le rythme : « Au clair de la lune, mon ami Pierrot ». Si tu n’as pas le temps de changer de corde, baisse le tempo jusqu’à 50.',
+        ],
+        AU_CLAIR,
+        90,
       ),
     ],
   },

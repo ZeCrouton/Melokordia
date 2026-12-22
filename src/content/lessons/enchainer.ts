@@ -70,8 +70,8 @@ export const ENCHAINER: Lesson[] = [
     summary: 'Une grille, c’est la liste des accords d’une chanson, mesure par mesure.',
     minutes: 6,
     steps: [
-      info('Une grille, c’est quoi ?', [
-        'Une grille d’accords est la liste des accords d’un morceau, mesure par mesure. Chaque case de la grille est une mesure de 4 temps.',
+      info('Des grilles courtes aux morceaux', [
+        'Tu as déjà joué de courtes grilles en apprenant tes accords. Celle d’un morceau se lit de la même façon : la liste des accords, mesure par mesure, une case pour chaque mesure de 4 temps.',
         'Tu joues l’accord indiqué avec ta rythmique, puis tu passes à l’accord suivant, et ainsi de suite.',
       ], { kind: 'grille', chords: ['Em', 'Am', 'Em', 'Am'], pattern: TEMPS }),
       info(
@@ -140,6 +140,7 @@ export const ENCHAINER: Lesson[] = [
       info('Comment t’y prendre', [
         'Joue d’abord la grille très lentement, avec un coup vers le bas par temps. Le coup du temps 4 sonne encore sur l’ancien accord : tes doigts changent juste après.',
         'Chante ou fredonne les paroles en jouant : elles t’indiquent où tu en es dans la grille. Quand tu y arrives sans t’arrêter, ajoute le motif pop-folk, puis accélère un peu.',
+        'Pour trouver ta première note en chantant, joue la corde 3 à vide : c’est {s3}, celle qui commence l’air que tu as joué dans « La main qui gratte ». Si elle est trop basse ou trop haute pour ta voix, chante la même note plus haut ou plus bas : elle va avec les mêmes accords.',
       ]),
       choice(
         'Dans la grille {c:G}, {c:D}, {c:G}, {c:G}, {c:G}, {c:D}, {c:G}, {c:G}, combien de changements d’accord dois-tu faire en un tour ?',

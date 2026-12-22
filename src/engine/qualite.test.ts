@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { barre, basses, CHORDS } from '../content/chords'
 import { LESSONS } from '../content/lessons'
+import { AU_CLAIR } from '../content/lessons/mains'
 import { PENTATONIQUE } from '../content/lessons/perfectionnement'
 import { seriesPool } from './series'
 import { pitchAt, samePos, STRINGS } from './fretboard'
@@ -85,7 +86,9 @@ describe('exactitude des accords', () => {
 })
 
 describe('exactitude des mélodies', () => {
-  const melodies = LESSONS.flatMap((l) => l.steps.flatMap((s) => (s.kind !== 'exercise' && s.illustration?.kind === 'melodie' ? [s.illustration] : [])))
+  const melodiesOf = (lessons: typeof LESSONS) => lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind !== 'exercise' && s.illustration?.kind === 'melodie' ? [s.illustration] : [])))
+  const melodies = melodiesOf(LESSONS)
+  const solos = melodiesOf(LESSONS.filter((l) => l.id === 'progresser-pentatonique'))
   it('utilise la gamme pentatonique de La mineur : La, Do, Ré, Mi, Sol', () => {
     expect([...new Set(PENTATONIQUE.map((p) => pitchAt(p.string, p.fret)))].sort((a, b) => a - b)).toEqual([0, 2, 4, 7, 9])
     // Un doigt par case, à partir de la case 5.
@@ -98,8 +101,12 @@ describe('exactitude des mélodies', () => {
       for (const n of m.melody) if (n) expect(m.marks.some((p) => samePos(p, n))).toBe(true)
     }
   })
+  it('joue « Au clair de la lune » : Sol Sol Sol La Si La, Sol Si La La Sol', () => {
+    const notes = AU_CLAIR.kind === 'melodie' ? AU_CLAIR.melody.flatMap((n) => (n ? [pitchAt(n.string, n.fret)] : [])) : []
+    expect(notes).toEqual([7, 7, 7, 9, 11, 9, 7, 11, 9, 9, 7])
+  })
   it('termine les phrases sur la note annoncée : La pour la réponse', () => {
-    for (const m of melodies.slice(2)) {
+    for (const m of solos.slice(2)) {
       const last = m.melody.findLast((n) => n !== null)!
       expect(pitchAt(last.string, last.fret)).toBe(9)
     }

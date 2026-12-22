@@ -1,4 +1,5 @@
 import type { Lesson } from '../types'
+import { UN_COUP } from './rythme'
 
 export const ACCORDS: Lesson[] = [
   {
@@ -6,7 +7,7 @@ export const ACCORDS: Lesson[] = [
     universeId: 'accords',
     title: 'Tes deux premiers accords',
     summary: 'Tu apprends à lire un schéma d’accord, puis à poser les doigts pour deux accords faciles.',
-    minutes: 6,
+    minutes: 8,
     steps: [
       {
         kind: 'info',
@@ -81,6 +82,17 @@ export const ACCORDS: Lesson[] = [
         ],
         illustration: { kind: 'chords', chords: ['Em', 'Am'] },
         seconds: undefined,
+      },
+      {
+        kind: 'practice',
+        title: 'Ta première suite d’accords',
+        body: [
+          'Une suite d’accords écrite dans des cases s’appelle une grille. Chaque case dure quatre battements : c’est une mesure. Compte 1, 2, 3, 4, gratte une fois sur le 1, là où se trouve la flèche, puis laisse sonner.',
+          'Chaque accord dure deux mesures. Si tes doigts ne sont pas prêts à la première, continue de compter et gratte à la deuxième : le temps ne s’arrête pas, même quand tu cherches l’accord.',
+          'De {c:Em} à {c:Am}, le majeur et l’annulaire se décalent ensemble d’une corde, puis l’index se pose. Commence vers 50 battements par minute.',
+        ],
+        illustration: { kind: 'grille', chords: ['Em', 'Em', 'Am', 'Am'], pattern: UN_COUP },
+        seconds: 90,
       },
     ],
   },
