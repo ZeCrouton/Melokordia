@@ -549,7 +549,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     lessonId: 'progresser-arpeges',
     title: 'Un arpège régulier',
     body: [
-      'Pose {c:Em} et joue la basse, corde 6, puis les cordes 3, 2 et 3, une note par battement. Après deux mesures, passe à {c:Am} : la basse devient la corde 5, les autres cordes ne changent pas. Sur le schéma, B est la basse.',
+      'Pose {c:Em} et joue la basse, corde 6, puis les cordes 3, 2 et 3, une note par battement. Après deux mesures, passe à {c:Am} : la basse devient la corde 5, les autres cordes ne changent pas. Sur le schéma, le point rouge est la basse.',
       'Change d’accord pendant la dernière note, pour que la nouvelle basse tombe sur le temps 1.',
     ],
     goal: 'Les notes ont toutes la même durée, même au moment du changement.',
@@ -563,7 +563,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     lessonId: 'progresser-arpeges',
     title: 'Quatre cordes, quatre temps',
     body: [
-      'Pose {c:Em} et joue la basse, corde 6, puis les cordes 3, 2 et 1, une note par battement. Après deux mesures, passe à {c:Am} avec la basse sur la corde 5. Sur le schéma, B est la basse.',
+      'Pose {c:Em} et joue la basse, corde 6, puis les cordes 3, 2 et 1, une note par battement. Après deux mesures, passe à {c:Am} avec la basse sur la corde 5. Sur le schéma, le point rouge est la basse.',
       'Suis le médiator des yeux au début, puis regarde ailleurs : la main doit apprendre l’écart entre la basse et la corde 3, qui est le plus grand saut.',
     ],
     goal: 'Quatre tours de grille sans jouer une corde à la place d’une autre.',
@@ -606,7 +606,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     lessonId: 'progresser-doigts',
     title: 'Amazing Grace, aux doigts',
     body: [
-      'La même chanson, avec l’aller et retour p, i, m, a, m, i à la place des coups. Joue d’abord la grille sans chanter.',
+      'La même chanson en arpège : à la place des coups, joue les cordes une par une. À chaque mesure, le pouce joue la basse, puis l’index, le majeur, l’annulaire, le majeur et l’index jouent les cordes 3, 2, 1, 2, 3. Joue d’abord sans chanter.',
       'Chante ensuite par-dessus. Pendant le décompte, « A- » tombe sur le 3, et le pouce entre avec « ma ».',
     ],
     why: ['Le pouce marque chaque 1 : si tu perds le fil, tais les autres doigts et garde seulement la basse jusqu’à la mesure suivante.'],

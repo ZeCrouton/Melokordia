@@ -201,7 +201,7 @@ export function PracticeStep({
           {bars[0] && <ChordDiagram id={bars[0]} notation={notation} leftHanded={leftHanded} size="small" />}
           {playing && (
             <>
-              <StrumPattern pattern={current.pattern} label={t(current.title)} active={clicking && ready ? t2.slot : undefined} />
+              <StrumPattern pattern={current.pattern} leftHanded={leftHanded} label={t(current.title)} active={clicking && ready ? t2.slot : undefined} />
               <p className="text-lg font-semibold leading-snug">{t(current.text)}</p>
             </>
           )}
@@ -216,7 +216,7 @@ export function PracticeStep({
                 {i + 1}. {t(st.title)}
               </h2>
               <p className="text-lg font-semibold leading-snug">{t(st.text)}</p>
-              {!grid && <StrumPlayer id={`${clickId}-aperçu-${i}`} pattern={st.pattern} chord={bars[0] ?? null} label={t(st.title)} showTempo={false} />}
+              {!grid && <StrumPlayer leftHanded={leftHanded} id={`${clickId}-aperçu-${i}`} pattern={st.pattern} chord={bars[0] ?? null} label={t(st.title)} showTempo={false} />}
             </li>
           ))}
         </ol>

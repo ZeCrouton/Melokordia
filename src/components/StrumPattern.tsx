@@ -10,7 +10,8 @@ const SLOT = 40
  * Flèche vers le bas = coup vers le bas, flèche vers le haut = coup vers le haut, tiret = on ne gratte pas.
  * Une case `null` est vide (rythmique en cours de saisie).
  */
-export function StrumPattern({ pattern, label = 'Rythmique', active, small = false, doigts = false }: { /** Joué sans médiator : la lettre du doigt sous chaque corde. */ doigts?: boolean; /** Sous une chanson, la grille prend presque toute la place. */ small?: boolean; pattern: (Stroke | null)[]; label?: string; /** Case en cours de lecture (à partir de 0), pour suivre le son. */ active?: number }) {
+export function StrumPattern({ leftHanded = false, bass,  pattern, label = 'Rythmique', active, small = false, doigts = false }: { leftHanded?: boolean; /** Corde de la basse, quand l'accord joué est connu. */ bass?: number; /** Joué sans médiator : la lettre du doigt sous chaque corde. */ doigts?: boolean; /** Sous une chanson, la grille prend presque toute la place. */ small?: boolean; pattern: (Stroke | null)[]; label?: string; /** Case en cours de lecture (à partir de 0), pour suivre le son. */ active?: number }) {
+  if (pattern.some((p) => p !== null && /^[1-6]$/.test(p))) return <ArpeggioPattern pattern={pattern} label={label} active={active} small={small} doigts={doigts} leftHanded={leftHanded} bass={bass} />
   const W = SLOT * 8 + 8
   // À trois temps, les cases gardent leur taille et se centrent.
   const left = 4 + (SLOT * (8 - pattern.length)) / 2
@@ -41,6 +42,59 @@ export function StrumPattern({ pattern, label = 'Rythmique', active, small = fal
               </text>
             )}
             {p === '-' && <path d={`M${cx - 8} 70h16`} stroke="#8277b8" strokeWidth="5" strokeLinecap="round" />}
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
+const GAP = 30 // écart entre deux cordes
+const LINE = 34 // hauteur d'une note
+
+/**
+ * Un arpège, dessiné comme les schémas d'accords : cordes à la verticale (la 6 à gauche, reflétées pour un gaucher).
+ * On lit de haut en bas, une ligne par note : la pastille montre la corde à jouer, le mot à droite dit avec quel doigt.
+ */
+function ArpeggioPattern({ pattern, label, active, small, doigts, leftHanded, bass }: { pattern: (Stroke | null)[]; label: string; active?: number; small: boolean; doigts: boolean; leftHanded: boolean; bass?: number }) {
+  const x = (s: number) => 58 + (leftHanded ? s - 1 : 6 - s) * GAP
+  const alternate = pattern.includes('B2')
+  const bassName = (p: string) => (alternate ? (p === 'B1' ? 'basse 1' : 'basse 2') : 'basse')
+  const text = (p: Stroke | null) => {
+    if (!p || p === '-') return 'pause'
+    const isBass = p[0] === 'B'
+    const where = isBass ? bassName(p) : `corde ${p}`
+    if (!doigts) return where
+    return isBass ? `pouce (${where})` : plucking(Number(p)).name
+  }
+  const H = 40 + LINE * pattern.length
+  const font = "'Fredoka Variable', sans-serif"
+  return (
+    <svg viewBox={`0 0 360 ${H}`} className={`mx-auto block w-full max-w-sm ${small ? 'tight:max-w-52' : 'tight:max-w-64'}`} role="img" aria-label={`${label}, de haut en bas : ${pattern.map(text).join(', ')}`}>
+      <text x="20" y="18" textAnchor="middle" fontFamily={font} fontWeight="600" fontSize="14" fill="#6a5fa3">temps</text>
+      {[6, 5, 4, 3, 2, 1].map((s) => (
+        <g key={s}>
+          <text x={x(s)} y="18" textAnchor="middle" fontFamily={font} fontWeight="700" fontSize="16" fill={INK}>{s}</text>
+          <line x1={x(s)} x2={x(s)} y1="26" y2={H - 4} stroke="#6b4a2a" strokeWidth={1.6 + s * 0.45} />
+        </g>
+      ))}
+      {pattern.map((p, i) => {
+        const y = 32 + LINE * i + LINE / 2
+        const isBass = p?.[0] === 'B'
+        const strings = !p || p === '-' ? [] : !isBass ? [Number(p)] : bass ? [bass] : [6, 5, 4]
+        return (
+          <g key={i}>
+            {active === i && <rect x="2" y={y - LINE / 2 + 1} width="356" height={LINE - 2} rx="10" fill="#ffd23f" opacity="0.55" />}
+            <text x="20" y={y + 6} textAnchor="middle" fontFamily={font} fontWeight={i % 2 === 0 ? 700 : 500} fontSize={i % 2 === 0 ? 19 : 14} fill={i % 2 === 0 ? INK : '#6a5fa3'}>
+              {COUNTS[i]}
+            </text>
+            {strings.length > 1 && <line x1={x(6)} x2={x(4)} y1={y} y2={y} stroke="#ff5a5f" strokeWidth="6" strokeLinecap="round" />}
+            {strings.map((s) => (
+              <circle key={s} cx={x(s)} cy={y} r={strings.length > 1 ? 8 : 12} fill={isBass ? '#ff5a5f' : '#4cc9f0'} stroke={INK} strokeWidth="3" />
+            ))}
+            <text x="226" y={y + 6} fontFamily={font} fontWeight="600" fontSize="17" fill={INK}>
+              {text(p)}
+            </text>
           </g>
         )
       })}

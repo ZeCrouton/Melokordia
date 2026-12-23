@@ -35,7 +35,7 @@ export const JOUER_AUX_DOIGTS: Lesson = {
     practice(
       'Un doigt par temps, sur {c:Em}',
       [
-        'Pose {c:Em}. Joue pouce, index, majeur, annulaire, un doigt par temps. B est la basse : sa corde est écrite sous l’accord. Une lettre rappelle le doigt sous chaque note.',
+        'Pose {c:Em}. Joue pouce, index, majeur, annulaire, un doigt par temps. Sur le schéma, lis de haut en bas : chaque point montre la corde à jouer, le mot à côté dit avec quel doigt. Le point rouge est la basse.',
         'Va assez lentement pour préparer chaque doigt sur sa corde avant qu’il joue.',
       ],
       { kind: 'grille', chords: ['Em'], pattern: PIMA, doigts: true },

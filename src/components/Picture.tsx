@@ -30,8 +30,8 @@ function ChordWithSound({ id, notation, leftHanded, size, hideName }: { id: Chor
   )
 }
 
-function StrumPicture({ pattern, chord, compact, follow }: { pattern: Stroke[]; chord?: ChordId; compact?: boolean; follow?: string }) {
-  return <StrumPlayer id={useId()} pattern={pattern} chord={chord} showTempo={!compact} follow={follow} />
+function StrumPicture({ leftHanded, pattern, chord, compact, follow }: { leftHanded?: boolean; pattern: Stroke[]; chord?: ChordId; compact?: boolean; follow?: string }) {
+  return <StrumPlayer id={useId()} leftHanded={leftHanded} pattern={pattern} chord={chord} showTempo={!compact} follow={follow} />
 }
 
 function GridPicture({ chords, pattern, notation, leftHanded, compact, follow, chant, doigts }: { doigts?: boolean; chant?: Chant; follow?: string; chords: ChordId[]; pattern: Stroke[]; notation: Notation; leftHanded: boolean; compact?: boolean }) {
@@ -79,7 +79,7 @@ export function Picture({ it, notation, leftHanded, compact, follow }: { follow?
     case 'fretboard':
       return <Fretboard first={it.first} frets={it.frets} notation={notation} leftHanded={leftHanded} marks={it.marks} showNames={it.names} label="Schéma du manche" />
     case 'strum':
-      return <StrumPicture pattern={it.pattern} chord={it.chord} compact={compact} follow={follow} />
+      return <StrumPicture pattern={it.pattern} leftHanded={leftHanded} chord={it.chord} compact={compact} follow={follow} />
     case 'grille':
       return <GridPicture chords={it.chords} pattern={it.pattern} notation={notation} leftHanded={leftHanded} compact={compact} follow={follow} chant={it.chant} doigts={it.doigts} />
     case 'ecoute':
