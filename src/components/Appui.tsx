@@ -59,7 +59,7 @@ function Flat() {
 
 const ERRORS = [
   { spot: 'loin', title: 'Trop loin', effect: 'la corde grésille' },
-  { spot: 'sur-barre', title: 'Sur la barre', effect: 'le son est étouffé' },
+  { spot: 'sur-barre', title: 'Sur la frette', effect: 'le son est étouffé' },
   { spot: 'plat', title: 'À plat (vu par le bout)', effect: 'la corde voisine, en rouge, est touchée' },
 ] as const
 
@@ -88,7 +88,7 @@ export function Appui({ variant }: { variant: 'bon' | 'loin' | 'erreurs' }) {
       viewBox="0 0 390 280"
       className="mx-auto block w-full max-w-sm"
       role="img"
-      aria-label={good ? 'Le bout du doigt juste au-dessus de la barre du bas, côté caisse, sans la toucher' : 'Le doigt est posé près de la barre du haut, loin de la barre du bas'}
+      aria-label={good ? 'Le bout du doigt juste au-dessus de la frette du bas, côté caisse, sans la toucher' : 'Le doigt est posé près de la frette du haut, loin de la frette du bas'}
     >
       <text x="78" y="20" textAnchor="middle" {...LABEL}>
         vu de face

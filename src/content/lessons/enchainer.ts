@@ -80,7 +80,7 @@ export const ENCHAINER: Lesson[] = [
       info(
         'Une grille très courante',
         [
-          '{c:Em}, {c:C}, {c:G}, {c:D} : quatre accords que tu connais déjà, et qu’on retrouve dans beaucoup de chansons. Ils vont bien ensemble parce qu’ils sont construits avec les mêmes notes : on dit qu’ils sont dans la même tonalité, ici celle de {c:G}.',
+          '{c:Em}, {c:C}, {c:G}, {c:D} : quatre accords que tu connais déjà, et qu’on retrouve dans beaucoup de chansons. Ils vont bien ensemble parce qu’ils utilisent la même famille de notes. Cette famille s’appelle une tonalité, et elle porte le nom de l’accord où la musique semble arrivée : ici, {c:G}.',
           'On joue un accord par mesure, puis on recommence au début.',
         ],
         { kind: 'grille', chords: ['Em', 'C', 'G', 'D'], pattern: TEMPS },
@@ -136,7 +136,7 @@ export const ENCHAINER: Lesson[] = [
         [
           '« Au clair de la lune » est une chanson traditionnelle française, libre de droits. Ses quatre premières lignes se jouent avec deux accords, {c:G} et {c:D}, à raison d’un accord par mesure.',
           'Les paroles sont écrites sous chaque accord : la syllabe placée au début d’une case se chante sur le temps 1.',
-          '{c:G} et {c:D} vont bien ensemble parce qu’ils sont construits avec les mêmes notes (on dit qu’ils sont dans la même tonalité).',
+          '{c:G} et {c:D} vont bien ensemble parce qu’ils sont dans la même tonalité, c’est-à-dire la même famille de notes.',
         ],
         AU_CLAIR_GRILLE,
       ),

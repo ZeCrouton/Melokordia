@@ -13,7 +13,7 @@ export function Progres() {
   const lvl = levelInfo(profile.xp)
   const stats: [string, string, string][] = [
     ['Leçons terminées', String(profile.completedLessons.length), 'var(--color-sky)'],
-    ['Série en cours', `${streak(sessions)} j`, 'var(--color-mint)'],
+    ['Jours d’affilée', String(streak(sessions)), 'var(--color-mint)'],
     ['Jours de pratique', String(practiceDays(sessions)), 'var(--color-sun)'],
     ['Temps de pratique', `${totalMinutes(sessions)} min`, 'var(--color-bubble)'],
   ]
@@ -23,7 +23,7 @@ export function Progres() {
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHead title="Mes progrès" say="Ton parcours, ta régularité et ce qu’il te reste à consolider." />
+      <PageHead title="Mes progrès" say="Ton parcours, ta régularité et ce qu’il te reste à travailler." />
 
       <div className="tile flex items-center gap-4 p-4">
         <span className="sticker-text grid size-16 shrink-0 place-items-center rounded-full border-[3px] border-ink bg-grape font-display text-4xl font-bold shadow-[0_3px_0_var(--color-ink)]">
@@ -47,7 +47,7 @@ export function Progres() {
             />
           </div>
           <p className="mt-1 text-sm font-semibold text-mute">
-            {lvl.xpIntoLevel} sur {lvl.xpForLevel} XP pour le niveau suivant. L’XP vient des leçons et du temps passé guitare en main.
+            {lvl.xpIntoLevel} sur {lvl.xpForLevel} points d’expérience (XP) pour le niveau suivant. Tu en gagnes en terminant des leçons et en jouant.
           </p>
         </div>
       </div>
@@ -69,7 +69,7 @@ export function Progres() {
         <ul className="mt-3 grid grid-cols-2 gap-2">
           {CHORDS.filter((c) => BASE_CHORDS.includes(c.id) || profile.chordDays[c.id]?.length || profile.playedDays[c.id]?.length).map((c) => {
             const mastered = isMastered(data, c.id)
-            const state = mastered ? 'Maîtrisé' : profile.playedDays[c.id]?.length ? 'Joué un jour sur deux' : profile.chordDays[c.id]?.length ? 'Su de tête, à jouer' : 'À travailler'
+            const state = mastered ? 'Maîtrisé' : profile.playedDays[c.id]?.length ? 'Réussi une fois, à refaire un autre jour' : profile.chordDays[c.id]?.length ? 'Connu, à jouer sur ta guitare' : 'À travailler'
             return (
               <li key={c.id} className={`tile p-2 ${mastered ? 'bg-mint' : ''}`}>
                 <p className="font-display text-lg font-semibold">{chordName(c, notation)}</p>

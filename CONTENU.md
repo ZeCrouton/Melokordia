@@ -37,7 +37,7 @@ Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engi
 - Un exercice qui enchaîne des accords ou des cordes précises montre sa grille (`grille`), pas seulement son rythme : c'est elle qui s'allume pendant le jeu et que l'application peut accompagner. Avec un capodastre, ajouter `seul`, sinon l'accompagnement sonne plus grave que l'élève.
 - Chaque leçon d'accords se termine par une grille à jouer qui contient le nouvel accord et seulement des accords déjà vus (testé) : apprendre un accord sert à faire de la musique tout de suite.
 - Un exercice dont la consigne change en route est découpé en étapes (`stages`) : le schéma et le son suivent l'étape en cours, et le raisonnement va dans `why`. S'il ne fait que répéter une grille, une illustration `grille` suffit.
-- Aux doigts, la main qui gratte se note p, i, m, a (`doigts` sur une grille) : pouce sur la basse, index, majeur et annulaire sur les cordes 3, 2 et 1. Les chiffres 1 à 4 restent réservés à la main qui appuie. Écrire « accord majeur » dès que « majeur » pourrait être pris pour le doigt.
+- Aux doigts, le nom de chaque doigt de la main qui gratte est écrit en entier, jamais p, i, m, a (`doigts` sur une grille) : pouce sur la basse, index, majeur et annulaire sur les cordes 3, 2 et 1. Les chiffres 1 à 4 restent réservés à la main qui appuie. Écrire « accord majeur » dès que « majeur » pourrait être pris pour le doigt.
 - Un geste d'écart ou de barré s'apprend en case 5, où la corde est plus souple, puis descend vers la tête.
 - La séance est recommandée, jamais obligatoire. Elle donne de l'XP selon le temps joué (un point par demi-minute, une fois par jour et par exercice) : le même pour « acquis » et « à retravailler », sinon l'élève n'a plus intérêt à se juger honnêtement.
 
@@ -58,6 +58,12 @@ Le contenu doit être irréprochable : exact, utile, adulte. Les tests `src/engi
 - Un minuteur seulement pour jouer en boucle (rythmes, changements d'accord, grille).
 - Les schémas montrent toujours le manche debout, tête en haut, corde 6 à gauche, corde 1 à droite. Seule exception : la tablature, écrite comme partout (corde 1 en haut), jamais reflétée pour un gaucher.
 - Français simple : tout terme technique (demi-ton, tonalité, BPM, contretemps…) est expliqué la première fois qu'il apparaît.
+
+## Clarté
+- Un mot, une chose : la frette est le métal, « la grosse barre du haut » est le sillet, le barré est l'index couché (testé).
+- Le long du manche, on va « vers la caisse » ou « vers la tête ». « Monter » et « descendre » sont réservés aux notes et à la main qui gratte (testé).
+- Aucun code à deviner : cordes, doigts et basses sont écrits en clair, et chaque schéma de rythme porte sa légende.
+- Tout nouveau terme technique entre dans `src/content/lexique.ts` : il s'affiche alors sous « Un mot t'échappe ? » et dans l'Explorateur.
 
 ## Progression
 - Un badge ou une maîtrise récompense ce qui a été joué guitare en main, jamais une bonne réponse à l'écran ni une leçon seulement parcourue.

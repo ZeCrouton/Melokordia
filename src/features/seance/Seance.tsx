@@ -161,7 +161,7 @@ function Planned({ univers }: { univers?: string }) {
   const [plan] = useState(() => buildSession(data, dayKey(), univers))
   const module = UNIVERSES.find((u) => u.id === univers)
   if (!plan.length) return <Navigate to="/" replace />
-  return <SeancePlayer plan={plan} module={!!module} title={module ? `Consolider le module « ${module.title} »` : 'Ta séance de travail'} />
+  return <SeancePlayer plan={plan} module={!!module} title={module ? `Réviser le module « ${module.title} »` : 'Ta séance de travail'} />
 }
 
 export function Seance() {

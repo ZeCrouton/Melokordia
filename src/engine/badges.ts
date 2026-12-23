@@ -36,8 +36,8 @@ export const BADGES: Badge[] = [
   { id: 'morceau', title: 'Premier morceau', how: 'Jouer un morceau en chantant ou en fredonnant, puis juger l’exercice acquis.', test: (d) => acquired(d, (id) => SONGS.includes(id)) },
   ...UNIVERSES.map((u) => ({
     id: `univers-${u.id}`,
-    title: `Univers terminé : ${u.title}`,
-    how: `Terminer toutes les leçons de « ${u.title} ».`,
+    title: `Module terminé : ${u.title}`,
+    how: `Terminer toutes les leçons de «\u00a0${u.title}\u00a0».`,
     test: (d: SaveData) => u.lessonIds.length > 0 && u.lessonIds.every((l) => done(d, l)),
   })),
   { id: 'serie-3', title: 'Trois jours de suite', how: 'Pratiquer trois jours de suite.', test: (d, today) => streak(d.sessions, today) >= 3 },

@@ -7,18 +7,19 @@ import { noteName } from '../../engine/fretboard'
 import type { Chant, Stroke } from '../../content/types'
 import type { Notation } from '../../storage/schema'
 import { ChordDiagram } from '../ChordDiagram'
-import { StrumPattern } from '../StrumPattern'
+import { PatternLegend, StrumPattern } from '../StrumPattern'
 import { ListenButton, MutedNotice, TempoControl } from './controls'
 
 /** Une rythmique qu'on peut écouter : la case jouée s'allume au rythme du son. */
-export function StrumPlayer({ id, pattern, chord = 'Em', label = 'Rythmique', showTempo = true, showPattern = true, follow, leftHanded }: { /** Identifiant d'un autre lecteur à suivre des yeux : l'élève joue, sans bouton « Écouter ». */ follow?: string; leftHanded?: boolean; id: string; pattern: Stroke[]; /** `null` : cordes à vide. */ chord?: ChordId | null; label?: string; showTempo?: boolean; showPattern?: boolean }) {
+export function StrumPlayer({ id, pattern, chord = 'Em', label = 'Rythmique', showTempo = true, showPattern = true, follow, legend = true }: { /** Rappelle le sens des flèches et des tirets. */ legend?: boolean; /** Identifiant d'un autre lecteur à suivre des yeux : l'élève joue, sans bouton « Écouter ». */ follow?: string; id: string; pattern: Stroke[]; /** `null` : cordes à vide. */ chord?: ChordId | null; label?: string; showTempo?: boolean; showPattern?: boolean }) {
   const { getBpm } = useBpm()
   const t = useTransport()
   const playing = t.playing === id
   const lit = playing || (t.playing === follow && t.chord >= 0)
   return (
     <div className="flex flex-col gap-3">
-      {showPattern && <StrumPattern pattern={pattern} leftHanded={leftHanded} label={label} active={lit ? t.slot : undefined} />}
+      {showPattern && <StrumPattern pattern={pattern} bass={chord ? basses(chordById(chord)).map((b) => b.string) : undefined} label={label} active={lit ? t.slot : undefined} />}
+      {showPattern && legend && follow === undefined && <PatternLegend pattern={pattern} />}
       {follow === undefined && <ListenButton
         label="Écouter la rythmique"
         playing={playing}
@@ -41,10 +42,10 @@ export function GridPlayer({ id, chords, pattern, notation, leftHanded, compact 
   const arpeggio = pattern.some((p) => /^[1-6]$/.test(p))
   const short = (compact || !!chant) && chords.length > 4
   const shapes = [...new Set(chords)]
-  // La basse de l'accord en cours ; à l'arrêt, seulement si tous les accords la partagent.
-  const roots = [...new Set(shapes.map((c) => basses(chordById(c))[0].string))]
+  // Les cordes des deux basses : celles de l'accord en cours ; à l'arrêt, seulement si tous les accords les partagent.
+  const pairs = shapes.map((c) => basses(chordById(c)).map((b) => b.string))
   const current = lit ? chords[t.chord] : undefined
-  const bass = current ? basses(chordById(current))[t.slot >= 0 && pattern[t.slot] === 'B2' ? 1 : 0].string : roots.length === 1 && !pattern.includes('B2') ? roots[0] : undefined
+  const bass = current ? basses(chordById(current)).map((b) => b.string) : new Set(pairs.map(String)).size === 1 ? pairs[0] : undefined
   return (
     <div className="flex flex-col gap-3 tight:gap-2">
       {short && (
@@ -70,22 +71,23 @@ export function GridPlayer({ id, chords, pattern, notation, leftHanded, compact 
             ) : short ? <span className="text-center font-display text-sm font-semibold leading-tight">{chordName(chordById(c), notation)}</span> : <ChordDiagram id={c} notation={notation} leftHanded={leftHanded} size="small" />}
             {chant && <span lang={chant.lang} className="min-h-4 text-center text-xs font-semibold leading-tight">{chant.paroles[i]}</span>}
             {!chant && pattern.includes('B1') && (
-              <span className="pb-1 text-sm font-bold">{pattern.includes('B2') ? `Basses : ${basses(chordById(c)).map((b) => b.string).join(' puis ')}` : `Basse : corde ${basses(chordById(c))[0].string}`}</span>
+              <span className="pb-1 text-sm font-bold">{pattern.includes('B2') ? `Cordes ${basses(chordById(c)).map((b) => b.string).join(' puis ')}` : `Basse : corde ${basses(chordById(c))[0].string}`}</span>
             )}
           </li>
         ))}
       </ol>
       {chant?.avant && (
-        <p className="font-semibold tight:text-sm tight:leading-tight">
-          Le chant part avant la mesure 1 : « <span lang={chant.lang}>{chant.avant}</span> »
+        <p className={`font-semibold tight:text-sm tight:leading-tight ${doigts ? 'tight:hidden' : ''}`}>
+          Le chant part avant la mesure 1 : <span className="whitespace-nowrap">{'«\u00a0'}<span lang={chant.lang}>{chant.avant.replace('-', '\u2011')}</span>{'\u00a0»'}</span>
         </p>
       )}
-      {chant && arpeggio && pattern.includes('B1') && (
+      {follow === undefined && chant && arpeggio && pattern.includes('B1') && (
         <p className="text-center font-semibold tight:text-sm tight:leading-tight">
-          La basse (point rouge) : {shapes.map((c) => `${chordName(chordById(c), notation)} → corde ${basses(chordById(c)).slice(0, pattern.includes('B2') ? 2 : 1).map((b) => b.string).join(' puis ')}`).join(' · ')}
+          La basse (case rouge) : {shapes.map((c) => `${chordName(chordById(c), notation)} → corde ${basses(chordById(c)).slice(0, pattern.includes('B2') ? 2 : 1).map((b) => b.string).join(' puis ')}`).join(' · ')}
         </p>
       )}
-      <StrumPattern pattern={pattern} leftHanded={leftHanded} bass={bass} doigts={doigts} small={!!chant} label={arpeggio ? 'Arpège' : 'Rythmique de la grille'} active={lit ? t.slot : undefined} />
+      <StrumPattern pattern={pattern} bass={bass} doigts={doigts} small={!!chant} label={arpeggio ? 'Arpège' : 'Rythmique de la grille'} active={lit ? t.slot : undefined} />
+      {follow === undefined && <PatternLegend pattern={pattern} doigts={doigts} />}
       {follow === undefined && <ListenButton
         label={arpeggio ? 'Écouter l’arpège' : 'Écouter la grille'}
         playing={playing}

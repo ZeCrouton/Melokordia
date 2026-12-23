@@ -107,7 +107,7 @@ export function Exercices() {
         Accorder ma guitare
       </Link>
       <Link to="/explorer" className="btn-soft w-full">
-        Explorer le manche et les accords
+        Explorer le manche, les accords et le lexique
       </Link>
     </div>
   )

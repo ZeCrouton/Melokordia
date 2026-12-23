@@ -6,6 +6,7 @@ import { StarIcon } from '../../components/icons'
 import { Mascot } from '../../components/Mascot'
 import { NewBadges, PlayerBar } from '../../components/player'
 import { Picture } from '../../components/Picture'
+import { MotsDeLaPage } from '../../components/Lexique'
 import { PracticeStep } from '../../components/exercises/PracticeStep'
 import type { ChordId } from '../../content/chords'
 import type { Lesson } from '../../content/types'
@@ -96,12 +97,13 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
             </span>
           ))}
         </div>
+        <p className="-mt-3 font-semibold text-mute">Les étoiles comptent les questions réussies du premier coup.</p>
         <div className="sticker flex w-full items-center justify-center gap-3 bg-sun p-4">
           <StarIcon />
           <p className="font-display text-3xl font-bold">+{summary.xpGained} XP</p>
         </div>
         {!summary.firstCompletion && (
-          <p className="font-semibold text-mute">Leçon déjà validée : l’XP n’est attribué qu’à la première réussite.</p>
+          <p className="font-semibold text-mute">Leçon déjà terminée une fois : les points d’expérience (XP) se gagnent seulement la première fois.</p>
         )}
         <NewBadges badges={summary.badges} />
         {summary.levelUp && (
@@ -114,7 +116,7 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
                 {summary.work.module ? 'Tu as terminé ce module. Une séance qui le reprend en entier t’aidera à le garder en main.' : 'Comprendre prend quelques minutes, jouer sans réfléchir demande de répéter. Commence maintenant, pendant que c’est frais.'}
               </p>
               <Link to={summary.work.to} replace className="btn-pop w-full">
-                {summary.work.module ? 'Consolider le module' : 'Travailler'} : {summary.work.minutes} min
+                {summary.work.module ? 'Réviser le module' : 'Travailler'} : {summary.work.minutes} min
               </Link>
             </>
           )}
@@ -166,6 +168,7 @@ function LessonPlayer({ lesson }: { lesson: Lesson }) {
               {t(p)}
             </p>
           ))}
+          <MotsDeLaPage key={idx} texts={step.body} />
           <button type="button" className="btn-pop mt-2 w-full" onClick={() => advance(fails)}>
             Suivant
           </button>

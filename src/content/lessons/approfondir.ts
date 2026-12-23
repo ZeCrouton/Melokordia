@@ -21,9 +21,9 @@ export const JOUER_AUX_DOIGTS: Lesson = {
     info(
       'À chaque doigt sa corde',
       [
-        'Laisse le médiator de côté. Le pouce joue les basses, sur les cordes 6, 5 et 4. L’index joue la corde 3, le majeur la corde 2 et l’annulaire la corde 1. L’auriculaire ne joue pas.',
+        'Laisse le médiator de côté. Le pouce joue les basses, c’est-à-dire les notes graves, sur les cordes 6, 5 et 4. L’index joue la corde 3, le majeur la corde 2 et l’annulaire la corde 1. L’auriculaire ne joue pas.',
         'Avec un médiator, la main saute d’une corde à l’autre. Ici, trois doigts gardent la leur : seul le pouce se déplace quand la basse change.',
-        'Sur les partitions, ces doigts s’écrivent p, i, m et a, leurs initiales. Les chiffres 1 à 4 restent ceux de la main qui appuie.',
+        'Ici, on parle de la main qui gratte, et on écrit le nom de chaque doigt en entier. Les chiffres 1 à 4 restent réservés à la main qui appuie. Si tu croises les lettres p, i, m, a sur une partition, ce sont les initiales de ces quatre doigts.',
       ],
       { kind: 'strings', doigts: true },
     ),
@@ -35,7 +35,7 @@ export const JOUER_AUX_DOIGTS: Lesson = {
     practice(
       'Un doigt par temps, sur {c:Em}',
       [
-        'Pose {c:Em}. Joue pouce, index, majeur, annulaire, un doigt par temps. Sur le schéma, lis de haut en bas : chaque point montre la corde à jouer, le mot à côté dit avec quel doigt. Le point rouge est la basse.',
+        'Pose {c:Em}. Joue pouce, index, majeur, annulaire, un doigt par temps. Sur le schéma, chaque case donne la corde à jouer, et le mot dessous dit avec quel doigt. La case rouge est la basse.',
         'Va assez lentement pour préparer chaque doigt sur sa corde avant qu’il joue.',
       ],
       { kind: 'grille', chords: ['Em'], pattern: PIMA, doigts: true },
@@ -51,7 +51,7 @@ export const JOUER_AUX_DOIGTS: Lesson = {
     practice(
       'Le pouce change de corde',
       [
-        'Enchaîne {c:Em} et {c:Am}, une mesure chacun. Le pouce passe de la corde 6 à la corde 5 ; les trois autres doigts ne changent rien.',
+        'Enchaîne {c:Em} et {c:Am}, une mesure chacun. Le pouce passe de la corde 6 à la corde 5 ; les trois autres doigts gardent leur corde.',
         'Vise la basse avant tout : si elle tombe à l’heure, l’arpège tient, même quand une note fine manque.',
       ],
       { kind: 'grille', chords: ['Em', 'Am', 'Em', 'Am'], pattern: PIMA, doigts: true },
@@ -71,7 +71,7 @@ export const JOUER_AUX_DOIGTS: Lesson = {
     info(
       'L’aller et retour',
       [
-        'Après l’annulaire, reviens par le majeur puis l’index : p, i, m, a, m, i. Cela fait six notes, donc une mesure à trois temps, comptée « 1 et 2 et 3 et ».',
+        'Après l’annulaire, reviens par le majeur puis l’index. L’ordre complet : pouce, index, majeur, annulaire, majeur, index. Cela fait six notes, donc une mesure à trois temps, comptée « 1 et 2 et 3 et ».',
         'Le pouce tombe toujours sur le 1. C’est lui qui fait entendre la valse ; les cinq autres notes restent égales entre elles.',
       ],
       { kind: 'grille', chords: ['Am'], pattern: PIMAMI, doigts: true },
@@ -313,7 +313,7 @@ export const SI_MINEUR: Lesson = {
       'Je fais taire la corde 6',
       [
         ['J’appuie plus fort avec l’index', 'Les cordes 5 à 1 sont déjà nettes : serrer davantage fatigue la main sans rien changer.'],
-        ['Je rapproche l’annulaire de la barre', 'Sa corde sonne déjà bien : le défaut vient d’ailleurs.'],
+        ['Je rapproche l’annulaire de la frette', 'Sa corde sonne déjà bien : le défaut vient d’ailleurs.'],
         ['Je gratte à partir de la corde 4', 'Tu perdrais la corde 5, qui joue {n:11}, la note qui donne son nom à l’accord.'],
       ],
       'La corde 6 à vide joue {s6}, qui n’est pas dans {c:Bm} et se mélange à la basse. Le bout de l’index l’effleure, et le grave redevient net.',

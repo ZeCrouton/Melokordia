@@ -155,7 +155,7 @@ export const CHANSONS: Lesson[] = [
         'Où poses-tu le doigt pour jouer cette note ?',
         4,
         [{ string: 5, fret: 3 }],
-        'Le chiffre est sur la deuxième ligne en partant du bas : la corde 5. Il indique la case 3. C’est la basse de {c:C}.',
+        'Le chiffre est sur la deuxième ligne en partant du bas : la corde 5. Il indique la case 3. C’est la note la plus grave de {c:C}.',
         'La ligne du bas est la corde la plus grave. Compte les lignes à partir d’elle.',
         { kind: 'tab', columns: [[n(5, 3)]] },
       ),
@@ -171,7 +171,7 @@ export const CHANSONS: Lesson[] = [
         'Quel accord grattes-tu en lisant cette tablature ?',
         '{c:Am}',
         [
-          ['{c:E}', 'La forme est la même, décalée d’une corde vers les graves : l’index serait sur la corde 3, et la corde 6 sonnerait.'],
+          ['{c:E}', 'La forme est la même, décalée d’une corde vers la corde 6 : l’index serait sur la corde 3, et la corde 6 sonnerait.'],
           ['{c:C}', '{c:C} a la case 3 sur la corde 5, et la corde 3 à vide.'],
           ['{c:Dm}', '{c:Dm} ne sonne que sur quatre cordes, avec la case 3 sur la corde 2.'],
         ],

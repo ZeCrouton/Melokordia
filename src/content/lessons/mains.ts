@@ -72,9 +72,15 @@ export const ACCORDAGE: Lesson[] = [
           'Sans accordeur, tu peux accorder une corde à partir de la corde d’à côté, si celle-là est déjà juste.',
           'Appuie sur la corde 6, case 5 (le rond sur le schéma) et gratte. La note doit être la même que celle de la corde 5 à vide. Si elles sonnent différemment, tourne la mécanique de la corde 5 jusqu’à ce qu’elles soient identiques.',
           'La même astuce marche de la corde 5 à la corde 4, de la corde 4 à la corde 3, et de la corde 2 à la corde 1 : toujours la case 5.',
-          'Pourquoi 5 ? Chaque case monte la note d’un demi-ton. Entre deux cordes voisines, la guitare est accordée avec un écart de 5 demi-tons : à la case 5, tu retrouves donc exactement la note de la corde suivante.',
-          'Pour entendre l’écart : tant que les deux notes diffèrent, un battement, une sorte de « ouah-ouah », se superpose. Il ralentit à mesure que tu t’approches, et disparaît quand la corde est juste.',
           'Cette astuce suppose que la première corde est juste : accorde d’abord la corde 6 avec l’accordeur. Elle dépanne, mais l’accordeur reste la référence.',
+        ],
+        { kind: 'fretboard', frets: 7, marks: [{ string: 6, fret: 5, label: '5' }] },
+      ),
+      info(
+        'Pourquoi la case 5, et comment entendre l’écart',
+        [
+          'Chaque case monte la note d’un demi-ton, le plus petit écart entre deux notes sur la guitare. Entre deux cordes voisines, la guitare est accordée avec un écart de 5 demi-tons : à la case 5, tu retrouves donc exactement la note de la corde suivante.',
+          'Pour entendre si les deux cordes sont d’accord, fais-les sonner ensemble. Tant que leurs notes diffèrent un peu, le son ondule, une sorte de « ouah-ouah ». L’ondulation ralentit à mesure que tu t’approches, et disparaît quand la corde est juste.',
         ],
         { kind: 'fretboard', frets: 7, marks: [{ string: 6, fret: 5, label: '5' }] },
       ),
@@ -234,21 +240,21 @@ export const MAINS: Lesson[] = [
     id: 'mains-appuyer',
     universeId: 'mains',
     title: 'Bien appuyer sur une corde',
-    summary: 'Le bout du doigt, près de la barre : la clé d’un son net.',
+    summary: 'Le bout du doigt, près de la frette : la clé d’un son net.',
     minutes: 5,
     steps: [
       info(
         'Où poser le doigt dans la case',
         [
-          'Une case est l’espace entre deux barres de métal. Place le bout de ton doigt tout près de la barre du bas, du côté de la caisse, sans la toucher (le doigt sur le schéma).',
-          'C’est la barre de métal qui arrête la corde : plus ton doigt est près d’elle, moins il faut appuyer pour que la corde sonne net.',
+          'Rappel : les frettes sont les barres de métal du manche, et une case est l’espace entre deux frettes. Place le bout de ton doigt dans la case, tout près de la frette côté caisse (celle du bas sur le schéma), sans la toucher.',
+          'C’est cette frette qui arrête la corde : plus ton doigt est près d’elle, moins il faut appuyer pour que la corde sonne net.',
         ],
         { kind: 'appui', variant: 'bon' },
       ),
       info(
         'Si c’est mal placé',
         [
-          'Trop loin de cette barre, la corde grésille. Posé sur la barre, le son est étouffé.',
+          'Doigt trop loin de cette frette : la corde grésille, elle vibre contre le métal. Doigt posé dessus : le son est étouffé, la corde ne peut plus vibrer.',
           'Appuie avec le bout du doigt, la partie un peu dure, et pas avec le plat du doigt : à plat, tu touches aussi la corde voisine.',
         ],
         { kind: 'appui', variant: 'erreurs' },
@@ -260,32 +266,32 @@ export const MAINS: Lesson[] = [
       ]),
       choice(
         'Tu appuies sur la corde 2, case 1, et le son grésille. Que fais-tu ?',
-        'Je rapproche le doigt de la barre',
+        'Je rapproche le doigt de la frette',
         [
-          ['Je recule le doigt vers le milieu de la case', 'Plus tu es loin de la barre, plus la corde grésille.'],
+          ['Je recule le doigt vers le milieu de la case', 'Plus tu es loin de la frette, plus la corde grésille.'],
           ['Je gratte moins fort', 'Le grésillement vient de l’appui, pas de la force du coup.'],
-          ['Je pose le doigt juste sur la barre', 'Sur la barre, le son devient étouffé.'],
+          ['Je pose le doigt juste sur la frette', 'Sur la frette, le son devient étouffé.'],
         ],
-        'Un doigt tout près de la barre côté caisse suffit pour un son net.',
-        'Regarde où est ton doigt par rapport à la barre du bas.',
+        'Un doigt tout près de la frette côté caisse suffit pour un son net.',
+        'Regarde où est ton doigt par rapport à la frette du bas.',
         { kind: 'appui', variant: 'loin' },
       ),
       match(
         'Relie chaque problème à sa cause.',
         [
-          ['La corde grésille', 'Doigt trop loin de la barre'],
-          ['Le son est étouffé', 'Doigt posé sur la barre'],
+          ['La corde grésille', 'Doigt trop loin de la frette'],
+          ['Le son est étouffé', 'Doigt posé sur la frette'],
           ['Une corde voisine sonne mal', 'Doigt trop à plat'],
           ['Le bout des doigts fait mal', 'Normal au début, la peau s’épaissit'],
         ],
-        'Grésillement : rapproche le doigt de la barre. Son étouffé : décale-le avant la barre. Corde voisine : appuie avec le bout du doigt. Douleur : ça passe avec la pratique.',
+        'Grésillement : rapproche le doigt de la frette. Son étouffé : décale-le avant la frette. Corde voisine : appuie avec le bout du doigt. Douleur : ça passe avec la pratique.',
         'Une corde grésille quand elle vibre contre le métal. Elle est étouffée quand elle ne peut plus vibrer. Quelle place du doigt provoque l’un, puis l’autre ?',
       ),
       practice(
         'Teste un appui net',
         [
-          'Pose ton index sur la corde 2, case 1, près de la barre du bas. Gratte seulement la corde 2 : le son doit être net.',
-          'Si ça grésille, rapproche le doigt de la barre. Si c’est étouffé, éloigne-le un peu. Essaie ensuite avec les autres doigts.',
+          'Pose ton index sur la corde 2, case 1, près de la frette du bas. Gratte seulement la corde 2 : le son doit être net.',
+          'Si ça grésille, rapproche le doigt de la frette. Si c’est étouffé, éloigne-le un peu. Essaie ensuite avec les autres doigts.',
         ],
         { kind: 'fretboard', frets: 4, marks: [{ string: 2, fret: 1, finger: 1 }] },
       ),
@@ -302,7 +308,7 @@ export const MAINS: Lesson[] = [
         'Où gratter',
         [
           'La main qui gratte passe au-dessus de la rosace, le grand trou rond de la caisse. Le son y est rond et plein.',
-          'Près du chevalet, la corde est plus rigide et vibre moins largement : le son devient fin et métallique. Près du manche, il devient sourd et mou. Au-dessus de la rosace, tu obtiens le meilleur équilibre.',
+          'Près du chevalet, la pièce qui retient les cordes en bas de la caisse, la corde est plus rigide et vibre moins largement : le son devient fin et métallique. Près du manche, il devient sourd et mou. Au-dessus de la rosace, tu obtiens le meilleur équilibre.',
         ],
         { kind: 'parts', highlight: ['rosace'] },
       ),
@@ -338,7 +344,7 @@ export const MAINS: Lesson[] = [
       practice(
         'Gratte les cordes à vide',
         [
-          'Gratte les 6 cordes à vide, vers le bas, au rythme de 1, 2, 3, 4 : un coup sur chaque chiffre. Garde le poignet souple.',
+          'Gratte les 6 cordes à vide, c’est-à-dire sans appuyer avec l’autre main. Va vers le bas : de la corde 6, la plus épaisse, à la corde 1, la plus fine. Compte 1, 2, 3, 4 et donne un coup sur chaque chiffre. Garde le poignet souple.',
           'Écoute : le son doit être régulier, ni trop fort ni trop dur.',
         ],
         { kind: 'strum', pattern: ['D', '-', 'D', '-', 'D', '-', 'D', '-'] },
@@ -358,7 +364,7 @@ export const MAINS: Lesson[] = [
         [
           'Joue une seule corde à la fois, vers le bas, avec un petit geste : plus le médiator va loin, plus il risque de toucher la corde voisine.',
           'Garde le majeur au-dessus de la corde 3, même quand il n’appuie pas : moins il s’éloigne, plus il revient vite.',
-          'Fredonne les paroles pour tenir le rythme : « Au clair de la lune, mon ami Pierrot ». Si tu n’as pas le temps de changer de corde, baisse le tempo jusqu’à 50.',
+          'Fredonne les paroles pour tenir le rythme : « Au clair de la lune, mon ami Pierrot ». Si tu n’as pas le temps de changer de corde, ralentis : sous le tableau, règle le tempo, c’est-à-dire la vitesse, sur 50.',
         ],
         AU_CLAIR,
         90,

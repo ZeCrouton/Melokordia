@@ -109,7 +109,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     title: 'Comparer deux cordes à l’oreille',
     body: [
       'Joue la corde 6, case 5, puis la corde 5 à vide : les deux notes doivent être identiques. Continue avec les cordes suivantes, toujours en case 5, sauf sur la corde 3 où l’on appuie en case 4.',
-      'Fais sonner les deux cordes ensemble et écoute le battement : plus il est lent, plus elles sont proches.',
+      'Fais sonner les deux cordes ensemble et écoute le son onduler (« ouah-ouah ») : plus l’ondulation est lente, plus les deux notes sont proches.',
     ],
     goal: 'Tu dis pour chaque paire si elle est juste, et l’accordeur te donne raison.',
     illustration: { kind: 'fretboard', frets: 5, marks: ([6, 5, 4, 2] as StringNo[]).map((string) => ({ string, fret: 5, label: '5' })).concat({ string: 3, fret: 4, label: '4' }) },
@@ -137,7 +137,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     title: 'Quatre doigts, quatre cases',
     body: [
       'Sur la corde 1, joue les cases 5, 6, 7 et 8 avec l’index, le majeur, l’annulaire et le petit doigt, une note par battement. Passe ensuite à la corde 2, puis continue jusqu’à la corde 6.',
-      'En case 5, l’écart entre les doigts est plus petit et la corde plus souple. Quand c’est facile, descends d’une case vers la tête : les cases s’élargissent peu à peu.',
+      'En case 5, l’écart entre les doigts est plus petit et la corde plus souple. Quand c’est facile, décale toute la main d’une case vers la tête : les cases s’élargissent peu à peu.',
       'Laisse chaque doigt posé quand le suivant arrive : la main apprend à s’ouvrir sans bouger. Si elle fatigue, arrête-toi et secoue-la.',
     ],
     goal: 'Les quatre notes s’enchaînent sur chaque corde, sans que la main se déplace.',
@@ -149,10 +149,10 @@ export const LESSON_DRILLS: LessonDrill[] = [
   {
     id: 'deux-cordes',
     lessonId: 'mains-doigts',
-    title: 'Monter sur une corde, redescendre sur l’autre',
+    title: 'Aller sur une corde, revenir sur l’autre',
     body: [
       'Joue les cases 5, 6, 7 et 8 de la corde 6, une note par battement, puis les cases 8, 7, 6 et 5 de la corde 5. Recommence avec les cordes 4 et 3, puis 2 et 1.',
-      'En descendant, pose les quatre doigts avant de jouer, puis retire-les un par un : la note suivante est déjà prête quand tu lèves un doigt.',
+      'Au retour, pose les quatre doigts avant de jouer, puis retire-les un par un : la note suivante est déjà prête quand tu lèves un doigt.',
     ],
     goal: 'Le passage d’une corde à l’autre ne fait pas de trou entre les notes.',
     illustration: { kind: 'fretboard', first: 5, frets: 8, marks: ([6, 5] as StringNo[]).flatMap((string) => [1, 2, 3, 4].map((f) => ({ string, fret: f + 4, finger: f }))) },
@@ -380,7 +380,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
       { title: 'Seulement le 2 et le 4', text: 'Ne joue plus que le 2 et le 4. Le bras balance toujours, mais touche les cordes seulement à ces deux moments.', pattern: ['-', '-', 'D', '-', '-', '-', 'D', '-'], bars: 4 },
       { title: 'Bas-haut avec le 2 et le 4 plus forts', text: 'Rejoue en bas-haut. Les coups du 2 et du 4 prennent plus d’ampleur, sans arriver plus tôt. Le schéma est le même qu’à l’étape 1 : la force ne se dessine pas.', pattern: BAS_HAUT, bars: 4 },
     ],
-    why: ['Dans beaucoup de chansons, la caisse claire de la batterie frappe sur le 2 et le 4. Les marquer à la guitare donne le même élan, même quand tu joues seul.'],
+    why: ['Dans beaucoup de chansons, le tambour au son sec de la batterie, la caisse claire, frappe sur le 2 et le 4. Les marquer à la guitare donne le même élan, même quand tu joues seul.'],
     goal: 'En fermant les yeux, tu entends clairement le 2 et le 4 sortir du reste.',
     seconds: 90,
     click: true,
@@ -393,7 +393,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     body: ['Pose {c:Em} et règle un tempo où le motif pop-folk est facile.'],
     stages: [
       { title: 'Huit mesures propres', text: 'Joue le motif sur {c:Em} à un tempo où il est facile. Vise huit mesures propres.', pattern: POP_FOLK, bars: 8, chord: 'Em' },
-      { title: 'Cinq battements de plus', text: 'Monte le tempo de 5 battements par minute avec le réglage du tempo, puis rejoue huit mesures propres. Si le geste se crispe ou qu’un coup saute, redescends de 10.', pattern: POP_FOLK, bars: 8, chord: 'Em' },
+      { title: 'Cinq battements de plus', text: 'Augmente la vitesse de 5 battements par minute, avec le bouton + du tempo, puis rejoue huit mesures propres. Si le geste se crispe ou qu’un coup saute, redescends de 10.', pattern: POP_FOLK, bars: 8, chord: 'Em' },
     ],
     why: ['Répéter un motif raté l’apprend tel quel : on accélère seulement ce qui est déjà juste.'],
     goal: 'Huit mesures propres, 5 battements par minute plus vite que la dernière fois.',
@@ -460,7 +460,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
       'La chanson complète, seize mesures. Les deux premières lignes et la dernière, tu les connais. Travaille d’abord seule la troisième, de « Ma chandelle » à « feu » : {c:D}, {c:Am}, {c:D}, {c:D}.',
       'Enchaîne ensuite le tout, un coup vers le bas par temps, en chantant ou en fredonnant.',
     ],
-    why: ['La troisième ligne se joue sans aucun {c:G}, l’accord de repos : cette absence crée une attente, et le retour du premier air la résout. C’est ce contraste qui fait vivre une chanson à deux airs.'],
+    why: ['La troisième ligne se joue sans aucun {c:G}, l’accord de repos : cette absence crée une attente, et le retour du premier air y répond. C’est ce contraste qui fait vivre une chanson à deux airs.'],
     goal: 'Les seize mesures sans t’arrêter, avec la voix.',
     illustration: AU_CLAIR_ENTIER,
     seconds: 120,
@@ -549,7 +549,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     lessonId: 'progresser-arpeges',
     title: 'Un arpège régulier',
     body: [
-      'Pose {c:Em} et joue la basse, corde 6, puis les cordes 3, 2 et 3, une note par battement. Après deux mesures, passe à {c:Am} : la basse devient la corde 5, les autres cordes ne changent pas. Sur le schéma, le point rouge est la basse.',
+      'Pose {c:Em} et joue la basse, corde 6, puis les cordes 3, 2 et 3, une note par battement. Après deux mesures, passe à {c:Am} : la basse devient la corde 5, les autres cordes ne changent pas. Sur le schéma, la case rouge est la basse.',
       'Change d’accord pendant la dernière note, pour que la nouvelle basse tombe sur le temps 1.',
     ],
     goal: 'Les notes ont toutes la même durée, même au moment du changement.',
@@ -563,7 +563,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     lessonId: 'progresser-arpeges',
     title: 'Quatre cordes, quatre temps',
     body: [
-      'Pose {c:Em} et joue la basse, corde 6, puis les cordes 3, 2 et 1, une note par battement. Après deux mesures, passe à {c:Am} avec la basse sur la corde 5. Sur le schéma, le point rouge est la basse.',
+      'Pose {c:Em} et joue la basse, corde 6, puis les cordes 3, 2 et 1, une note par battement. Après deux mesures, passe à {c:Am} avec la basse sur la corde 5. Sur le schéma, la case rouge est la basse.',
       'Suis le médiator des yeux au début, puis regarde ailleurs : la main doit apprendre l’écart entre la basse et la corde 3, qui est le plus grand saut.',
     ],
     goal: 'Quatre tours de grille sans jouer une corde à la place d’une autre.',
@@ -591,7 +591,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     lessonId: 'progresser-doigts',
     title: 'L’arpège à huit notes',
     body: [
-      'Deux notes par battement : p, i, m, i, a, i, m, i. L’index revient une note sur deux, sur la corde 3 ; les autres doigts tournent autour de lui.',
+      'Deux notes par battement, dans cet ordre : pouce, index, majeur, index, annulaire, index, majeur, index. L’index revient une note sur deux, sur la corde 3 ; les autres doigts tournent autour de lui.',
       'Commence sur un seul accord, sans métronome, jusqu’à ce que l’ordre des doigts vienne sans y penser. Lance ensuite la grille.',
     ],
     why: ['Cet arpège tient une mesure entière à quatre temps : il convient à la plupart des chansons lentes que tu accompagnes d’habitude au médiator.'],
@@ -621,10 +621,10 @@ export const LESSON_DRILLS: LessonDrill[] = [
     lessonId: 'progresser-barres',
     title: 'Le barré, de la case 5 à la case 1',
     body: [
-      'Couche l’index en case 5 et joue les cordes une par une. Quand elles sonnent toutes, descends d’une case vers la tête, et recommence.',
+      'Couche l’index en case 5 et joue les cordes une par une. Quand elles sonnent toutes, recule d’une case vers la tête, et recommence.',
       'On commence en case 5 parce que la corde y est plus facile à enfoncer : près de la grosse barre du haut, elle résiste davantage. Relâche la main toutes les dix secondes.',
     ],
-    goal: 'Cinq cordes sur six sonnent net, une case plus bas que la dernière fois.',
+    goal: 'Cinq cordes sur six sonnent net, une case plus près de la tête que la dernière fois.',
     illustration: { kind: 'fretboard', frets: 6, marks: index(5) },
     seconds: 90,
     click: false,
@@ -649,7 +649,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     lessonId: 'progresser-majeur-mineur',
     title: 'Chanter la note qui change',
     body: [
-      'Joue {c:D}, puis la corde 1 seule, et chante cette note : c’est la tierce. Fais de même avec {c:Dm} : elle descend d’une case, et ta voix avec elle.',
+      'Joue {c:D}, puis la corde 1 seule, et chante cette note : c’est la tierce, celle qui rend l’accord majeur ou mineur. Fais de même avec {c:Dm} : elle descend d’une case, et ta voix avec elle.',
       'Lance ensuite le minuteur et chante la tierce de chaque accord pendant qu’il sonne, sans jouer la corde 1 seule avant.',
     ],
     why: ['On retient mieux un écart que l’on a chanté qu’un écart seulement entendu. Si la note est trop aiguë, chante-la plus bas : même note, autre hauteur de voix.'],
@@ -847,7 +847,7 @@ export const LESSON_DRILLS: LessonDrill[] = [
     lessonId: 'progresser-pentatonique',
     title: 'La gamme, aller et retour',
     body: [
-      'Joue la gamme en montant puis en descendant, deux notes par temps. Si une note s’éteint ou grésille, baisse le tempo de 10.',
+      'Joue la gamme en montant puis en descendant, deux notes par temps. Si une note s’éteint ou grésille, ralentis de 10 battements par minute.',
       'Quand elle est nette, pars d’une autre corde que la 6 : tu apprendras la position, et pas seulement la suite de gestes.',
     ],
     goal: 'Un aller et retour net, sans regarder le schéma.',

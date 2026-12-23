@@ -23,7 +23,7 @@ export const PROGRESSER: Lesson[] = [
       info(
         'Un exemple sur {c:Em}',
         [
-          'Pose {c:Em}. Joue la corde 6, puis la corde 3, puis la corde 2, puis la corde 1, calmement, l’une après l’autre. Sous l’accord, chaque chiffre est la corde à jouer.',
+          'Pose {c:Em}. Joue la corde 6, puis la corde 3, puis la corde 2, puis la corde 1, calmement, l’une après l’autre. Sur le schéma, chaque case donne le numéro de la corde à jouer.',
           'Laisse les notes résonner ensemble : n’étouffe pas la corde précédente.',
         ],
         { kind: 'grille', chords: ['Em'], pattern: ['6', '-', '3', '-', '2', '-', '1', '-'] },
@@ -60,7 +60,7 @@ export const PROGRESSER: Lesson[] = [
     steps: [
       info('Un doigt pour toutes les cordes', [
         'Pour un accord barré, l’index se pose en travers de toutes les cordes, dans la même case, sur son côté (le bord du côté du pouce).',
-        'Ce doigt joue le rôle de la grosse barre du haut : il permet de jouer la même forme d’accord ailleurs sur le manche.',
+        'Ce doigt remplace la grosse barre du haut du manche. Tu peux alors jouer la même forme d’accord plus loin sur le manche, et obtenir d’autres accords.',
       ], BARRE_5),
       info(
         'Le but : {c:F} barré, en case 1',
@@ -84,14 +84,14 @@ export const PROGRESSER: Lesson[] = [
           ['Je relâche un peu l’index', 'Moins d’appui, plus de grésillement.'],
           ['J’appuie avec le plat de l’index', 'Le plat de l’index est mou : le côté, plus dur, appuie mieux sur les cordes.'],
         ],
-        'Le côté de l’index, plus dur, appuie plus efficacement, surtout tout près de la barre.',
+        'Le côté de l’index, plus dur, appuie plus efficacement, surtout tout près de la frette.',
         'Une corde grésille quand l’appui est trop mou. Quelle partie de ton index est la plus ferme ?',
       ),
       practice(
         'Teste ton index',
         [
-          'Pose ton index en travers des 6 cordes, sur son côté, case 5, près de la barre. Gratte les cordes une par une : lesquelles sonnent mal ?',
-          'On commence en case 5 parce que la corde y est plus facile à enfoncer qu’en case 1, tout près de la grosse barre du haut. Tu descendras d’une case à la fois.',
+          'Pose ton index en travers des 6 cordes, sur son côté, case 5, près de la frette. Gratte les cordes une par une : lesquelles sonnent mal ?',
+          'On commence en case 5 parce que la corde y est plus facile à enfoncer qu’en case 1, tout près de la grosse barre du haut. Quand ce sera net, rapproche-toi de la tête, une case à la fois.',
           'Penche légèrement l’index sur le côté, et appuie un peu plus fort là où ça grésille. Fais des pauses.',
         ],
         BARRE_5,

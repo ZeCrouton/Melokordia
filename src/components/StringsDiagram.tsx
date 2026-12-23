@@ -17,7 +17,7 @@ export function StringsDiagram({
   notation: Notation
   highlight?: 1 | 2 | 3 | 4 | 5 | 6
   leftHanded?: boolean
-  /** Écrit sous chaque corde la lettre du doigt qui la joue. */
+  /** Écrit sous chaque corde le nom du doigt qui la joue. */
   doigts?: boolean
 }) {
   const order = leftHanded ? [...STRINGS].reverse() : STRINGS
@@ -37,17 +37,18 @@ export function StringsDiagram({
             <text x={x} y="236" textAnchor="middle" fontFamily="'Fredoka Variable', sans-serif" fontWeight="600" fontSize="21" fill={dim ? '#8277b8' : INK}>
               {openStringName(n, notation)}
             </text>
-            {doigts && (
-              <>
-                <circle cx={x} cy="268" r="17" fill="#ffd23f" stroke={INK} strokeWidth="3" />
-                <text x={x} y="275" textAnchor="middle" fontFamily="'Fredoka Variable', sans-serif" fontWeight="700" fontSize="21" fill={INK}>
-                  {plucking(n).letter}
-                </text>
-              </>
-            )}
           </g>
         )
       })}
+      {doigts && (
+        <g fontFamily="'Fredoka Variable', sans-serif" fontWeight="600" fontSize="16" fill={INK}>
+          <path d={leftHanded ? 'M184 252H316' : 'M14 252H146'} stroke="#ff5a5f" strokeWidth="6" strokeLinecap="round" />
+          <text x={leftHanded ? 246 : 84} y="278" textAnchor="middle">pouce</text>
+          <text x={leftHanded ? 138 : 192} y="258" textAnchor="middle">index</text>
+          <text x={leftHanded ? 84 : 246} y="278" textAnchor="middle">majeur</text>
+          <text x={leftHanded ? 2 : 328} y="258" textAnchor={leftHanded ? 'start' : 'end'}>annulaire</text>
+        </g>
+      )}
     </svg>
   )
 }

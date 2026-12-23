@@ -25,7 +25,7 @@ export const ACCORDS: Lesson[] = [
         body: [
           'Un pion coloré montre où poser un doigt. Le chiffre dans le pion dit quel doigt : 1 = index, 2 = majeur, 3 = annulaire, 4 = auriculaire.',
           'Un rond au-dessus d’une corde : tu grattes cette corde à vide, sans doigt dessus.',
-          'Une croix au-dessus d’une corde : tu ne grattes pas cette corde. La note la plus grave joue le rôle de socle : on y place de préférence celle qui donne son nom à l’accord. On laisse donc de côté les cordes plus graves que cette note.',
+          'Une croix au-dessus d’une corde : tu ne grattes pas cette corde. Pourquoi ? La note la plus grave est le socle de l’accord. L’accord sonne mieux quand ce socle est la note qui lui donne son nom : {n:9} pour un accord de {n:9}. Les cordes plus graves que cette note restent donc muettes.',
         ],
         illustration: { kind: 'chord', chord: 'Em' },
       },
@@ -40,7 +40,7 @@ export const ACCORDS: Lesson[] = [
             { text: 'Je l’étouffe avec le pouce en grattant tout', why: 'Possible avec de l’expérience, mais ce n’est pas ce que dit la croix : elle demande simplement de ne pas jouer la corde.' },
           ],
           answer: 0,
-          explain: 'Une croix signale une corde qu’on ne joue pas : le geste commence plus bas, à la corde suivante.',
+          explain: 'Une croix signale une corde qu’on ne joue pas : le geste commence à la corde suivante.',
           hint: 'La croix est le contraire du rond.',
         },
       },
@@ -89,7 +89,7 @@ export const ACCORDS: Lesson[] = [
         body: [
           'Une suite d’accords écrite dans des cases s’appelle une grille. Chaque case dure quatre battements : c’est une mesure. Compte 1, 2, 3, 4, gratte une fois sur le 1, là où se trouve la flèche, puis laisse sonner.',
           'Chaque accord dure deux mesures. Si tes doigts ne sont pas prêts à la première, continue de compter et gratte à la deuxième : le temps ne s’arrête pas, même quand tu cherches l’accord.',
-          'De {c:Em} à {c:Am}, le majeur et l’annulaire se décalent ensemble d’une corde, puis l’index se pose. Commence vers 50 battements par minute.',
+          'De {c:Em} à {c:Am}, le majeur et l’annulaire se décalent ensemble d’une corde, puis l’index se pose. Commence lentement : règle le tempo, la vitesse, sur 50 battements par minute.',
         ],
         illustration: { kind: 'grille', chords: ['Em', 'Em', 'Am', 'Am'], pattern: UN_COUP },
         seconds: 90,

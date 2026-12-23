@@ -47,7 +47,7 @@ export const PERFECTIONNEMENT: Lesson[] = [
       info('Des accords numérotés', [
         'Dans une tonalité, on numérote les accords à partir de celui qui porte son nom. En {c:G}, on compte les notes : {n:7} (1), {n:9} (2), {n:11} (3), {n:0} (4), {n:2} (5), {n:4} (6).',
         'Les accords 1, 4 et 5 sont majeurs : {c:G}, {c:C} et {c:D}. Les accords 2 et 6 sont mineurs : {c:Am} et {c:Em}. Le 3 est mineur aussi, mais sa forme est plus difficile : on le laisse de côté ici.',
-        'Ces numéros servent à une chose : une suite d’accords garde le même caractère dans toutes les tonalités. Tu apprends une suite une fois, et tu la rejoues partout.',
+        'Ces numéros désignent des accords, pas des doigts ni des cordes. Ils servent à une chose : une suite d’accords garde le même caractère dans toutes les tonalités. Tu apprends une suite une fois, et tu la rejoues partout.',
       ]),
       info(
         'La suite 1, 5, 6, 4',
@@ -112,7 +112,7 @@ export const PERFECTIONNEMENT: Lesson[] = [
     id: 'progresser-contretemps',
     universeId: 'progresser',
     title: 'Jouer à contretemps',
-    summary: 'Déplacer les coups entre les temps pour donner de l’élan.',
+    summary: 'Jouer entre les temps, sur les « et », pour donner de l’élan.',
     minutes: 7,
     steps: [
       info(
@@ -180,24 +180,24 @@ export const PERFECTIONNEMENT: Lesson[] = [
     id: 'progresser-capodastre',
     universeId: 'progresser',
     title: 'Le capodastre',
-    summary: 'Changer de tonalité sans changer de doigtés.',
+    summary: 'Jouer plus aigu sans changer la position de tes doigts.',
     minutes: 6,
     steps: [
       info(
         'Une barre qu’on déplace',
         [
-          'Le capodastre, ou capo, est une pince qui appuie sur toutes les cordes dans une même case. Il joue le rôle de la grosse barre du haut, plus loin sur le manche.',
-          'Tu gardes tes doigtés habituels, et tu comptes les cases à partir du capodastre. Chaque case monte tous les accords d’un demi-ton.',
+          'Le capodastre, ou capo, est une pince qui appuie sur toutes les cordes dans une même case. C’est comme si la grosse barre du haut s’était déplacée plus loin sur le manche.',
+          'Tu gardes tes positions d’accords habituelles, et tu comptes les cases à partir du capodastre. Chaque case monte tous les accords d’un demi-ton.',
           'Écoute la forme de {c:G}, sans capodastre puis avec un capodastre en case 2.',
         ],
         { kind: 'capo', chord: 'G', fret: 2 },
       ),
       info('À quoi il sert', [
         'D’abord à chanter : si une chanson est trop grave pour ta voix, tu avances le capodastre d’une case ou deux, et tu rejoues exactement la même chose.',
-        'Ensuite à éviter les accords difficiles : une chanson pleine de barrés peut devenir une suite d’accords ouverts, avec le capodastre placé au bon endroit.',
+        'Ensuite à éviter les accords difficiles : une chanson pleine de barrés peut se jouer avec des accords simples, ceux que tu connais déjà, avec le capodastre placé au bon endroit.',
       ]),
       info('Bien le poser', [
-        'Place-le juste derrière la barre de métal, côté tête, sans la recouvrir. C’est la même règle que pour un doigt : plus près de la barre, il faut moins de force, et la corde ne grésille pas.',
+        'Place-le juste derrière la frette, côté tête, sans la recouvrir. C’est la même règle que pour un doigt : plus près de la frette, il faut moins de force, et la corde ne grésille pas.',
         'Gratte ensuite les cordes une par une. Si l’une sonne mal, replace la pince bien droite.',
         'Vérifie aussi l’accord de ta guitare : en serrant les cordes, le capodastre peut les faire monter légèrement. Retouche-les si besoin.',
       ]),
@@ -217,8 +217,8 @@ export const PERFECTIONNEMENT: Lesson[] = [
         'Je pose le capodastre et je garde les mêmes formes',
         [
           ['Je détends les cordes', 'Les notes descendraient : la chanson serait encore plus grave.'],
-          ['Je gratte plus près du chevalet', 'Le timbre devient plus brillant, mais les notes ne changent pas.'],
-          ['Je pose le capodastre et je cherche de nouveaux doigtés', 'L’intérêt du capodastre est justement de garder les mêmes doigtés.'],
+          ['Je gratte plus près du chevalet', 'Le son devient plus brillant, mais les notes ne changent pas.'],
+          ['Je pose le capodastre et je cherche de nouvelles positions', 'L’intérêt du capodastre est justement de garder les mêmes positions.'],
         ],
         'En case 1 ou 2, le capodastre monte tous les accords ensemble : tes doigts ne changent rien, et la chanson reste la même, un peu plus aiguë.',
         'Il faut monter toutes les notes de la même distance.',
@@ -244,15 +244,15 @@ export const PERFECTIONNEMENT: Lesson[] = [
       info(
         'Séparer la basse et l’accord',
         [
-          'Au lieu de gratter tout l’accord à chaque temps, tu joues une corde grave seule, puis les cordes fines. On croit entendre deux instruments : une basse et une guitare. C’est un accompagnement typique du folk et de la country.',
-          'Temps 1 : première basse (B1). Temps 2 : accord. Temps 3 : deuxième basse (B2). Temps 4 : accord.',
-          'Pour {c:C}, B1 est la corde 5 et B2 la corde 4.',
+          'Au lieu de gratter tout l’accord à chaque temps, tu joues une corde grave seule, puis les cordes fines. La note grave s’appelle la basse. On croit entendre deux instruments : une basse et une guitare. C’est un accompagnement typique du folk et de la country.',
+          'Temps 1 : première basse, seule. Temps 2 : les cordes fines, d’un coup. Temps 3 : deuxième basse, seule. Temps 4 : les cordes fines.',
+          'Pour {c:C}, la première basse est la corde 5 et la deuxième la corde 4. Sur le schéma, une case rouge donne la corde à jouer seule ; une flèche veut dire que tu grattes les cordes fines.',
         ],
         { kind: 'strum', pattern: BASSE, chord: 'C' },
       ),
       info('Quelles cordes choisir', [
-        'B1 est la corde la plus grave de l’accord, celle de la note qui lui donne son nom. Pour {c:Em}, {c:E} et {c:G}, c’est la corde 6. Pour {c:Am}, {c:A} et {c:C}, la corde 5. Pour {c:D} et {c:Dm}, la corde 4.',
-        'B2 est en général la corde voisine, plus fine d’un rang. Exception : pour {c:G}, on saute la corde 5 et on joue la corde 4 à vide, {s4}, car elle sonne plus stable avec {n:7}.',
+        'La première basse est la corde la plus grave de l’accord, celle de la note qui lui donne son nom. Pour {c:Em}, {c:E} et {c:G}, c’est la corde 6. Pour {c:Am}, {c:A} et {c:C}, la corde 5. Pour {c:D} et {c:Dm}, la corde 4.',
+        'La deuxième basse est en général la corde voisine, un peu plus fine. Exception : pour {c:G}, on saute la corde 5 et on joue la corde 4 à vide, {s4}, car elle sonne plus stable avec {n:7}.',
         'Garde l’accord entier posé tout le temps : les deux basses sont déjà sous tes doigts.',
       ]),
       fret(
@@ -318,7 +318,7 @@ export const PERFECTIONNEMENT: Lesson[] = [
       practice(
         'Fais sonner les quatre cordes',
         [
-          'Pose la version réduite et joue les cordes 4, 3, 2 et 1 une par une. Si la corde 1 ou 2 grésille, tourne légèrement l’index sur son côté et rapproche-le de la barre de métal.',
+          'Pose la version réduite et joue les cordes 4, 3, 2 et 1 une par une. Si la corde 1 ou 2 grésille, tourne légèrement l’index sur son côté et rapproche-le de la frette.',
           'Relâche toutes les dix secondes : la main se fatigue vite sur cet accord, et une main crispée appuie moins bien.',
         ],
         PETIT_FA,

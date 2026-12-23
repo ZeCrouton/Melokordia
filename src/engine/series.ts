@@ -26,7 +26,7 @@ export const FAMILIES: Family[] = [
   { id: 'visuelle', title: 'Reconnaissance visuelle', text: 'Retrouver une corde, une partie de la guitare ou le schéma d’un accord.', color: 'var(--color-u1)', opensWith: 'decouvrir-manche', size: 8 },
   { id: 'placement', title: 'Placement des doigts', text: 'Trouver sur le manche la bonne case pour un accord, un barré ou un accordage.', color: 'var(--color-u2)', opensWith: 'decouvrir-accordage', size: 8 },
   { id: 'accords', title: 'Mémorisation des accords', text: 'Placer un accord de mémoire, trouver le doigt qui fait grésiller une corde, préparer un changement.', color: 'var(--color-u3)', opensWith: 'accords-premiers', size: 8 },
-  { id: 'rythmes', title: 'Rythmes à l’oreille', text: 'Retrouver à l’oreille les coups d’un motif, du plus simple au plus syncopé.', color: 'var(--color-u4)', opensWith: 'rythme-motifs', size: 5 },
+  { id: 'rythmes', title: 'Rythmes à l’oreille', text: 'Retrouver à l’oreille les coups d’un motif, du plus simple au plus difficile.', color: 'var(--color-u4)', opensWith: 'rythme-motifs', size: 5 },
   { id: 'oreille', title: 'Majeur ou mineur, à l’oreille', text: 'Entendre si un accord est majeur ou mineur, seul puis dans une suite.', color: 'var(--color-u6)', opensWith: 'progresser-majeur-mineur', size: 8 },
   { id: 'changements', title: 'Changements d’accords', text: 'Passer d’un accord à l’autre sur ta guitare, à un tempo qui monte.', color: 'var(--color-u5)', opensWith: 'enchainer-changer', size: 0 },
 ]
@@ -113,7 +113,7 @@ const buzzQuestions = (id: ChordId): Exercise[] => {
       why: n === finger ? undefined : held(n).length ? `${capital(fingerName(n))} appuie ailleurs : ${held(n).map(describePos).join(' ; ')}.` : `${capital(fingerName(n))} n’est pas posé dans {c:${id}}.`,
     })),
     answer: 0,
-    explain: `Dans {c:${id}}, la corde ${string} est tenue par ${fingerName(finger)}. Rapproche-le de la barre, sans reposer tout l’accord.`,
+    explain: `Dans {c:${id}}, la corde ${string} est tenue par ${fingerName(finger)}. Rapproche-le de la frette, sans reposer tout l’accord.`,
     hint: `Refais la forme dans le vide : quel doigt vient sur la corde ${string} ?`,
   }))
 }

@@ -10,16 +10,19 @@ const SLOT = 40
  * Flèche vers le bas = coup vers le bas, flèche vers le haut = coup vers le haut, tiret = on ne gratte pas.
  * Une case `null` est vide (rythmique en cours de saisie).
  */
-export function StrumPattern({ leftHanded = false, bass,  pattern, label = 'Rythmique', active, small = false, doigts = false }: { leftHanded?: boolean; /** Corde de la basse, quand l'accord joué est connu. */ bass?: number; /** Joué sans médiator : la lettre du doigt sous chaque corde. */ doigts?: boolean; /** Sous une chanson, la grille prend presque toute la place. */ small?: boolean; pattern: (Stroke | null)[]; label?: string; /** Case en cours de lecture (à partir de 0), pour suivre le son. */ active?: number }) {
-  if (pattern.some((p) => p !== null && /^[1-6]$/.test(p))) return <ArpeggioPattern pattern={pattern} label={label} active={active} small={small} doigts={doigts} leftHanded={leftHanded} bass={bass} />
-  const W = SLOT * 8 + 8
+export function StrumPattern({ bass,  pattern, label = 'Rythmique', active, small = false, doigts = false }: { /** Cordes de la première et de la deuxième basse, quand l'accord joué est connu. */ bass?: number[]; /** Joué sans médiator : la lettre du doigt sous chaque corde. */ doigts?: boolean; /** Sous une chanson, la grille prend presque toute la place. */ small?: boolean; pattern: (Stroke | null)[]; label?: string; /** Case en cours de lecture (à partir de 0), pour suivre le son. */ active?: number }) {
+  // Aux doigts, une mesure à trois temps occupe toute la largeur : les noms des doigts restent lisibles.
+  const W = SLOT * (doigts ? pattern.length : 8) + 8
   // À trois temps, les cases gardent leur taille et se centrent.
-  const left = 4 + (SLOT * (8 - pattern.length)) / 2
+  const left = 4 + (doigts ? 0 : (SLOT * (8 - pattern.length)) / 2)
   // Une seule basse par mesure : inutile de la numéroter.
   const alternate = pattern.includes('B2')
-  const spoken = pattern.map((p, i) => `${COUNTS[i]} ${p === 'D' ? 'bas' : p === 'U' ? 'haut' : p === '-' ? 'pause' : p === 'B1' ? (alternate ? 'première basse' : 'basse') : p === 'B2' ? 'deuxième basse' : p ? `corde ${p}` : 'vide'}${doigts && p && p !== '-' ? ` (${plucking(Number(p)).name})` : ''}`).join(', ')
+  /** La corde jouée seule ; inconnue pour une basse tant que l'accord n'est pas choisi. */
+  const stringOf = (p: Stroke) => (p[0] === 'B' ? bass?.[p === 'B2' ? 1 : 0] : Number(p))
+  const fingerOf = (p: Stroke) => (p[0] === 'B' ? 'pouce' : plucking(Number(p)).name)
+  const spoken = pattern.map((p, i) => `${COUNTS[i]} ${p === 'D' ? 'bas' : p === 'U' ? 'haut' : p === '-' ? 'pause' : p === 'B1' ? (alternate ? 'première basse' : 'basse') : p === 'B2' ? 'deuxième basse' : p ? `corde ${p}` : 'vide'}${doigts && p && p !== '-' ? ` (${fingerOf(p)})` : ''}`).join(', ')
   return (
-    <svg viewBox={`0 0 ${W} 112`} className={`mx-auto block w-full max-w-sm ${small ? 'tight:max-w-44' : 'tight:max-w-60'}`} role="img" aria-label={`${label} : ${spoken}`}>
+    <svg viewBox={`0 0 ${W} ${doigts ? 138 : 112}`} className={`mx-auto block w-full max-w-sm ${doigts ? (small ? 'tight:max-w-50' : 'tight:max-w-64') : small ? 'tight:max-w-44' : 'tight:max-w-60'}`} role="img" aria-label={`${label} : ${spoken}`}>
       {pattern.map((p, i) => {
         const cx = left + SLOT / 2 + i * SLOT
         const onBeat = i % 2 === 0
@@ -32,14 +35,20 @@ export function StrumPattern({ leftHanded = false, bass,  pattern, label = 'Ryth
             {p === 'D' && <path d={`M${cx} 46v36m-11-12 11 14 11-14`} stroke="#ff5a5f" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />}
             {p === 'U' && <path d={`M${cx} 92V56m-11 12 11-14 11 14`} stroke="#4cc9f0" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />}
             {p && !'DU-'.includes(p) && (
-              <text x={cx} y={doigts ? 62 : 76} textAnchor="middle" fontFamily="'Fredoka Variable', sans-serif" fontWeight="700" fontSize="20" fill={INK}>
-                {p === 'B1' && !alternate ? 'B' : p}
-              </text>
-            )}
-            {doigts && p && p !== '-' && (
-              <text x={cx} y="92" textAnchor="middle" fontFamily="'Fredoka Variable', sans-serif" fontWeight="600" fontSize="22" fill={INK}>
-                {plucking(Number(p)).letter}
-              </text>
+              <g textAnchor="middle" fontFamily="'Fredoka Variable', sans-serif" fill={INK}>
+                {p[0] === 'B' && active !== i && <rect x={cx - SLOT / 2 + 3} y="34" width={SLOT - 6} height="70" rx="12" fill="#ff5a5f" fillOpacity="0.3" />}
+                <text x={cx} y={stringOf(p) || alternate ? 58 : 73} fontWeight="600" fontSize="11">
+                  {stringOf(p) ? 'corde' : 'basse'}
+                </text>
+                <text x={cx} y="86" fontWeight="700" fontSize="24">
+                  {stringOf(p) ?? (alternate ? p[1] : '')}
+                </text>
+                {doigts && (
+                  <text x={cx} y={onBeat ? 119 : 133} fontWeight="600" fontSize="13">
+                    {fingerOf(p)}
+                  </text>
+                )}
+              </g>
             )}
             {p === '-' && <path d={`M${cx - 8} 70h16`} stroke="#8277b8" strokeWidth="5" strokeLinecap="round" />}
           </g>
@@ -49,55 +58,23 @@ export function StrumPattern({ leftHanded = false, bass,  pattern, label = 'Ryth
   )
 }
 
-const GAP = 30 // écart entre deux cordes
-const LINE = 34 // hauteur d'une note
-
-/**
- * Un arpège, dessiné comme les schémas d'accords : cordes à la verticale (la 6 à gauche, reflétées pour un gaucher).
- * On lit de haut en bas, une ligne par note : la pastille montre la corde à jouer, le mot à droite dit avec quel doigt.
- */
-function ArpeggioPattern({ pattern, label, active, small, doigts, leftHanded, bass }: { pattern: (Stroke | null)[]; label: string; active?: number; small: boolean; doigts: boolean; leftHanded: boolean; bass?: number }) {
-  const x = (s: number) => 58 + (leftHanded ? s - 1 : 6 - s) * GAP
-  const alternate = pattern.includes('B2')
-  const bassName = (p: string) => (alternate ? (p === 'B1' ? 'basse 1' : 'basse 2') : 'basse')
-  const text = (p: Stroke | null) => {
-    if (!p || p === '-') return 'pause'
-    const isBass = p[0] === 'B'
-    const where = isBass ? bassName(p) : `corde ${p}`
-    if (!doigts) return where
-    return isBass ? `pouce (${where})` : plucking(Number(p)).name
-  }
-  const H = 40 + LINE * pattern.length
-  const font = "'Fredoka Variable', sans-serif"
+/** Le sens de chaque signe du schéma, pour ne jamais avoir à le deviner. */
+export function PatternLegend({ pattern, doigts = false }: { pattern: Stroke[]; doigts?: boolean }) {
+  const has = (test: RegExp) => pattern.some((p) => test.test(p))
+  const items = [
+    has(/^D$/) && '↓ gratte vers le bas.',
+    has(/^U$/) && '↑ gratte vers le haut.',
+    has(/^\d$/) ? 'Chaque numéro est la corde à jouer, seule.' : has(/^B/) && 'Case rouge : joue cette corde seule.',
+    has(/^\d$/) && has(/^B/) && 'En rouge, la basse.',
+    doigts && 'Dessous, le doigt qui la joue.',
+    has(/^-$/) && '– ne joue rien, laisse sonner.',
+    `1, 2, 3${pattern.length === 8 ? ', 4' : ''} : les temps ; « et » : entre deux temps.`,
+  ]
   return (
-    <svg viewBox={`0 0 360 ${H}`} className={`mx-auto block w-full max-w-sm ${small ? 'tight:max-w-52' : 'tight:max-w-64'}`} role="img" aria-label={`${label}, de haut en bas : ${pattern.map(text).join(', ')}`}>
-      <text x="20" y="18" textAnchor="middle" fontFamily={font} fontWeight="600" fontSize="14" fill="#6a5fa3">temps</text>
-      {[6, 5, 4, 3, 2, 1].map((s) => (
-        <g key={s}>
-          <text x={x(s)} y="18" textAnchor="middle" fontFamily={font} fontWeight="700" fontSize="16" fill={INK}>{s}</text>
-          <line x1={x(s)} x2={x(s)} y1="26" y2={H - 4} stroke="#6b4a2a" strokeWidth={1.6 + s * 0.45} />
-        </g>
+    <ul className="flex flex-col text-center text-sm font-semibold leading-snug text-mute">
+      {items.filter((x) => x !== false).map((x) => (
+        <li key={x}>{x}</li>
       ))}
-      {pattern.map((p, i) => {
-        const y = 32 + LINE * i + LINE / 2
-        const isBass = p?.[0] === 'B'
-        const strings = !p || p === '-' ? [] : !isBass ? [Number(p)] : bass ? [bass] : [6, 5, 4]
-        return (
-          <g key={i}>
-            {active === i && <rect x="2" y={y - LINE / 2 + 1} width="356" height={LINE - 2} rx="10" fill="#ffd23f" opacity="0.55" />}
-            <text x="20" y={y + 6} textAnchor="middle" fontFamily={font} fontWeight={i % 2 === 0 ? 700 : 500} fontSize={i % 2 === 0 ? 19 : 14} fill={i % 2 === 0 ? INK : '#6a5fa3'}>
-              {COUNTS[i]}
-            </text>
-            {strings.length > 1 && <line x1={x(6)} x2={x(4)} y1={y} y2={y} stroke="#ff5a5f" strokeWidth="6" strokeLinecap="round" />}
-            {strings.map((s) => (
-              <circle key={s} cx={x(s)} cy={y} r={strings.length > 1 ? 8 : 12} fill={isBass ? '#ff5a5f' : '#4cc9f0'} stroke={INK} strokeWidth="3" />
-            ))}
-            <text x="226" y={y + 6} fontFamily={font} fontWeight="600" fontSize="17" fill={INK}>
-              {text(p)}
-            </text>
-          </g>
-        )
-      })}
-    </svg>
+    </ul>
   )
 }

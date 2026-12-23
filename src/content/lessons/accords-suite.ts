@@ -25,7 +25,7 @@ export const ACCORDS_SUITE: Lesson[] = [
       ], { kind: 'chord', chord: 'C' }),
       info('Les erreurs fréquentes', [
         'Garde tes doigts en petite arche. Si l’index est à plat, il touche la corde 1 ou la corde 3 et les étouffe.',
-        'N’oublie pas la croix : le socle de {c:C} est la note de la corde 5, case 3, qui donne son nom à l’accord. Si la corde 6 sonne, une autre note passe à la basse et {c:C} perd sa fondamentale en bas. Commence ton geste à la corde 5.',
+        'N’oublie pas la croix : le socle de {c:C} est la note de la corde 5, case 3, qui donne son nom à l’accord. Si la corde 6 sonne, une note encore plus grave prend sa place et l’accord devient moins clair. Commence ton geste à la corde 5.',
       ], { kind: 'chord', chord: 'C' }),
       chord(
         'Place tes doigts pour {c:C}.',
@@ -130,11 +130,11 @@ export const ACCORDS_SUITE: Lesson[] = [
         'Tu grattes {c:D} depuis la corde 6 et l’accord sonne brouillé. Que corriges-tu ?',
         'Je commence mon geste à la corde 4',
         [
-          ['J’éloigne mes doigts de la barre', 'Loin de la barre, les cordes grésilleraient en plus. Le problème vient de celles que tu grattes.'],
-          ['Je gratte les six cordes plus doucement', 'La force n’y change rien : la corde 6 ({s6}) est étrangère à l’accord, et la corde 5 ({s5}) met à la basse une autre note que {c:D}.'],
+          ['J’éloigne mes doigts de la frette', 'Loin de la frette, les cordes grésilleraient en plus. Le problème vient de celles que tu grattes.'],
+          ['Je gratte les six cordes plus doucement', 'La force n’y change rien : la corde 6 ({s6}) est étrangère à l’accord, et la corde 5 ({s5}) sonne plus grave que {n:2}, qui doit rester la note la plus grave.'],
           ['J’ajoute un doigt sur la corde 6', '{c:D} ne pose aucun doigt sur les cordes 6 et 5 : elles portent une croix, on ne les gratte pas.'],
         ],
-        '{c:D} se joue sur quatre cordes, de la 4 à la 1. La corde 6 y ajoute une note étrangère, et la corde 5 met à la basse une autre note que celle qui donne son nom à l’accord.',
+        '{c:D} se joue sur quatre cordes, de la 4 à la 1. La corde 6 y ajoute une note étrangère, et la corde 5 sonne plus grave que la note qui donne son nom à l’accord.',
         'Regarde les croix sur le schéma.',
         { kind: 'chord', chord: 'D' },
       ),
@@ -217,8 +217,8 @@ export const ACCORDS_SUITE: Lesson[] = [
         '{c:Am} et {c:E}, en musique',
         [
           'Joue la grille avec un coup par battement. Si le changement est serré, laisse tomber le coup du 4 : il vaut mieux arriver à l’heure sur le 1.',
-          'De {c:Am} à {c:E}, tes trois doigts gardent la même forme et se décalent ensemble d’une corde vers les graves. Déplace la main en bloc, sans défaire la forme.',
-          'Écoute : {c:E} crée une attente, et {c:Am} la résout.',
+          'De {c:Am} à {c:E}, tes trois doigts gardent la même forme et se décalent ensemble d’une corde vers la corde 6. Déplace toute la main d’un seul coup, sans changer la position des doigts entre eux.',
+          'Écoute : {c:E} donne envie d’entendre la suite, et {c:Am} donne l’impression d’arriver.',
         ],
         { kind: 'grille', chords: ['Am', 'Am', 'E', 'E'], pattern: TEMPS },
         90,
@@ -283,7 +283,7 @@ export const ACCORDS_SUITE: Lesson[] = [
         [
           'Joue la grille avec un coup par battement, à partir de la corde 4 pour {c:Dm} et de la corde 5 pour {c:A}.',
           'Le majeur garde sa place, corde 3, case 2 : laisse-le posé, et les deux autres doigts se placent autour de lui.',
-          'Écoute : {c:A} crée une attente, et {c:Dm} la résout.',
+          'Écoute : {c:A} donne envie d’entendre la suite, et {c:Dm} donne l’impression d’arriver.',
         ],
         { kind: 'grille', chords: ['Dm', 'Dm', 'A', 'A'], pattern: TEMPS },
         90,
@@ -319,7 +319,7 @@ export const ACCORDS_SUITE: Lesson[] = [
           ['L’annulaire', 'L’annulaire appuie sur la corde 3, case 2.'],
           ['L’auriculaire', 'L’auriculaire n’est pas posé dans {c:Am}.'],
         ],
-        'Dans {c:Am}, c’est le majeur qui appuie sur la corde 4, case 2. Rapproche-le de la barre : savoir quel doigt tient quelle corde évite de tout reposer pour une seule note.',
+        'Dans {c:Am}, c’est le majeur qui appuie sur la corde 4, case 2. Rapproche-le de la frette : savoir quel doigt tient quelle corde évite de tout reposer pour une seule note.',
         'Refais la forme dans le vide : quel doigt vient sur la corde 4 ?',
       ),
       chord(
@@ -364,7 +364,7 @@ export const ACCORDS_SUITE: Lesson[] = [
           ['{c:D}', 'Pour {c:D}, les cordes 6 et 5 sont à éviter : le geste commence à la corde 4.'],
           ['{c:Am}', 'Pour {c:Am}, la corde 6 est à éviter : le geste commence à la corde 5.'],
         ],
-        '{c:G}, {c:Em} et {c:E} se jouent sur les six cordes. Pour les autres, le geste doit viser la bonne corde de départ, sinon une note étrangère ou une mauvaise basse s’entend.',
+        '{c:G}, {c:Em} et {c:E} se jouent sur les six cordes. Pour les autres, le geste doit viser la bonne corde de départ, sinon on entend une note qui n’a rien à faire dans l’accord.',
         'Pour chaque accord, par quelle corde commence ton geste ?',
       ),
       practice(

@@ -12,7 +12,7 @@ import { useAppState } from '../../state/AppState'
 
 /** Ce que dit la page selon le mode. */
 const SAY: Record<Mode, string> = {
-  debutant: 'Six étapes, des bases jusqu’à une première chanson.',
+  debutant: 'Six modules à suivre dans l’ordre, des bases jusqu’à ton premier solo.',
   perfectionnement: 'Ton parcours commence aux changements d’accords. Les bases sont en dessous, ouvertes pour réviser un point précis.',
   libre: 'Toutes les leçons sont ouvertes : prends celle dont tu as besoin, dans l’ordre que tu veux.',
 }
@@ -65,7 +65,7 @@ export function Parcours() {
               {u.lessonIds.every((id) => done.includes(id)) && (
                 <li>
                   <Link to={`/seance/${u.id}`} className="btn-soft w-full bg-mint">
-                    Consolider ce module
+                    Réviser ce module
                   </Link>
                 </li>
               )}

@@ -78,7 +78,7 @@ export function Dashboard() {
             <div className="sticker flex items-center gap-4 bg-mint p-4">
               <div className="min-w-0 flex-1">
                 <h3 className="text-2xl">Ta séance de travail</h3>
-                <p className="mt-1 font-semibold">{minutesOf(plan) > 1 ? `Environ ${minutesOf(plan)} minutes` : 'Une minute'}, guitare en main, pour consolider ce que tu sais jouer.</p>
+                <p className="mt-1 font-semibold">{minutesOf(plan) > 1 ? `Environ ${minutesOf(plan)} minutes` : 'Une minute'}, guitare en main, pour revoir ce que tu as appris.</p>
               </div>
               <PlayIcon />
             </div>

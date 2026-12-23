@@ -4,9 +4,11 @@ import { MutedNotice } from '../../components/audio/controls'
 import { ChordDiagram } from '../../components/ChordDiagram'
 import { Fretboard } from '../../components/Fretboard'
 import type { Mark } from '../../components/Fretboard'
+import { Definitions } from '../../components/Lexique'
 import { PageHead } from '../../components/PageHead'
 import { Segmented } from '../../components/Segmented'
 import { CHORDS } from '../../content/chords'
+import { LEXIQUE } from '../../content/lexique'
 import { FINGERS } from '../../content/notes'
 import { STRINGS, describePos, isNatural, noteName, pitchAt, positionsOf } from '../../engine/fretboard'
 import type { Pos } from '../../engine/fretboard'
@@ -56,7 +58,7 @@ export function Explorer() {
         />
         <p className="min-h-12 font-semibold" aria-live="polite">
           {mode === 'all'
-            ? 'Seules les notes naturelles sont nommées. Les cases sans nom sont des notes avec dièse (♯), situées entre deux notes naturelles.'
+            ? 'Les cases sans nom sont des notes dièse (♯). Chacune est un demi-ton plus aiguë que la note écrite dans la case d’avant, côté tête.'
             : touched
               ? `${describePos(touched)[0].toUpperCase()}${describePos(touched).slice(1)} : ${noteName(touched, notation)}. Cette note se trouve ${same} fois sur le manche, en jaune.`
               : 'Touche une case pour voir sa note et l’entendre.'}
@@ -93,6 +95,14 @@ export function Explorer() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="lexique-titre" className="tile flex flex-col gap-4 p-4">
+        <div>
+          <h2 id="lexique-titre" className="text-2xl">Les mots de la guitare</h2>
+          <p className="mt-1 font-semibold text-mute">Tous les mots utilisés dans les leçons, par ordre alphabétique.</p>
+        </div>
+        <Definitions mots={LEXIQUE} />
       </section>
     </div>
   )

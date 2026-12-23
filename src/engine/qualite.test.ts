@@ -5,6 +5,7 @@ import { AU_CLAIR } from '../content/lessons/mains'
 import { CLAIRE_FONTAINE, HYMNE_JOIE, HYMNE_JOIE_FIN, MARIN_AIR } from '../content/lessons/chansons'
 import { isSong, LESSON_DRILLS } from '../content/travail'
 import type { Illustration } from '../content/types'
+import { motsDe } from '../content/lexique'
 import { withNotes } from '../content/notes'
 import { PENTATONIQUE } from '../content/lessons/perfectionnement'
 import { seriesPool } from './series'
@@ -34,6 +35,23 @@ describe('ton du contenu', () => {
   it('donne un indice à chaque exercice', () => {
     const none = LESSONS.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'exercise' && !s.exercise.hint ? [`${l.id} : ${s.exercise.prompt}`] : [])))
     expect(none).toEqual([])
+  })
+})
+
+describe('clarté pour un débutant', () => {
+  const texts = [...LESSONS, ...LESSON_DRILLS].flatMap((x) => textsOf(x))
+  it('donne un seul nom à chaque chose : frette, et jamais « la barre » tout court', () => {
+    expect(texts.filter((s) => /\b(?:de|sur|avant|derrière) la barre\b(?! de métal)/i.test(s))).toEqual([])
+  })
+  it('dit « vers la caisse » ou « vers la tête », jamais « descendre » le long du manche', () => {
+    expect(texts.filter((s) => /descend\p{L}* (?:d’une case )?vers la (?:tête|caisse)/iu.test(s))).toEqual([])
+  })
+  it('écrit les doigts et les basses en toutes lettres, sans code ni jargon', () => {
+    expect(texts.filter((s) => /\bp, i, m, [im]|\(B[12]\)|^B[12] est|doigtés|fondamentale/.test(s))).toEqual([])
+  })
+  it('explique chaque terme technique dans le lexique', () => {
+    for (const w of ['métronome', 'tempo', 'mesure', 'frette', 'dièse', 'capodastre', 'arpège', 'basse', 'tonalité', 'syncope', 'demi-ton', 'tierce', 'grille']) expect(motsDe([`Voici : ${w}.`]), w).not.toEqual([])
+    expect(motsDe(['Pose {c:Em}.'])).toEqual([])
   })
 })
 

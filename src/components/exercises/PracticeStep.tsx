@@ -7,6 +7,7 @@ import { GridPlayer, StrumPlayer } from '../audio/Players'
 import { StrumPattern } from '../StrumPattern'
 import { barsOf } from '../../content/travail'
 import type { DrillStage } from '../../content/travail'
+import { basses, chordById } from '../../content/chords'
 import { withNotes } from '../../content/notes'
 import type { Illustration } from '../../content/types'
 import type { TransportConfig } from '../../audio/transport'
@@ -16,6 +17,7 @@ import type { Notation, Score } from '../../storage/schema'
 import { PlayIcon } from '../icons'
 import { Mascot } from '../Mascot'
 import { ChordDiagram } from '../ChordDiagram'
+import { MotsDeLaPage } from '../Lexique'
 import { Picture } from '../Picture'
 import { CountEntry } from './CountEntry'
 import { useScreenOn } from '../useScreenOn'
@@ -201,7 +203,7 @@ export function PracticeStep({
           {bars[0] && <ChordDiagram id={bars[0]} notation={notation} leftHanded={leftHanded} size="small" />}
           {playing && (
             <>
-              <StrumPattern pattern={current.pattern} leftHanded={leftHanded} label={t(current.title)} active={clicking && ready ? t2.slot : undefined} />
+              <StrumPattern pattern={current.pattern} bass={bars[0] ? basses(chordById(bars[0])).map((b) => b.string) : undefined} label={t(current.title)} active={clicking && ready ? t2.slot : undefined} />
               <p className="text-lg font-semibold leading-snug">{t(current.text)}</p>
             </>
           )}
@@ -216,7 +218,7 @@ export function PracticeStep({
                 {i + 1}. {t(st.title)}
               </h2>
               <p className="text-lg font-semibold leading-snug">{t(st.text)}</p>
-              {!grid && <StrumPlayer leftHanded={leftHanded} id={`${clickId}-aperçu-${i}`} pattern={st.pattern} chord={bars[0] ?? null} label={t(st.title)} showTempo={false} />}
+              {!grid && <StrumPlayer id={`${clickId}-aperçu-${i}`} pattern={st.pattern} chord={bars[0] ?? null} label={t(st.title)} showTempo={false} legend={i === 0 && !!bars[0]} />}
             </li>
           ))}
         </ol>
@@ -233,6 +235,7 @@ export function PracticeStep({
           {t(goal)}
         </p>
       )}
+      {!playing && <MotsDeLaPage texts={[...body, ...(stages ?? []).map((st) => st.text), ...(why ?? []), goal ?? '']} />}
       {!playing && !!count?.length && <p className="font-display text-xl font-semibold">{lastAndBest(count)}</p>}
       {seconds !== undefined && !playing && (
         <button type="button" className="btn-pop w-full" onClick={play}>
@@ -246,7 +249,7 @@ export function PracticeStep({
           <TempoControl />
           <label className="flex items-center gap-3 font-semibold">
             <input type="checkbox" className="size-6 accent-[var(--color-ink)]" checked={withClick} onChange={(e) => setSound('click', e.target.checked)} />
-            Jouer avec le métronome
+            Métronome : un clic à chaque battement
           </label>
           {playable && (
             <label className="flex items-center gap-3 font-semibold">
@@ -329,7 +332,7 @@ export function PracticeStep({
         </button>
       ) : (
         <button type="button" className={`${seconds === undefined ? 'btn-pop' : 'btn-soft'} mt-2 w-full`} onClick={() => onDone?.()}>
-          {seconds !== undefined ? 'Passer le minuteur' : 'J’ai essayé, on continue'}
+          {seconds !== undefined ? 'Continuer sans jouer' : 'J’ai essayé, on continue'}
         </button>
       )}
     </section>

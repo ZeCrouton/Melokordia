@@ -70,7 +70,8 @@ export function TempoControl() {
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-3">
         <span className="font-display text-xl font-semibold" id="tempo-label">
-          Tempo : {bpm} battements par minute
+          Tempo : {bpm}
+          <span className="block text-sm text-mute">vitesse, en battements par minute</span>
         </span>
         <div className="flex gap-2">
           <button type="button" className="btn-soft size-11 !min-h-11 !p-0 text-2xl" aria-label="Ralentir de 5" onClick={() => step(-5)} disabled={bpm <= BPM_MIN}>

@@ -28,17 +28,18 @@ export const RYTHME: Lesson[] = [
       info(
         'Compter 1, 2, 3, 4',
         [
-          'On regroupe le plus souvent les battements par quatre : 1, 2, 3, 4, puis on recommence. Un groupe s’appelle une mesure. D’autres chansons se comptent par trois : tu les joueras plus tard.',
+          'Chaque battement s’appelle aussi un temps. On regroupe le plus souvent les temps par quatre : 1, 2, 3, 4, puis on recommence. Un groupe s’appelle une mesure. D’autres chansons se comptent par trois : tu les joueras plus tard.',
           'Sur nos schémas, une mesure à quatre battements a huit cases : les chiffres sont les battements, les « et » sont entre les battements.',
         ],
         { kind: 'strum', pattern: TEMPS },
       ),
-      info('Vite ou lent : le tempo', [
+      info('Vite ou lent : le tempo et le métronome', [
         'La vitesse de la pulsation s’appelle le tempo. Plus il est rapide, plus les battements se suivent vite.',
         'On le mesure en battements par minute (BPM). Un battement par seconde, c’est 60 BPM. Pour commencer, choisis un tempo lent : un geste lent et exact s’apprend mieux, et la vitesse vient ensuite d’elle-même.',
+        'Le métronome est un outil qui fait un clic à chaque battement, toujours à la même vitesse. Il t’évite d’accélérer ou de ralentir sans t’en rendre compte. Dans Melokordia, le premier clic de chaque mesure est plus aigu : tu sais toujours où est le 1.',
       ]),
       choice(
-        'Une chanson à quatre temps est à 60 BPM et l’accord change à chaque mesure. Combien de temps dure chaque accord ?',
+        'Une chanson a quatre temps par mesure et un tempo de 60 BPM. L’accord change à chaque mesure. Combien de temps dure chaque accord ?',
         '4 secondes',
         [
           ['1 seconde', 'C’est la durée d’un seul battement : une mesure en compte quatre.'],
@@ -61,7 +62,7 @@ export const RYTHME: Lesson[] = [
         'Un coup par battement',
         [
           'Prends ta guitare. Gratte les cordes à vide, un coup vers le bas sur chaque battement, en comptant à voix haute.',
-          'Si le coup et le clic se confondent, tu es juste. Si tu entends les deux séparément, écoute lequel arrive en premier : c’est ce qui te dit s’il faut ralentir ou avancer.',
+          'Le métronome joue avec toi. Si ton coup et le clic se confondent, tu es juste. Si tu entends les deux séparément, écoute lequel arrive en premier : c’est ce qui te dit s’il faut ralentir ou avancer.',
         ],
         { kind: 'strum', pattern: TEMPS },
         60,
@@ -85,7 +86,7 @@ export const RYTHME: Lesson[] = [
       ),
       info('Les « et » entre les temps', [
         'Entre deux battements, on peut jouer un coup de plus. On compte alors : 1 et 2 et 3 et 4 et.',
-        'Les chiffres tombent sur les battements, on les appelle les temps. Les « et » tombent entre deux : ce sont les contretemps.',
+        'Les chiffres sont les temps. Les « et » tombent entre deux temps : ce sont les contretemps.',
       ], { kind: 'strum', pattern: BAS_HAUT }),
       info('La main ne s’arrête jamais', [
         'Astuce de guitaristes : ta main descend sur les chiffres et remonte sur les « et », même quand tu ne grattes pas.',
@@ -131,7 +132,7 @@ export const RYTHME: Lesson[] = [
         'Le motif pop-folk',
         [
           'Voici un motif très utilisé : bas sur le 1, bas puis haut autour du 2, haut après le 3, puis bas et haut sur le 4.',
-          'Certaines cases sont vides : ta main passe sans gratter, mais elle continue de balancer.',
+          'Les cases avec un tiret sont les moments où tu ne grattes pas : ta main passe à côté des cordes, mais elle continue de balancer.',
         ],
         { kind: 'strum', pattern: POP_FOLK },
       ),

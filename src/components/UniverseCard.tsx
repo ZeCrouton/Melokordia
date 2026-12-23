@@ -1,4 +1,3 @@
-import { openStringName } from '../content/notes'
 import { universeProgress, type Universe } from '../content/universes'
 import type { Settings } from '../storage/schema'
 import { Pick } from './icons'
@@ -18,7 +17,6 @@ export function UniverseCard({
 }) {
   const p = universeProgress(u, completed)
   const pct = Math.round(p * 100)
-  const note = openStringName(u.string, settings.notation)
   const ready = u.lessonIds.length > 0
   return (
     <div className="sticker grid grid-cols-[3.5rem_1fr] items-center gap-x-4 p-4">
@@ -52,7 +50,7 @@ export function UniverseCard({
           </span>
         </div>
         <p className="mt-1 text-sm font-semibold text-mute">
-          {pct} %, corde de {note}
+          {pct} % terminé
           {ready ? ` · ${u.lessonIds.length} leçons` : ' · Leçons en préparation'}
         </p>
       </div>

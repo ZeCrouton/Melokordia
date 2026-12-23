@@ -12,7 +12,7 @@ export const DECOUVRIR: Lesson[] = [
       info(
         'Trois zones, trois fonctions',
         [
-          'Une guitare acoustique se lit en trois zones : la tête en haut, le manche au milieu, la caisse en bas.',
+          'Une guitare acoustique, celle qui se joue sans être branchée, a trois zones : la tête en haut, le manche au milieu, la caisse en bas.',
           'La tête sert à régler les cordes, le manche à choisir les notes, la caisse à produire le son. Chaque geste que tu apprendras concerne l’une des trois.',
         ],
         { kind: 'parts' },
@@ -21,7 +21,7 @@ export const DECOUVRIR: Lesson[] = [
         'La tête et les mécaniques',
         [
           'Chaque corde est enroulée sur une mécanique, la petite clé fixée sur la tête. La tourner tend ou détend la corde.',
-          'Une corde plus tendue donne une note plus aiguë. C’est le seul réglage de la guitare dont tu auras besoin au quotidien : c’est ainsi qu’on l’accorde.',
+          'Une corde plus tendue donne une note plus aiguë, c’est-à-dire plus haute, comme un sifflement. Une corde moins tendue donne une note plus grave, plus basse, comme le tonnerre. C’est le seul réglage de la guitare dont tu auras besoin au quotidien : c’est ainsi qu’on l’accorde.',
         ],
         { kind: 'parts', highlight: ['tete', 'mecaniques'] },
       ),
@@ -36,8 +36,8 @@ export const DECOUVRIR: Lesson[] = [
       info(
         'La caisse, la rosace et le chevalet',
         [
-          'Une corde seule fait très peu de bruit. C’est la caisse, creuse, qui amplifie sa vibration. La rosace, le trou rond, laisse vibrer l’air de la caisse et renforce les graves.',
-          'Le chevalet, collé en bas de la caisse, retient les cordes et transmet leur vibration à la table de la guitare.',
+          'Une corde seule fait très peu de bruit. C’est la caisse, creuse, qui amplifie sa vibration. La rosace, le trou rond, laisse vibrer l’air de la caisse et renforce les sons graves.',
+          'Le chevalet, collé en bas de la caisse, retient les cordes et transmet leur vibration à la face avant de la caisse.',
         ],
         { kind: 'parts', highlight: ['caisse', 'rosace', 'chevalet'] },
       ),
@@ -61,7 +61,7 @@ export const DECOUVRIR: Lesson[] = [
           ['Du manche, plus long', 'Le manche sert à choisir les notes, pas à les amplifier.'],
           ['Des mécaniques, plus solides', 'Elles servent seulement à accorder les cordes.'],
         ],
-        'La corde seule est presque silencieuse : la caisse en amplifie la vibration, et la rosace laisse vibrer l’air de la caisse, ce qui renforce les graves.',
+        'La corde seule est presque silencieuse : la caisse en amplifie la vibration, et la rosace laisse vibrer l’air de la caisse, ce qui renforce les sons graves.',
         'Quelle partie d’une guitare acoustique contient de l’air ?',
       ),
     ],
@@ -126,14 +126,14 @@ export const DECOUVRIR: Lesson[] = [
     id: 'decouvrir-manche',
     universeId: 'decouvrir',
     title: 'Le manche et les cases',
-    summary: 'Lire un schéma, repérer une case et comprendre pourquoi la note monte quand on descend.',
+    summary: 'Lire un schéma, repérer une case et comprendre pourquoi la note devient plus aiguë vers la caisse.',
     minutes: 5,
     steps: [
       info(
         'Lire un schéma de manche',
         [
           'Les lignes verticales sont les cordes, de la 6 à gauche à la 1 à droite. Les rectangles entre deux barres horizontales sont les cases.',
-          'On compte les cases depuis la tête : la case 1 est la première sous la grosse barre du haut.',
+          'On compte les cases depuis la tête : la case 1 est la première sous la grosse barre du haut. Cette grosse barre s’appelle le sillet.',
         ],
         { kind: 'fretboard', frets: 4, marks: [] },
       ),
@@ -146,12 +146,13 @@ export const DECOUVRIR: Lesson[] = [
         { kind: 'fretboard', frets: 4, names: true, marks: [{ string: 6, fret: 0 }, { string: 5, fret: 0 }] },
       ),
       info(
-        'Pourquoi la note monte quand on descend',
+        'Plus près de la caisse, plus aigu',
         [
-          'Chaque case que tu descends vers la caisse raccourcit la partie de la corde qui vibre. Une corde plus courte vibre plus vite : la note est plus aiguë. D’une case à la suivante, la note monte du plus petit écart possible sur la guitare, qu’on appelle un demi-ton.',
-          'Sur la corde 6 : à vide, {s6} ; case 1, la note juste au-dessus ; case 3, {s3}.',
+          'Chaque case qui te rapproche de la caisse raccourcit la partie de la corde qui vibre. Une corde plus courte vibre plus vite : la note est plus aiguë. D’une case à la suivante, la note monte du plus petit écart possible sur la guitare, qu’on appelle un demi-ton.',
+          'Sur la corde 6 : à vide, {s6} ; case 1, {n:5} ; case 2, {n:6} ; case 3, {s3}.',
+          'Le signe ♯ se lit « dièse ». Il veut dire « un demi-ton plus aigu » : {n:6} est donc une case après {n:5}.',
         ],
-        { kind: 'fretboard', frets: 4, names: true, marks: [{ string: 6, fret: 0 }, { string: 6, fret: 1 }, { string: 6, fret: 3 }] },
+        { kind: 'fretboard', frets: 4, names: true, marks: [{ string: 6, fret: 0 }, { string: 6, fret: 1 }, { string: 6, fret: 2 }, { string: 6, fret: 3 }] },
       ),
       info(
         'Les repères',
@@ -172,7 +173,7 @@ export const DECOUVRIR: Lesson[] = [
         'Sur la même corde, tu joues la case 2, puis la case 7. Comment sonne la deuxième note ?',
         'Plus aiguë que la première',
         [
-          ['Plus grave que la première', 'C’est l’inverse : plus on descend vers la caisse, plus la note monte.'],
+          ['Plus grave que la première', 'C’est l’inverse : plus on se rapproche de la caisse, plus la note est aiguë.'],
           ['Identique à la première', 'Cinq cases d’écart, c’est cinq demi-tons : la différence s’entend nettement.'],
         ],
         'Case 7, la partie de corde qui vibre est plus courte qu’en case 2, donc la note est plus aiguë.',
